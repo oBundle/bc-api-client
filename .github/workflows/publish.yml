@@ -1,25 +1,26 @@
 name: Publish
 
-# Pushing a tag like v0.2.0 publishes that version to GitHub Packages and creates a GitHub release.
+# Pushing a tag like v0.2.0 publishes that version to npm and creates a GitHub release.
 on:
   push:
     tags: ['v*.*.*']
 
 permissions:
   contents: write
-  packages: write
+  # npm trusted publishing: npm verifies this workflow's OIDC token instead of a stored npm token.
+  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Node 24 bundles npm 11, which trusted publishing requires.
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@obundle'
+          registry-url: https://registry.npmjs.org
       - run: npm ci
 
       - name: Check the tag matches package.json
@@ -35,11 +36,14 @@ jobs:
           else
             echo "dist-tag=latest" >> "$GITHUB_OUTPUT"
           fi
+          if npm view "@obundle/bc-api-client@$version" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$version is already on npm, so only the GitHub release is created"
+          fi
 
       # prepublishOnly runs the typecheck, unit tests, and build first.
-      - run: npm publish --tag ${{ steps.version.outputs.dist-tag }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.version.outputs.published != 'true'
+        run: npm publish --tag ${{ steps.version.outputs.dist-tag }}
 
       - name: Create the GitHub release
         run: |

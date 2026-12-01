@@ -21,42 +21,13 @@ Requires Node 22 or later; see [Node version](#node-version).
 
 ## Install
 
-The package is published to GitHub Packages, so only members of the oBundle
-GitHub organization can install it. Tell npm where `@obundle` packages live by
-adding an `.npmrc` next to your project's `package.json`:
-
-```ini
-@obundle:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-Commit the `.npmrc`; the token itself comes from the environment. Locally, set
-`GITHUB_TOKEN` to a [personal access token (classic)](https://github.com/settings/tokens)
-with the `read:packages` scope. If you use the GitHub CLI,
-`export GITHUB_TOKEN=$(gh auth token)` works once you have run
-`gh auth refresh --scopes read:packages`. Then install a version:
-
 ```bash
-npm install @obundle/bc-api-client@0.1.0
+npm install @obundle/bc-api-client
 ```
 
-In GitHub Actions, the workflow's own token can read the package. First give
-the repository access in the package settings (Package settings > Manage
-Actions access > Add repository), then:
-
-```yaml
-permissions:
-  contents: read
-  packages: read
-
-steps:
-  - uses: actions/setup-node@v7
-    with:
-      node-version: 22
-  - run: npm ci
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
+Version 0.1.0 was published only to GitHub Packages. If a project installed it
+from there, delete the `@obundle:registry=https://npm.pkg.github.com` line from
+its `.npmrc` and install again to switch to npm.
 
 ### Node version
 
@@ -400,8 +371,12 @@ To release:
    ```
 
 The publish workflow checks that the tag matches `package.json`, runs the
-typecheck, tests, and build, publishes to GitHub Packages, and creates a
-GitHub release with notes generated from the merged pull requests. Prerelease
+typecheck, tests, and build, publishes to npm, and creates a GitHub release
+with notes generated from the merged pull requests. It publishes through npm's
+[trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
+token is stored in the repository, and npm attaches a provenance statement
+that links each version to the workflow run that built it. If the version is
+already on npm, the workflow only creates the GitHub release. Prerelease
 versions, such as `0.2.0-beta.1`, are published under the `next` dist-tag and
 marked as prereleases, so `npm install` doesn't pick them up by default.
 

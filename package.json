@@ -14,18 +14,18 @@
   "author": "oBundle",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/obundle/bc-api-client.git"
+    "url": "git+https://github.com/oBundle/bc-api-client.git"
   },
-  "homepage": "https://github.com/obundle/bc-api-client#readme",
+  "homepage": "https://github.com/oBundle/bc-api-client#readme",
   "bugs": {
-    "url": "https://github.com/obundle/bc-api-client/issues"
+    "url": "https://github.com/oBundle/bc-api-client/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22"
   },
   "exports": {
     ".": {

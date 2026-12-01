@@ -266,20 +266,6 @@
     "paths": 11
   },
   {
-    "slug": "admin-management-redirects",
-    "title": "Admin Management: Redirects",
-    "source": "https://docs.bigcommerce.com/openapi/admin-management-redirects.json",
-    "sha256": "c06587f9727a44d2a8e4192fc304f90dfd8f42abf8a71d27eaaad08c9f6e5df0",
-    "paths": 7
-  },
-  {
-    "slug": "admin-management-scripts",
-    "title": "Admin Management: Scripts",
-    "source": "https://docs.bigcommerce.com/openapi/admin-management-scripts.json",
-    "sha256": "5e883e885918b6e38e39a0b6da271686ceac9d7835b833acb844b8f7774eba31",
-    "paths": 2
-  },
-  {
     "slug": "admin-management-settings",
     "title": "Admin Management: Settings",
     "source": "https://docs.bigcommerce.com/openapi/admin-management-settings.json",

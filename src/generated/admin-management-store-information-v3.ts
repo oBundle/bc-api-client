@@ -123,9 +123,9 @@ export interface components {
             /** @description The type of resource with which the metafield is associated. */
             resource_type?: components["schemas"]["MetafieldBaseResourceType"];
             /** @description The unique identifier for the resource with which the metafield is associated. */
-            resource_id?: string;
+            resource_id?: number;
             /** @description The unique identifier for the metafield. */
-            id?: string;
+            id?: number;
             /**
              * Format: date-time
              * @description Date and time of the metafieldʼs creation.
@@ -279,7 +279,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -388,7 +388,7 @@ export interface components {
          * metaCollection_open
          * @description Response metadata.
          */
-        metaCollection_open: Record<string, never>;
+        metaCollection_open: Record<string, unknown>;
         /**
          * MetafieldResponse
          * @description Response payload for the BigCommerce API.
@@ -680,7 +680,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Not found (A metafield was not found with this query). */

@@ -93,19 +93,19 @@ export interface components {
         typePage: {
             id?: number;
             /** @default 1 */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name: string;
             /**
              * @description A boolean value that controls whether the page is available to users or visible in any navigation menus.
              * @default true
              */
-            is_visible: boolean;
+            is_visible?: boolean;
             /**
              * @description ID of the parent page, if any.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /** @description Determines the order in which the page is displayed in the parent page’s menu. Pages with lower integers display earlier. */
             sort_order?: number;
             /** @description Determines the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
@@ -114,12 +114,12 @@ export interface components {
              * @description Determines whether this page loads at the siteʼs root route. For example, at `https://example.com/`.
              * @default false
              */
-            is_homepage: boolean;
+            is_homepage?: boolean;
             /**
              * @description When `true`, this page is visible only to logged-in customers.
              * @default false
              */
-            is_customers_only: boolean;
+            is_customers_only?: boolean;
             /** @description Relative URL on the storefront for this page. */
             url?: string;
             meta_title?: string | null;
@@ -127,17 +127,17 @@ export interface components {
              * @description Comma-separated list of SEO-relevant keywords to include in the element of this page.
              * @default ""
              */
-            meta_keywords: string | null;
+            meta_keywords?: string | null;
             /**
              * @description Description contained within the element of this page.
              * @default ""
              */
-            meta_description: string | null;
+            meta_description?: string | null;
             /**
              * @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store.
              * @default ""
              */
-            search_keywords: string | null;
+            search_keywords?: string | null;
         };
         /**
          * TypeBlogType
@@ -152,19 +152,19 @@ export interface components {
         typeBlog: {
             id?: number;
             /** @default 1 */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name: string;
             /**
              * @description A boolean value that controls whether the page is available to users or visible in any navigation menus.
              * @default true
              */
-            is_visible: boolean;
+            is_visible?: boolean;
             /**
              * @description ID of the parent page, if any.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /** @description Determines the order in which the page is displayed in the parent page’s menu. Pages with lower integers display earlier. */
             sort_order?: number;
             /** @description Determines the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
@@ -173,12 +173,12 @@ export interface components {
              * @description Determines whether this page loads at the siteʼs root route. For example, at `https://example.com/`.
              * @default false
              */
-            is_homepage: boolean;
+            is_homepage?: boolean;
             /**
              * @description When `true`, this page is visible only to logged-in customers.
              * @default false
              */
-            is_customers_only: boolean;
+            is_customers_only?: boolean;
             /** @description Relative URL on the storefront for this page. */
             url?: string;
             meta_title?: string | null;
@@ -186,17 +186,17 @@ export interface components {
              * @description Comma-separated list of SEO-relevant keywords to include in the element of this page.
              * @default ""
              */
-            meta_keywords: string | null;
+            meta_keywords?: string | null;
             /**
              * @description Description contained within the element of this page.
              * @default ""
              */
-            meta_description: string | null;
+            meta_description?: string | null;
             /**
              * @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store.
              * @default ""
              */
-            search_keywords: string | null;
+            search_keywords?: string | null;
         };
         /**
          * TypeContactFormType
@@ -211,19 +211,19 @@ export interface components {
         typeContactForm: {
             id?: number;
             /** @default 1 */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name: string;
             /**
              * @description A boolean value that controls whether the page is available to users or visible in any navigation menus.
              * @default true
              */
-            is_visible: boolean;
+            is_visible?: boolean;
             /**
              * @description ID of the parent page, if any.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /** @description Determines the order in which the page is displayed in the parent page’s menu. Pages with lower integers display earlier. */
             sort_order?: number;
             /** @description Determines the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
@@ -232,12 +232,12 @@ export interface components {
              * @description Determines whether this page loads at the siteʼs root route. For example, at `https://example.com/`.
              * @default false
              */
-            is_homepage: boolean;
+            is_homepage?: boolean;
             /**
              * @description When `true`, this page is visible only to logged-in customers.
              * @default false
              */
-            is_customers_only: boolean;
+            is_customers_only?: boolean;
             /** @description Relative URL on the storefront for this page. */
             url?: string;
             meta_title?: string | null;
@@ -245,17 +245,17 @@ export interface components {
              * @description Comma-separated list of SEO-relevant keywords to include in the element of this page.
              * @default ""
              */
-            meta_keywords: string | null;
+            meta_keywords?: string | null;
             /**
              * @description Description contained within the element of this page.
              * @default ""
              */
-            meta_description: string | null;
+            meta_description?: string | null;
             /**
              * @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store.
              * @default ""
              */
-            search_keywords: string | null;
+            search_keywords?: string | null;
             /** @description Applicable when the page type is `contact_form`: contact email address that receives messages sent using the form. Must be unique. */
             email?: string;
             /**
@@ -284,19 +284,19 @@ export interface components {
         typeRaw: {
             id?: number;
             /** @default 1 */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name: string;
             /**
              * @description A boolean value that controls whether the page is available to users or visible in any navigation menus.
              * @default true
              */
-            is_visible: boolean;
+            is_visible?: boolean;
             /**
              * @description ID of the parent page, if any.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /** @description Determines the order in which the page is displayed in the parent page’s menu. Pages with lower integers display earlier. */
             sort_order?: number;
             /** @description Determines the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
@@ -305,19 +305,19 @@ export interface components {
              * @description Determines whether this page loads at the siteʼs root route. For example, at `https://example.com/`.
              * @default false
              */
-            is_homepage: boolean;
+            is_homepage?: boolean;
             /**
              * @description When `true`, this page is visible only to logged-in customers.
              * @default false
              */
-            is_customers_only: boolean;
+            is_customers_only?: boolean;
             /** @description Relative URL on the storefront for this page. */
             url?: string;
             /**
              * @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store.
              * @default ""
              */
-            search_keywords: string | null;
+            search_keywords?: string | null;
             /** @description HTML or variable that populates the element of this page, in default/desktop view. Required in a `POST` request if the page type is `raw`. */
             body: string | null;
             /** @description The MIME type of the page body. */
@@ -336,19 +336,19 @@ export interface components {
         typeLink: {
             id?: number;
             /** @default 1 */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name: string;
             /**
              * @description A boolean value that controls whether the page is available to users or visible in any navigation menus.
              * @default true
              */
-            is_visible: boolean;
+            is_visible?: boolean;
             /**
              * @description ID of the parent page, if any.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /** @description Determines the order in which the page is displayed in the parent page’s menu. Pages with lower integers display earlier. */
             sort_order?: number;
             /** @description Determines the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
@@ -357,12 +357,12 @@ export interface components {
              * @description Determines whether this page loads at the siteʼs root route. For example, at `https://example.com/`.
              * @default false
              */
-            is_homepage: boolean;
+            is_homepage?: boolean;
             /**
              * @description When `true`, this page is visible only to logged-in customers.
              * @default false
              */
-            is_customers_only: boolean;
+            is_customers_only?: boolean;
             /** @description Relative URL on the storefront for this page. */
             url?: string;
             /** @description The link for the page type `link`. */
@@ -457,7 +457,7 @@ export interface components {
         ContentPagesPostResponsesContentApplicationJsonSchemaData: components["schemas"]["typePage"] | components["schemas"]["typeBlog"] | components["schemas"]["typeContactForm"] | components["schemas"]["typeRaw"] | components["schemas"]["typeLink"];
         /** Pages (Bulk)_createPages_Response_201 */
         Pages__Bulk__createPages_Response_201: {
-            data?: components["schemas"]["ContentPagesPostResponsesContentApplicationJsonSchemaData"];
+            data?: components["schemas"]["ContentPagesPostResponsesContentApplicationJsonSchemaData"] | components["schemas"]["ContentPagesPostResponsesContentApplicationJsonSchemaData"][];
             meta?: components["schemas"]["ResponseMeta"];
         };
         /**
@@ -477,7 +477,7 @@ export interface components {
              * @description The ID of the channel where this page should be shown.
              * @default 1
              */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name?: string;
             /**
@@ -490,12 +490,12 @@ export interface components {
              * @description ID of any parent Web page.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /**
              * @description Specifies the order in which the page is displayed on the storefront. (Lower integers specify earlier display.)
              * @default 0
              */
-            sort_order: number;
+            sort_order?: number;
             /** @description Specifies the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
             type?: components["schemas"]["PagePutObjType"];
             /** @description HTML or variable that populates the element of this page, in default/desktop view. Required in a `POST` request if the page type is `raw`. */
@@ -525,7 +525,7 @@ export interface components {
              * @description Comma-separated list of SEO-relevant keywords to include in the element of this page.
              * @default
              */
-            meta_keywords: string | null;
+            meta_keywords?: string | null;
             /** @description Description contained within the element of this page. */
             meta_description?: string | null;
             /** @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store. */
@@ -579,7 +579,7 @@ export interface components {
              * @description The ID of the channel where this page should be shown.
              * @default 1
              */
-            channel_id: number;
+            channel_id?: number;
             /** @description The name of the page. Must be unique. */
             name?: string;
             /**
@@ -592,12 +592,12 @@ export interface components {
              * @description ID of any parent Web page.
              * @default 0
              */
-            parent_id: number;
+            parent_id?: number;
             /**
              * @description Specifies the order in which the page is displayed on the storefront. (Lower integers specify earlier display.)
              * @default 0
              */
-            sort_order: number;
+            sort_order?: number;
             /** @description Specifies the type of page. See [Pages V3 page types](/developer/api-reference/rest/admin/content/pages#page-types) for more about the differences. */
             type?: components["schemas"]["PagePutObjType"];
             /** @description HTML or variable that populates the element of this page, in default/desktop view. Required in a `POST` request if the page type is `raw`. */
@@ -627,7 +627,7 @@ export interface components {
              * @description Comma-separated list of SEO-relevant keywords to include in the element of this page.
              * @default
              */
-            meta_keywords: string | null;
+            meta_keywords?: string | null;
             /** @description Description contained within the element of this page. */
             meta_description?: string | null;
             /** @description Comma-separated list of keywords that shoppers can use to locate this page when searching the store. */
@@ -825,7 +825,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Not Found. One of more of the pages specified for deletion did not exist. Specified pages that did exist were successfully deleted. */
@@ -976,7 +976,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The page specified for deletion did not exist. */

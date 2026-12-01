@@ -226,9 +226,9 @@ export interface components {
             meta?: components["schemas"]["BatchResultMeta"];
         };
         /** SegmentsPostResponsesContentApplicationJsonSchemaDataItems */
-        SegmentsPostResponsesContentApplicationJsonSchemaDataItems: Record<string, never>;
+        SegmentsPostResponsesContentApplicationJsonSchemaDataItems: Record<string, unknown>;
         /** SegmentsPostResponsesContentApplicationJsonSchemaErrorsItemsErrors */
-        SegmentsPostResponsesContentApplicationJsonSchemaErrorsItemsErrors: Record<string, never>;
+        SegmentsPostResponsesContentApplicationJsonSchemaErrorsItemsErrors: Record<string, unknown>;
         /** SegmentsPostResponsesContentApplicationJsonSchemaErrorsItems */
         SegmentsPostResponsesContentApplicationJsonSchemaErrorsItems: {
             /** Format: double */
@@ -253,7 +253,7 @@ export interface components {
             meta: components["schemas"]["SegmentsPostResponsesContentApplicationJsonSchemaMeta"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /**
          * ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -294,7 +294,7 @@ export interface components {
          */
         SegmentsPutRequest: components["schemas"]["SegmentPut"][];
         /** SegmentsRemoveResponseDataItems */
-        SegmentsRemoveResponseDataItems: Record<string, never>;
+        SegmentsRemoveResponseDataItems: Record<string, unknown>;
         /**
          * SegmentsRemoveResponse
          * @description The response payload returned when *Segments* are deleted.
@@ -307,7 +307,7 @@ export interface components {
             meta?: components["schemas"]["BatchResultMeta"];
         };
         /** SegmentsRemoveWithErrorsResponseDataItems */
-        SegmentsRemoveWithErrorsResponseDataItems: Record<string, never>;
+        SegmentsRemoveWithErrorsResponseDataItems: Record<string, unknown>;
         /**
          * SegmentsRemoveWithErrorsResponse
          * @description A partial-success response returned when some *Segments* cannot be deleted. The `errors` array is populated and `meta.failed` is greater than zero.
@@ -381,7 +381,7 @@ export interface components {
             meta?: components["schemas"]["BatchResultMeta"];
         };
         /** ShopperProfilesRemoveResponseDataItems */
-        ShopperProfilesRemoveResponseDataItems: Record<string, never>;
+        ShopperProfilesRemoveResponseDataItems: Record<string, unknown>;
         /**
          * ShopperProfilesRemoveResponse
          * @description The response payload returned when *Shopper Profiles* are removed.
@@ -394,7 +394,7 @@ export interface components {
             meta?: components["schemas"]["BatchResultMeta"];
         };
         /** ShopperProfilesRemoveWithErrorsResponseDataItems */
-        ShopperProfilesRemoveWithErrorsResponseDataItems: Record<string, never>;
+        ShopperProfilesRemoveWithErrorsResponseDataItems: Record<string, unknown>;
         /**
          * ShopperProfilesRemoveWithErrorsResponse
          * @description A partial-success response returned when some *Shopper Profiles* cannot be removed. The `errors` array is populated and `meta.failed` is greater than zero.
@@ -424,7 +424,7 @@ export interface components {
             meta?: components["schemas"]["BatchResultMeta"];
         };
         /** SegmentsSegmentIdShopperProfilesPostResponsesContentApplicationJsonSchemaDataItems */
-        SegmentsSegmentIdShopperProfilesPostResponsesContentApplicationJsonSchemaDataItems: Record<string, never>;
+        SegmentsSegmentIdShopperProfilesPostResponsesContentApplicationJsonSchemaDataItems: Record<string, unknown>;
         /** SegmentsSegmentIdShopperProfilesPostResponsesContentApplicationJsonSchemaErrorsItemsErrors */
         SegmentsSegmentIdShopperProfilesPostResponsesContentApplicationJsonSchemaErrorsItemsErrors: {
             0?: string;

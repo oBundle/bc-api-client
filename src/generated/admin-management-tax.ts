@@ -215,7 +215,7 @@ export interface components {
          *     The tax property must be defined to associate a value.
          *     These values will be sent to the active tax provider during Tax Provider API operations whenever the associated customer is included in the operation.
          */
-        TaxCustomerTaxProperties: Record<string, never>;
+        TaxCustomerTaxProperties: Record<string, unknown>;
         /**
          * TaxCustomer
          * @description Represents a customer and their associated tax-related attributes.
@@ -234,7 +234,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Tax Customers_getTaxCustomers_Response_200 */
         Tax_Customers_getTaxCustomers_Response_200: {
             data?: components["schemas"]["TaxCustomer"][];
@@ -321,7 +321,7 @@ export interface components {
          * ProductTaxPropertyTaxProperties
          * @description A simple key-value pairing. The tax property must be defined to associate a value. These values will be sent to the active tax provider during Tax Provider API operations whenever the associated product is included in the operation.
          */
-        ProductTaxPropertyTaxProperties: Record<string, never>;
+        ProductTaxPropertyTaxProperties: Record<string, unknown>;
         /**
          * ProductTaxProperty
          * @description A collection of tax property values associated with a product.
@@ -382,7 +382,7 @@ export interface components {
              * @description Indicates whether a tax zone is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Settings that describe how a store displays prices to shoppers matched with this tax zone. */
             price_display_settings?: components["schemas"]["TaxZonePriceDisplaySettings"];
             /** @description Settings that describe which shoppers match this tax zone and help determine the most appropriate target for a shopper. You cannot define shopper target settings for the default tax zone because it must accommodate all shoppers who donʼt qualify for any other zone. */
@@ -404,12 +404,12 @@ export interface components {
              * @description Indicates whether to show both tax inclusive and tax exclusive prices when viewing product detail; for example, on product pages. This view applies to shoppers matched with this tax zone.
              * @default false
              */
-            show_both_on_detail_view: boolean;
+            show_both_on_detail_view?: boolean;
             /**
              * @description Indicates whether to show both tax inclusive and tax exclusive prices when viewing a list of products; for example, on category and brand pages. This view applies to shoppers matched with this tax zone.
              * @default false
              */
-            show_both_on_list_view: boolean;
+            show_both_on_list_view?: boolean;
         };
         /** TaxZonePostShopperTargetSettingsLocationsItems */
         TaxZonePostShopperTargetSettingsLocationsItems: {
@@ -437,7 +437,7 @@ export interface components {
              * @description Indicates whether a tax zone is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Settings that describe how a store displays prices to shoppers matched with this tax zone. */
             price_display_settings?: components["schemas"]["TaxZonePostPriceDisplaySettings"];
             /** @description Settings that describe which shoppers match this tax zone and help determine the most appropriate target for a shopper. */
@@ -488,7 +488,7 @@ export interface components {
              * @description Indicates whether a tax zone is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Settings that describe how a store displays prices to shoppers matched with this tax zone. */
             price_display_settings?: components["schemas"]["TaxZonePutPriceDisplaySettings"];
             /** @description Settings that describe which shoppers match this tax zone and help determine the most appropriate target for a shopper. You cannot define shopper target settings for the default tax zone because it must accommodate all shoppers who donʼt qualify for any other zone. */
@@ -517,7 +517,7 @@ export interface components {
              * @description Indicates whether a tax rate is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Tax Rate ID. Internal identifier to update and delete a specific tax rate. */
             id?: number;
             /** @description The human-readable name for this tax zone. The name appears in the store control panel and may be visible to shoppers, depending on store tax settings. */
@@ -526,7 +526,7 @@ export interface components {
              * @description Allows for compounding tax rates, common in certain jurisdictions.
              * @default 1
              */
-            priority: number;
+            priority?: number;
             /** @description ID of an associated tax zone. You must associate a tax rate with a tax zone. */
             tax_zone_id?: number;
         };
@@ -570,14 +570,14 @@ export interface components {
              * @description Indicates whether a tax rate is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description The human-readable name for this tax zone. The name appears in the store control panel and may be visible to shoppers, depending on store tax settings. */
             name: string;
             /**
              * @description Allows for compounding tax rates, common in certain jurisdictions.
              * @default 1
              */
-            priority: number;
+            priority?: number;
             /** @description ID of an associated tax zone. You must associate a tax rate with a tax zone. */
             tax_zone_id: number;
         };
@@ -604,7 +604,7 @@ export interface components {
              * @description Indicates whether a tax rate is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Tax Rate ID. Internal identifier to update and delete a specific tax rate. */
             id: number;
             /** @description The human-readable name for this tax zone. The name appears in the store control panel and may be visible to shoppers, depending on store tax settings. */
@@ -613,7 +613,7 @@ export interface components {
              * @description Allows for compounding tax rates, common in certain jurisdictions.
              * @default 1
              */
-            priority: number;
+            priority?: number;
             /** @description ID of an associated tax zone. You must associate a tax rate with a tax zone. */
             tax_zone_id?: number;
         };
@@ -646,7 +646,7 @@ export interface components {
              * @description Whether to show prices as tax inclusive or tax exclusive across all invoices, or use the shopperʼs tax zone for price display on invoices.
              * @default ZONE
              */
-            invoice_price_display_strategy: components["schemas"]["TaxSettingsPriceDisplaySettingsInvoicePriceDisplayStrategy"];
+            invoice_price_display_strategy?: components["schemas"]["TaxSettingsPriceDisplaySettingsInvoicePriceDisplayStrategy"];
         };
         /**
          * TaxSettingsFallbackStrategy
@@ -679,37 +679,37 @@ export interface components {
              * @description Describes the fallback behavior that applies when a tax provider produces an error. A merchant may decide to use a flat 10% fallback tax rate, their basic tax settings, or to block the transaction until they achieve a successful result.
              * @default FIXED
              */
-            fallback_strategy: components["schemas"]["TaxSettingsFallbackStrategy"];
+            fallback_strategy?: components["schemas"]["TaxSettingsFallbackStrategy"];
             /**
              * @description This setting applies only if a merchant enters tax-inclusive prices. When enabled, the store subtracts the itemʼs store tax rate before calculating tax using the shopperʼs tax zone. The tax-exclusive amount will be the same across all tax zones. When disabled, the tax-inclusive price remains the same across all tax zones; only the tax amount will vary based on the shopperʼs location. The tax-exclusive amount may vary among tax zones. These calculations are relevant for tax pricing and tax quotations that use basic tax.
              * @default true
              */
-            should_subtract_store_tax: boolean;
+            should_subtract_store_tax?: boolean;
             /**
              * @description This setting determines which tax zone a store uses to estimate tax for guest shoppers. When enabled, the store identifies a country-level tax zone based on the geolocation of a guest shopper. The store then applies the corresponding tax zone to estimate taxes. When disabled, the store identifies the zone using the provided `guest_shopper_tax_zone_id` field instead. Only the tax zones you configure can be matched to the guest shopper's geolocation.
              * @default false
              */
-            should_use_geolocation_to_determine_guest_shopper_tax_zone: boolean;
+            should_use_geolocation_to_determine_guest_shopper_tax_zone?: boolean;
             /**
              * @description ID for the tax zone a store uses when estimating tax for guest shoppers. The store uses this zone if you disable `should_use_geolocation_to_determine_guest_shopper_tax_zone`. The store also uses this zone if there is no matching country-level tax zone for the geolocation.
              * @default 1
              */
-            guest_shopper_tax_zone_id: number;
+            guest_shopper_tax_zone_id?: number;
             /**
              * @description ID for the tax zone a store uses when subtracting store tax. This setting applies only if a merchant enters tax-inclusive prices and subtracts store tax before tax calculation.
              * @default 1
              */
-            store_tax_zone_id: number;
+            store_tax_zone_id?: number;
             /**
              * @description This setting determines whether BigCommerce submits tax documents to third-party tax providers when orders are created or when payments are captured online.
              * @default ON_PAYMENT_CAPTURE
              */
-            document_submission_strategy: components["schemas"]["TaxSettingsDocumentSubmissionStrategy"];
+            document_submission_strategy?: components["schemas"]["TaxSettingsDocumentSubmissionStrategy"];
             /**
              * @description This setting affects the rounding behavior of tax amounts calculated by the basic tax provider. The NO_ROUNDING option offers a high accuracy total tax amount for orders. The RATE_RESULT_ROUNDING option means every resulting tax rate amount has been rounded based on the active currency's precision settings. The UNIT_LEVEL_ROUNDING option means we calculate the rounded amount per unit, and then multiply this amount by the line item quantity. Note that tax is always calculated on the line item amount after discounts.
              * @default RATE_RESULT_ROUNDING
              */
-            rounding_strategy: components["schemas"]["TaxSettingsRoundingStrategy"];
+            rounding_strategy?: components["schemas"]["TaxSettingsRoundingStrategy"];
         };
         /** Tax Settings_getTaxSettings_Response_200 */
         Tax_Settings_getTaxSettings_Response_200: {
@@ -742,7 +742,7 @@ export interface components {
              * @description Indicates whether a tax zone is enabled. Tax operations are only for enabled zones.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             /** @description Settings that describe how a store displays prices to shoppers matched with this tax zone. */
             price_display_settings?: components["schemas"]["TaxZonePriceDisplaySettings"];
             /** @description Settings that describe which shoppers match this tax zone and help determine the most appropriate target for a shopper. You cannot define shopper target settings for the default tax zone because it must accommodate all shoppers who donʼt qualify for any other zone. */
@@ -763,9 +763,9 @@ export type $defs = Record<string, never>;
 export interface operations {
     taxCustomers_getTaxCustomers: {
         parameters: {
-            query?: {
+            query: {
                 /** @description ID of customer. To target multiple customers, provide a comma-separated list of IDs such as `12,34,56`. */
-                "customer_id:in"?: number[];
+                "customer_id:in": number[];
             };
             header: {
                 /** @description The [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) of the response body. */
@@ -853,7 +853,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -997,7 +997,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -1112,7 +1112,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -1227,7 +1227,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1335,7 +1335,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

@@ -1104,7 +1104,7 @@ export interface components {
          * ProductOptionOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. If no data is available, returns `null`.
          */
-        ProductOptionOptionValueBaseValueData: Record<string, never>;
+        ProductOptionOptionValueBaseValueData: Record<string, unknown>;
         /**
          * productOptionOptionValue_Full
          * @description Product Option `option_value`.
@@ -1243,7 +1243,7 @@ export interface components {
          * ProductModifierOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. If no data is available, returns `null`.
          */
-        ProductModifierOptionValueBaseValueData: Record<string, never>;
+        ProductModifierOptionValueBaseValueData: Record<string, unknown>;
         /**
          * AdjusterFullAdjuster
          * @description The type of adjuster for either the price or the weight of the variant, when the modifier value is selected on the storefront.
@@ -1469,7 +1469,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -1480,7 +1480,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["CatalogProductsGetResponsesContentApplicationJsonSchemaDataItemsBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -1503,13 +1503,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
             /** @description The channels to which the product is assigned. This field only appears in the response if you include `channels` in the `include` query parameter. */
@@ -2040,7 +2040,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -2051,7 +2051,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["ProductBaseResponseBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -2076,13 +2076,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
         };
@@ -2108,7 +2108,7 @@ export interface components {
          * DetailedErrors
          * @description Each key-value pair describes a failure or partial success case.
          */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** errorResponse_409 */
         errorResponse_409: {
             code?: number;
@@ -2313,9 +2313,9 @@ export interface components {
             mpn?: string;
             gtin?: string;
             /** @description Product ID */
-            product_id: number;
+            product_id?: number;
             /** @description Variant ID */
-            id: number;
+            id?: number;
             /** @description A unique user-defined alphanumeric product code/stock keeping unit (SKU). The SKU is always unique regardless of the letter case for both products and variants. */
             sku: string;
             sku_id?: number;
@@ -2503,14 +2503,14 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Products_createProduct_Response_200 */
         Products_createProduct_Response_200: {
             data?: components["schemas"]["product_Full"];
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductRequestConflictError */
         CreateProductRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -2547,7 +2547,7 @@ export interface components {
          */
         CatalogProductsDeleteParametersType: "digital" | "physical";
         /** CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** DeleteProductsRequestUnprocessableEntityError */
         DeleteProductsRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors"];
@@ -2792,7 +2792,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -2803,7 +2803,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["CatalogProductsProductIdGetResponsesContentApplicationJsonSchemaDataBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -2826,13 +2826,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
             /** @description The channels to which the product is assigned. This field only appears in the response if you include `channels` in the `include` query parameter. */
@@ -3125,7 +3125,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductRequestConflictError */
         UpdateProductRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -3405,7 +3405,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateBulkPricingRuleRequestConflictError */
         UpdateBulkPricingRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -3468,7 +3468,7 @@ export interface components {
             meta?: components["schemas"]["MetaPaginationObject"];
         };
         /** beta5DetailedErrors */
-        beta5DetailedErrors: Record<string, never>;
+        beta5DetailedErrors: Record<string, unknown>;
         /**
          * beta5ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -3696,7 +3696,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductComplexRuleRequestConflictError */
         CreateProductComplexRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors"];
@@ -3943,7 +3943,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductComplexRuleRequestConflictError */
         UpdateProductComplexRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -4030,7 +4030,7 @@ export interface components {
             meta?: components["schemas"]["metaCollectionFull"];
         };
         /** GeneralErrorWithErrorsErrors */
-        GeneralErrorWithErrorsErrors: Record<string, never>;
+        GeneralErrorWithErrorsErrors: Record<string, unknown>;
         /** GeneralErrorWithErrors */
         GeneralErrorWithErrors: {
             /** @description The HTTP status code. */
@@ -4074,7 +4074,7 @@ export interface components {
          * metaEmptyFull
          * @description Response metadata.
          */
-        metaEmptyFull: Record<string, never>;
+        metaEmptyFull: Record<string, unknown>;
         /** Custom fields_createProductCustomField_Response_200 */
         Custom_fields_createProductCustomField_Response_200: {
             data?: components["schemas"]["customFieldData"];
@@ -4235,7 +4235,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateProductImageRequestBadRequestError */
-        CreateProductImageRequestBadRequestError: Record<string, never>;
+        CreateProductImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateProductImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -4355,7 +4355,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** UpdateProductImageRequestBadRequestError */
-        UpdateProductImageRequestBadRequestError: Record<string, never>;
+        UpdateProductImageRequestBadRequestError: Record<string, unknown>;
         /**
          * UpdateProductImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -4445,11 +4445,11 @@ export interface components {
          */
         metafield_Base: {
             /** @description The name of the field, for example: `location_id`, `color`. Required for POST. */
-            key: string;
+            key?: string;
             /** @description The value of the field, for example: `1`, `blue`. You must enter a JSON formatted string for [ShipperHQ](/developer/docs/admin/store-configuration/shipping/shipper-hq#shipperhq-object-properties) metafields. Required for POST. */
             value: string;
             /** @description Namespace for the metafield, for organizational purposes. This is set by the developer. Required for POST. */
-            namespace: string;
+            namespace?: string;
             /**
              * @description Determines the visibility and writeability of the field by other API consumers.
              *
@@ -4461,7 +4461,7 @@ export interface components {
              *     |`read_and_sf_access`|Visible to other API consumers, including on storefront|
              *     |`write_and_sf_access`|Open for reading and writing by other API consumers, including on storefront|
              */
-            permission_set: components["schemas"]["MetafieldBasePermissionSet"];
+            permission_set?: components["schemas"]["MetafieldBasePermissionSet"];
             /** @description Description for the metafields. */
             description?: string;
         };
@@ -4479,7 +4479,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductMetafieldRequestConflictError */
         CreateProductMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -4751,7 +4751,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -5137,7 +5137,7 @@ export interface components {
              */
             average_variant_price?: number;
             /** @description Lowest priced variant in the store */
-            lowest_variant_price?: string;
+            lowest_variant_price?: number;
             oldest_variant_date?: string;
             newest_variant_date?: string;
         };
@@ -5623,7 +5623,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request did not include an `id` or a filter. At least one is required so that you do not inadvertently delete every product in the store. */
@@ -5765,7 +5765,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -5892,7 +5892,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @description Unique ID of the *Bulk Pricing Rule*. Read-Only. */
-                    id: number;
+                    id?: number;
                     /**
                      * @description The minimum inclusive quantity of a product to satisfy this rule. Must be greater than or equal to zero. For `fixed` rules, the minimum quantity canʼt be less than two.
                      *     Required in /POST.
@@ -5979,7 +5979,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource or parent resource was not found. */
@@ -6047,7 +6047,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Error response for batch PUT of Category Assignments. Includes the errors for each reference id. */
@@ -6084,7 +6084,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description At least one filter must be provided in order to delete category assignments */
@@ -6152,7 +6152,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Error response for batch PUT of Channel Assignments. Includes the errors for each reference id. */
@@ -6189,7 +6189,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description At least one filter must be provided in order to delete channel assignments */
@@ -6443,7 +6443,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -6712,7 +6712,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description General Error */
@@ -6804,6 +6804,16 @@ export interface operations {
         requestBody?: {
             content: {
                 "application/json": components["schemas"]["productImage_Post_Put"];
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description The image file.
+                     */
+                    image_file: Blob;
+                    is_thumbnail?: boolean;
+                    sort_order?: number;
+                    description?: string;
+                };
             };
         };
         responses: {
@@ -6973,7 +6983,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -7191,7 +7201,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -7551,7 +7561,7 @@ export interface operations {
                      * @description The title for the product review.
                      *     Required in /POST.
                      */
-                    title: string;
+                    title?: string;
                     /** @description The text for the product review. */
                     text?: string;
                     /** @description The status of the product review. Must be one of `approved`, `disapproved` or `pending`. */
@@ -7566,7 +7576,7 @@ export interface operations {
                      * Format: date-time
                      * @description Date the product was reviewed. Required in /POST.
                      */
-                    date_reviewed: string;
+                    date_reviewed?: string;
                 };
             };
         };
@@ -7614,7 +7624,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -7846,7 +7856,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

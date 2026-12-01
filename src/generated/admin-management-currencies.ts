@@ -94,7 +94,7 @@ export interface components {
             /** @description Specifies the store’s default currency display format. For write operations, only true value is accepted. When set to true, it cannot be unset, only overridden. */
             is_default?: boolean;
             /** @description 2-letter ISO Alpha-2 code for this currency’s country. */
-            country_iso2?: string;
+            country_iso2?: string | null;
             /** @description Default 3-letter ISO 4217 code for this currency. */
             default_for_country_codes?: string[];
             /** @description 3-letter ISO 4217 code for this currency. */
@@ -277,7 +277,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -355,7 +355,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

@@ -224,7 +224,7 @@ export interface components {
          * WidgetBaseWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetBaseWidgetConfiguration: Record<string, never>;
+        WidgetBaseWidgetConfiguration: Record<string, unknown>;
         /**
          * WidgetSchemaTabType
          * @description The type of setting component to display.
@@ -238,7 +238,7 @@ export interface components {
          *     For examples of each type of setting, see [Page Builder > Schema Settings](/developer/docs/admin/widgets-and-scripts/input-reference/schema#alignment) in Theme Docs.
          * @enum {string}
          */
-        WidgetSchemaTabSectionsItemsSettingsItemsType: "alignment" | "boolean" | "boxModel" | "code" | "color" | "imageManager" | "input" | "number" | "productId" | "productImage" | "range" | "regexInput" | "select" | "text" | "toggle";
+        WidgetSchemaTabSectionsItemsSettingsItemsType: "alignment" | "boolean" | "boxModel" | "code" | "color" | "imageManager" | "input" | "number" | "productId" | "productImage" | "range" | "regexInput" | "select" | "text" | "toggle" | "element";
         /** WidgetSchemaTabSectionsItemsSettingsItemsTypeMetaSelectOptionsItems */
         WidgetSchemaTabSectionsItemsSettingsItemsTypeMetaSelectOptionsItems: {
             label?: string;
@@ -279,7 +279,7 @@ export interface components {
             /** @description The variable name where the setting value will be available in the widget template. */
             id?: string;
             /** @description The default value to use when rendering the widget for the first time. Make sure to set sensible defaults to make your widget easier to use. */
-            default?: string;
+            default?: unknown;
             /** @description Additional information needed based on the selected setting type. */
             typeMeta?: components["schemas"]["WidgetSchemaTabSectionsItemsSettingsItemsTypeMeta"];
             /** @description An optional property that can be added to each setting to control whether it should be displayed to the user while editing in Page Builder. This does not clear the value in the setting, just controls the display of the setting. */
@@ -329,7 +329,7 @@ export interface components {
          *     For examples of each type of setting, see [Page Builder > Schema Settings](/developer/docs/admin/widgets-and-scripts/input-reference/schema#alignment) in Theme Docs.
          * @enum {string}
          */
-        WidgetSchemaHiddenSettingsItemsType: "alignment" | "boolean" | "boxModel" | "code" | "color" | "imageManager" | "input" | "number" | "productId" | "productImage" | "range" | "regexInput" | "select" | "text" | "toggle";
+        WidgetSchemaHiddenSettingsItemsType: "alignment" | "boolean" | "boxModel" | "code" | "color" | "imageManager" | "input" | "number" | "productId" | "productImage" | "range" | "regexInput" | "select" | "text" | "toggle" | "element";
         /** WidgetSchemaHiddenSettingsItemsTypeMetaSelectOptionsItems */
         WidgetSchemaHiddenSettingsItemsTypeMetaSelectOptionsItems: {
             label?: string;
@@ -370,7 +370,7 @@ export interface components {
             /** @description The variable name where the setting value will be available in the widget template. */
             id?: string;
             /** @description The default value to use when rendering the widget for the first time. Make sure to set sensible defaults to make your widget easier to use. */
-            default?: string;
+            default?: unknown;
             /** @description Additional information needed based on the selected setting type. */
             typeMeta?: components["schemas"]["WidgetSchemaHiddenSettingsItemsTypeMeta"];
             /** @description An optional property that can be added to each setting to control whether it should be displayed to the user while editing in Page Builder. This does not clear the value in the setting, just controls the display of the setting. */
@@ -399,7 +399,7 @@ export interface components {
             /** @description name for each element in the list */
             entryLabel?: string;
             /** @description used to display an image stored at the specified attribute name */
-            thumbnail?: components["schemas"]["WidgetSchemaArrayThumbnail"];
+            thumbnail?: components["schemas"]["WidgetSchemaArrayThumbnail"] | string;
             /** @description The schema used for each element in the array. */
             schema?: components["schemas"]["WidgetSchemaArraySchemaItems"][];
         };
@@ -445,7 +445,7 @@ export interface components {
              * @description A read-only value. Do not attempt to set or modify this value in a POST or PUT operation.
              * @default default
              */
-            icon_name: string;
+            icon_name?: string;
         };
         /** widget_Full */
         widget_Full: {
@@ -488,7 +488,7 @@ export interface components {
              * @description Sets the placement as either inactive or active.
              * @default inactive
              */
-            status: components["schemas"]["PlacementBaseStatus"];
+            status?: components["schemas"]["PlacementBaseStatus"];
             /**
              * Format: uuid
              * @description The primary identifier.
@@ -553,7 +553,7 @@ export interface components {
             meta?: components["schemas"]["metaCollection"];
         };
         /** ErrorBaseErrors */
-        ErrorBaseErrors: Record<string, never>;
+        ErrorBaseErrors: Record<string, unknown>;
         /**
          * error_Base
          * @description Error payload for the BigCommerce API.
@@ -579,7 +579,7 @@ export interface components {
              * @description Sets the placement as either inactive or active.
              * @default inactive
              */
-            status: components["schemas"]["PlacementBaseStatus"];
+            status?: components["schemas"]["PlacementBaseStatus"];
             /** @description A widget identifier. */
             widget_uuid: string;
             /** @description The template file that you would like to target. */
@@ -591,7 +591,7 @@ export interface components {
          * Meta
          * @description Response metadata.
          */
-        Meta: Record<string, never>;
+        Meta: Record<string, unknown>;
         /** Placement_createPlacement_Response_200 */
         Placement_createPlacement_Response_200: {
             data?: components["schemas"]["placement_Full"];
@@ -614,7 +614,7 @@ export interface components {
              * @description Sets the placement as either inactive or active.
              * @default inactive
              */
-            status: components["schemas"]["PlacementBaseStatus"];
+            status?: components["schemas"]["PlacementBaseStatus"];
             /** @description The template file that you would like to target. */
             template_file?: string;
             /** @description A widget identifier. */
@@ -646,7 +646,7 @@ export interface components {
          * WidgetPostWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetPostWidgetConfiguration: Record<string, never>;
+        WidgetPostWidgetConfiguration: Record<string, unknown>;
         /** widget_Post */
         widget_Post: {
             /** @description User friendly name. */
@@ -718,7 +718,7 @@ export interface components {
          * WidgetTemplatePreviewWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetTemplatePreviewWidgetConfiguration: Record<string, never>;
+        WidgetTemplatePreviewWidgetConfiguration: Record<string, unknown>;
         /** WidgetTemplatePreview */
         WidgetTemplatePreview: {
             /** @description The JSON data that populates the template. */
@@ -970,7 +970,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -1237,7 +1237,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -1498,7 +1498,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

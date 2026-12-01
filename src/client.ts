@@ -108,12 +108,50 @@ function isPassthroughBody(body: unknown): body is NonNullable<RequestInit['body
   );
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+}
+
+function hasFile(body: unknown): body is Record<string, unknown> {
+  return isPlainObject(body) && Object.values(body).some((value) => value instanceof Blob);
+}
+
+function fileName(field: string, blob: Blob): string {
+  if (blob instanceof File && blob.name) {
+    return blob.name;
+  }
+  const subtype = blob.type.split('/')[1]?.split(/[+;]/)[0];
+  return subtype ? `${field}.${subtype}` : field;
+}
+
+export function toFormData(body: Record<string, unknown>): FormData {
+  return Object.entries(body)
+    .filter(([, value]) => value !== undefined && value !== null)
+    .reduce((form, [field, value]) => {
+      if (value instanceof Blob) {
+        form.append(field, value, fileName(field, value));
+      } else {
+        form.append(field, typeof value === 'object' ? JSON.stringify(value) : String(value));
+      }
+      return form;
+    }, new FormData());
+}
+
+function isBinaryContentType(contentType: string): boolean {
+  return contentType !== '' && !/json|^text\/|xml|javascript|x-www-form-urlencoded/i.test(contentType);
+}
+
 async function parseBody(response: Response): Promise<unknown> {
+  const contentType = response.headers.get('content-type') ?? '';
+  if (isBinaryContentType(contentType)) {
+    const blob = await response.blob();
+    return blob.size === 0 ? undefined : blob;
+  }
   const text = await response.text();
   if (text.length === 0) {
     return undefined;
   }
-  if (!(response.headers.get('content-type') ?? '').includes('json')) {
+  if (!contentType.includes('json')) {
     return text;
   }
   try {
@@ -191,6 +229,9 @@ export function createClient(options: ClientOptions): BigCommerceClient {
     }
     if (isPassthroughBody(request.body)) {
       return { method, headers: { ...headers, ...request.headers }, body: request.body };
+    }
+    if (hasFile(request.body)) {
+      return { method, headers: { ...headers, ...request.headers }, body: toFormData(request.body) };
     }
     return {
       method,

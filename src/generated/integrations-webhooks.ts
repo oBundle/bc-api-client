@@ -84,7 +84,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** HooksGetResponsesContentApplicationJsonSchemaDataItemsHeaders */
-        HooksGetResponsesContentApplicationJsonSchemaDataItemsHeaders: Record<string, never>;
+        HooksGetResponsesContentApplicationJsonSchemaDataItemsHeaders: Record<string, unknown>;
         /** HooksGetResponsesContentApplicationJsonSchemaDataItems */
         HooksGetResponsesContentApplicationJsonSchemaDataItems: {
             id?: number;
@@ -147,7 +147,7 @@ export interface components {
          * WebhookBaseHeaders
          * @description Headers used to validate that webhooks are active. You can pass in any number of custom headers to validate webhooks are being returned.
          */
-        WebhookBaseHeaders: Record<string, never>;
+        WebhookBaseHeaders: Record<string, unknown>;
         /** webhook_Base */
         webhook_Base: {
             /** @description Event you subscribe to. */
@@ -163,7 +163,7 @@ export interface components {
          * WebhookFullHeaders
          * @description Headers used to validate that webhooks are active. You can pass in any number of custom headers to validate webhooks are being returned.
          */
-        WebhookFullHeaders: Record<string, never>;
+        WebhookFullHeaders: Record<string, unknown>;
         /** webhook_Full */
         webhook_Full: {
             /** @description ID of the webhook. */
@@ -203,7 +203,7 @@ export interface components {
             errors?: unknown;
         };
         /** HooksWebhookIdGetResponsesContentApplicationJsonSchemaDataHeaders */
-        HooksWebhookIdGetResponsesContentApplicationJsonSchemaDataHeaders: Record<string, never>;
+        HooksWebhookIdGetResponsesContentApplicationJsonSchemaDataHeaders: Record<string, unknown>;
         /** HooksWebhookIdGetResponsesContentApplicationJsonSchemaData */
         HooksWebhookIdGetResponsesContentApplicationJsonSchemaData: {
             id?: number;
@@ -228,7 +228,7 @@ export interface components {
          * WebhookPutHeaders
          * @description Headers used to validate that webhooks are active. You can pass in any number of custom headers to validate webhooks are being returned.
          */
-        WebhookPutHeaders: Record<string, never>;
+        WebhookPutHeaders: Record<string, unknown>;
         /** webhook_Put */
         webhook_Put: {
             /** @description Event you subscribe to. */
@@ -241,7 +241,7 @@ export interface components {
             headers?: components["schemas"]["WebhookPutHeaders"] | null;
         };
         /** HooksWebhookIdPutResponsesContentApplicationJsonSchemaDataHeaders */
-        HooksWebhookIdPutResponsesContentApplicationJsonSchemaDataHeaders: Record<string, never>;
+        HooksWebhookIdPutResponsesContentApplicationJsonSchemaDataHeaders: Record<string, unknown>;
         /** HooksWebhookIdPutResponsesContentApplicationJsonSchemaData */
         HooksWebhookIdPutResponsesContentApplicationJsonSchemaData: {
             id?: number;
@@ -263,7 +263,7 @@ export interface components {
             meta?: unknown;
         };
         /** HooksWebhookIdDeleteResponsesContentApplicationJsonSchemaDataHeaders */
-        HooksWebhookIdDeleteResponsesContentApplicationJsonSchemaDataHeaders: Record<string, never>;
+        HooksWebhookIdDeleteResponsesContentApplicationJsonSchemaDataHeaders: Record<string, unknown>;
         /** HooksWebhookIdDeleteResponsesContentApplicationJsonSchemaData */
         HooksWebhookIdDeleteResponsesContentApplicationJsonSchemaData: {
             id?: number;
@@ -288,7 +288,7 @@ export interface components {
          * HooksAdminGetResponsesContentApplicationJsonSchemaDataHooksListItemsHeaders
          * @description You can pass in any number of custom headers to validate webhooks being returned.
          */
-        HooksAdminGetResponsesContentApplicationJsonSchemaDataHooksListItemsHeaders: Record<string, never>;
+        HooksAdminGetResponsesContentApplicationJsonSchemaDataHooksListItemsHeaders: Record<string, unknown>;
         /**
          * HooksAdminGetResponsesContentApplicationJsonSchemaDataHooksListItemsStatus
          * @description The webhook status.
@@ -313,7 +313,7 @@ export interface components {
              * @description If the webhook is active or not. A webhook subscription becomes deactivated after 90 days of inactivity.
              * @default true
              */
-            is_active: boolean;
+            is_active?: boolean;
             /** @description The time the webhook was created, represented in UNIX epoch time. */
             created_at?: number;
             /** @description The time the webhook was most recently updated, represented in UNIX epoch time. */
@@ -620,7 +620,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Malformed request syntax. Typically need to fix the JSON request body to resend successfully. */

@@ -236,7 +236,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Sites_createSite_Response_201 */
         Sites_createSite_Response_201: {
             data?: components["schemas"]["_site"];
@@ -251,7 +251,7 @@ export interface components {
             type?: string;
         };
         /** ErrorDetailedFullErrors */
-        ErrorDetailedFullErrors: Record<string, never>;
+        ErrorDetailedFullErrors: Record<string, unknown>;
         /** errorDetailed_Full */
         errorDetailed_Full: {
             errors?: components["schemas"]["ErrorDetailedFullErrors"];
@@ -332,9 +332,9 @@ export interface components {
             certificate?: components["schemas"]["CertificateWrite"];
         };
         /** EmptyResponseData */
-        EmptyResponseData: Record<string, never>;
+        EmptyResponseData: Record<string, unknown>;
         /** EmptyResponseMeta */
-        EmptyResponseMeta: Record<string, never>;
+        EmptyResponseMeta: Record<string, unknown>;
         /** EmptyResponse */
         EmptyResponse: {
             data?: components["schemas"]["EmptyResponseData"];
@@ -440,7 +440,7 @@ export interface components {
          * _errors
          * @description The keys and values in an errors object will vary depending on the error received.
          */
-        _errors: Record<string, never>;
+        _errors: Record<string, unknown>;
         /** CreateSiteRouteRequestUnprocessableEntityError */
         CreateSiteRouteRequestUnprocessableEntityError: {
             /** @description General error message */
@@ -459,7 +459,7 @@ export interface components {
          * _metaEmpty
          * @description Empty meta object; may be used later.
          */
-        _metaEmpty: Record<string, never>;
+        _metaEmpty: Record<string, unknown>;
         /** UpdateSiteRoutesRequestUnprocessableEntityError */
         UpdateSiteRoutesRequestUnprocessableEntityError: {
             /** @description The HTTP status code. */
@@ -716,7 +716,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1006,7 +1006,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

@@ -113,7 +113,7 @@ export interface components {
          * TranslationDefinitionKeys
          * @description Language keys for the template. User-defined. Should match any language keys used in the template.
          */
-        TranslationDefinitionKeys: Record<string, never>;
+        TranslationDefinitionKeys: Record<string, unknown>;
         /** TranslationDefinition */
         TranslationDefinition: {
             /** @description Locale code for this language, such as 'en', 'en-us', 'fr-ca'. */
@@ -130,7 +130,11 @@ export interface components {
         /** AbandondedCartEmail */
         AbandondedCartEmail: {
             id?: number;
-            notify_at_minutes?: components["schemas"]["NotifyAtMinutes"];
+            /**
+             * @description Describes when this email will be sent, in minutes. Only supports certain intervals described in the enum.
+             * @enum {integer}
+             */
+            notify_at_minutes?: 60 | 120 | 180 | 240 | 300 | 360 | 420 | 480 | 540 | 600 | 660 | 720 | 780 | 840 | 900 | 960 | 1020 | 1080 | 1140 | 1200 | 1260 | 1320 | 1380 | 1440 | 2880 | 4320 | 5760 | 7200 | 8640 | 10080 | 11520 | 12960 | 14400;
             coupon_code?: components["schemas"]["CouponCode"];
             template?: components["schemas"]["Template"];
             is_active?: boolean;
@@ -140,7 +144,7 @@ export interface components {
          * metaCollection_open
          * @description Response metadata.
          */
-        metaCollection_open: Record<string, never>;
+        metaCollection_open: Record<string, unknown>;
         /** Abandoned Cart Emails_getAbandonedCartEmailTemplates_Response_200 */
         Abandoned_Cart_Emails_getAbandonedCartEmailTemplates_Response_200: {
             data?: components["schemas"]["AbandondedCartEmail"][];
@@ -355,7 +359,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -378,7 +382,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Abandoned_Cart_Emails_getDefaultAbandonedCartEmailTemplate_Response_200"];
+                    "application/json": {
+                        data?: components["schemas"]["Abandoned_Cart_Emails_getDefaultAbandonedCartEmailTemplate_Response_200"];
+                        meta?: Record<string, unknown>;
+                    };
                 };
             };
         };

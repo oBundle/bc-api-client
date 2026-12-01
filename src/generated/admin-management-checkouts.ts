@@ -750,7 +750,7 @@ export interface components {
             id?: string;
         };
         /** CheckoutConsignmentsItemsShippingAddress */
-        CheckoutConsignmentsItemsShippingAddress: Record<string, never>;
+        CheckoutConsignmentsItemsShippingAddress: Record<string, unknown>;
         /** CheckoutConsignmentsItemsAddressCustomFieldsItems */
         CheckoutConsignmentsItemsAddressCustomFieldsItems: {
             field_id?: string;
@@ -991,7 +991,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Checkout_getCheckout_Response_200 */
         Checkout_getCheckout_Response_200: {
             data?: components["schemas"]["Checkout"];
@@ -1635,7 +1635,7 @@ export interface components {
             meta?: components["schemas"]["MetaOpen"];
         };
         /** CheckoutsCheckoutIdTokenPostResponsesContentApplicationJsonSchemaErrors */
-        CheckoutsCheckoutIdTokenPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CheckoutsCheckoutIdTokenPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateCheckoutTokenRequestUnauthorizedError */
         CreateCheckoutTokenRequestUnauthorizedError: {
             /** @description The HTTP status code. */

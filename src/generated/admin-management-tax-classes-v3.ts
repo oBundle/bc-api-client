@@ -56,7 +56,7 @@ export interface components {
          * TaxClassCollectionEnvelopeMeta
          * @description Response metadata (may be an empty object).
          */
-        TaxClassCollectionEnvelopeMeta: Record<string, never>;
+        TaxClassCollectionEnvelopeMeta: Record<string, unknown>;
         /** TaxClassCollectionEnvelope */
         TaxClassCollectionEnvelope: {
             data: components["schemas"]["TaxClassResource"][];
@@ -79,7 +79,7 @@ export interface components {
             };
         };
         /** ProblemResponseEnvelopeMeta */
-        ProblemResponseEnvelopeMeta: Record<string, never>;
+        ProblemResponseEnvelopeMeta: Record<string, unknown>;
         /** ProblemResponseEnvelope */
         ProblemResponseEnvelope: {
             errors?: components["schemas"]["Problem"][];
@@ -260,7 +260,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Delete failed (e.g., class not found). */

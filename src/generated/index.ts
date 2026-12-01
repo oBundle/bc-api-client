@@ -38,28 +38,26 @@ import type { paths as P34 } from './admin-management-price-lists.ts';
 import type { paths as P35 } from './admin-management-pricing.ts';
 import type { paths as P36 } from './admin-management-promotion-settings.ts';
 import type { paths as P37 } from './admin-management-promotions.ts';
-import type { paths as P38 } from './admin-management-redirects.ts';
-import type { paths as P39 } from './admin-management-scripts.ts';
-import type { paths as P40 } from './admin-management-settings.ts';
-import type { paths as P41 } from './admin-management-shipping-v2.ts';
-import type { paths as P42 } from './admin-management-shipping-v3.ts';
-import type { paths as P43 } from './admin-management-sites.ts';
-import type { paths as P44 } from './admin-management-store-information-v2.ts';
-import type { paths as P45 } from './admin-management-store-information-v3.ts';
-import type { paths as P46 } from './admin-management-subscribers.ts';
-import type { paths as P47 } from './admin-management-system-logs.ts';
-import type { paths as P48 } from './admin-management-tax.ts';
-import type { paths as P49 } from './admin-management-tax-classes-v2.ts';
-import type { paths as P50 } from './admin-management-tax-classes-v3.ts';
-import type { paths as P51 } from './admin-management-wishlists.ts';
-import type { paths as P52 } from './admin-payments-payment-access-token.ts';
-import type { paths as P53 } from './admin-payments-payment-methods-v2.ts';
-import type { paths as P54 } from './admin-payments-payment-methods-v3.ts';
-import type { paths as P55 } from './admin-payments-payment-transactions.ts';
-import type { paths as P56 } from './beta-checkout-extensions.ts';
-import type { paths as P57 } from './beta-product-recommendations.ts';
-import type { paths as P58 } from './integrations-tax-provider-connection.ts';
-import type { paths as P59 } from './integrations-webhooks.ts';
+import type { paths as P38 } from './admin-management-settings.ts';
+import type { paths as P39 } from './admin-management-shipping-v2.ts';
+import type { paths as P40 } from './admin-management-shipping-v3.ts';
+import type { paths as P41 } from './admin-management-sites.ts';
+import type { paths as P42 } from './admin-management-store-information-v2.ts';
+import type { paths as P43 } from './admin-management-store-information-v3.ts';
+import type { paths as P44 } from './admin-management-subscribers.ts';
+import type { paths as P45 } from './admin-management-system-logs.ts';
+import type { paths as P46 } from './admin-management-tax.ts';
+import type { paths as P47 } from './admin-management-tax-classes-v2.ts';
+import type { paths as P48 } from './admin-management-tax-classes-v3.ts';
+import type { paths as P49 } from './admin-management-wishlists.ts';
+import type { paths as P50 } from './admin-payments-payment-access-token.ts';
+import type { paths as P51 } from './admin-payments-payment-methods-v2.ts';
+import type { paths as P52 } from './admin-payments-payment-methods-v3.ts';
+import type { paths as P53 } from './admin-payments-payment-transactions.ts';
+import type { paths as P54 } from './beta-checkout-extensions.ts';
+import type { paths as P55 } from './beta-product-recommendations.ts';
+import type { paths as P56 } from './integrations-tax-provider-connection.ts';
+import type { paths as P57 } from './integrations-webhooks.ts';
 
 export type * as AuthenticationStorefrontApiTokens from './admin-authentication-storefront-api-tokens.ts';
 export type * as CatalogBrands from './admin-catalog-brands.ts';
@@ -99,8 +97,6 @@ export type * as ManagementPriceLists from './admin-management-price-lists.ts';
 export type * as ManagementPricing from './admin-management-pricing.ts';
 export type * as ManagementPromotionSettings from './admin-management-promotion-settings.ts';
 export type * as ManagementPromotions from './admin-management-promotions.ts';
-export type * as ManagementRedirects from './admin-management-redirects.ts';
-export type * as ManagementScripts from './admin-management-scripts.ts';
 export type * as ManagementSettings from './admin-management-settings.ts';
 export type * as ManagementShippingV2 from './admin-management-shipping-v2.ts';
 export type * as ManagementShippingV3 from './admin-management-shipping-v3.ts';
@@ -179,6 +175,4 @@ export type paths = P0 &
   P54 &
   P55 &
   P56 &
-  P57 &
-  P58 &
-  P59;
+  P57;

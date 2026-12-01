@@ -200,14 +200,14 @@ export interface components {
          * OpenMeta
          * @description Response metadata.
          */
-        OpenMeta: Record<string, never>;
+        OpenMeta: Record<string, unknown>;
         /** Subscribers_createSubscriber_Response_200 */
         Subscribers_createSubscriber_Response_200: {
             data?: components["schemas"]["subscriber_Full"];
             meta?: components["schemas"]["OpenMeta"];
         };
         /** CustomersSubscribersPostResponsesContentApplicationJsonSchemaErrors */
-        CustomersSubscribersPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CustomersSubscribersPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateSubscriberRequestConflictError */
         CreateSubscriberRequestConflictError: {
             errors?: components["schemas"]["CustomersSubscribersPostResponsesContentApplicationJsonSchemaErrors"];
@@ -463,7 +463,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -581,7 +581,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

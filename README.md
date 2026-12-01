@@ -63,12 +63,38 @@ bc.delete(path, { path, query, headers, signal });
 ```
 
 - `path` is required when the URL has placeholders, and its values are typed.
+  Parameters the spec types as strings also accept numbers, since some numeric
+  IDs, like `pageId`, are documented as strings.
 - `query` accepts only the parameters the spec documents. Arrays are sent as
   comma-separated values (`id:in=1,2,3`), which is what BigCommerce expects.
-- `body` is typed from the spec and sent as JSON. `FormData`, `Blob`, and
-  strings are sent as-is, for example for image uploads.
+- `body` is typed from the spec and sent as JSON, unless it contains a file
+  (see below). `FormData`, `Blob`, and strings are sent as-is.
 - Each call resolves to the parsed body of the success response, typed per
-  endpoint. `204` responses resolve to `undefined`.
+  endpoint. `204` responses resolve to `undefined`, text responses to a string,
+  and binary responses to a `Blob`.
+
+### Files
+
+Upload endpoints type their file fields as `Blob`. Pass a `File` or `Blob` in
+the body and the client sends it as `multipart/form-data`; other fields in the
+same body are sent as form fields.
+
+```ts
+import { openAsBlob } from 'node:fs';
+
+await bc.post('/v3/catalog/brands/{brand_id}/image', {
+  path: { brand_id: 12 },
+  body: { image_file: new File([await openAsBlob('logo.png')], 'logo.png', { type: 'image/png' }) },
+});
+
+await bc.post('/v3/storefront/redirects/imex/import', {
+  body: { import_file: new File([csv], 'redirects.csv', { type: 'text/csv' }) },
+});
+```
+
+A `File` keeps its name. A plain `Blob` is named after the field and its type,
+such as `image_file.png`, since BigCommerce uses the extension to detect the
+file type.
 
 Mistakes are compile errors:
 
@@ -258,6 +284,20 @@ The generator:
 - Corrects fields the published specs mistype as strings titled `float`
   (prices, weights, dimensions, amounts). The archived specs and the API
   itself use numbers.
+- Types binary fields as `Blob` and free-form objects as
+  `Record<string, unknown>`.
+- Keeps one definition of each path. The redirects and scripts endpoints are
+  published in two specs each; the first by name is kept.
+- Corrects the published specs where the live API differs, using the patches
+  in `scripts/spec-patches.ts`: fields that can be `null`, IDs and amounts
+  that arrive as numbers, missing enum values, over-strict required fields,
+  the product image upload, and an operation the specs leave out. Each patch
+  states its reason, and the generator warns when one is no longer needed.
+- Treats `oneOf` as `anyOf`. Many BigCommerce schemas have overlapping
+  branches, so valid responses match more than one; the TypeScript union is
+  the same either way.
+- Keeps fields with a documented default optional, since a default is what the
+  API assumes when a request leaves the field out.
 - Refuses to write output if the number of specs drops by more than 20%, so a
   partial outage of the docs site can't delete types. Pass `--force` to
   override.
@@ -271,7 +311,35 @@ npm run typecheck   # includes compile-time checks in test/types.check.ts
 npm test            # node:test, no build step
 npm run build
 npm run generate    # refresh src/generated from docs.bigcommerce.com
+npm run test:e2e    # against a real store; see below
 ```
+
+### End-to-end tests
+
+`npm run test:e2e` runs the client against a real store. Copy `.env.example`
+to `.env` and fill in a sandbox store's hash and a token with the scopes listed
+there. Without credentials the suites are skipped. A full run takes about three
+minutes.
+
+- **Read sweep** (`sweep.e2e.ts`) calls every GET endpoint that needs no IDs
+  and validates each response against the patched spec.
+- **Lifecycles** create, read, update, and delete resources across the catalog,
+  customers and orders, content and marketing, and settings and themes,
+  including file uploads, CSV imports, and a binary export. Every response is
+  validated against the spec as well.
+- **Client behavior** (`client.e2e.ts`) covers pagination strategies, errors,
+  aborts, and rate-limit pauses against real headers.
+
+Everything the suites create is named `bc-api-client-e2e-<timestamp>` and
+deleted afterwards; V2 orders are archived, since that is what deleting one
+does. The settings suite replaces the store logo and favicon and uploads the
+originals again when it finishes.
+
+The suites validate against the same patched specs the types are generated
+from, so a mismatch means the types are wrong. Fix it with a patch in
+`scripts/spec-patches.ts`. While a fix is pending, an entry in
+`test/e2e/support/known-issues.ts` reports that endpoint as TODO instead of
+failing.
 
 ## License
 

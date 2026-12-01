@@ -655,7 +655,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Analytics_getAnalyticsProviders_Response_200 */
         Analytics_getAnalyticsProviders_Response_200: {
             data?: components["schemas"]["AnalyticsProviders"];
@@ -784,49 +784,49 @@ export interface components {
              * @description Describes whether pre-order stock levels are shown.
              * @default false
              */
-            show_pre_order_stock_levels: boolean;
+            show_pre_order_stock_levels?: boolean;
             /**
              * @description Describes whether out-of-stock messages are shown on product listing pages.
              * @default false
              */
-            show_out_of_stock_message: boolean;
+            show_out_of_stock_message?: boolean;
             /**
              * @description Shows the quantity of an item that will be backordered, on the product detail page and in cart line items.
              *
              *     Backorder display settings are omitted from the response entirely when the store's backorder feature is not enabled. See [Backorders](/developer/docs/admin/catalog-and-inventory/backorders).
              * @default false
              */
-            show_quantity_on_backorder: boolean;
+            show_quantity_on_backorder?: boolean;
             /**
              * @description Shows the quantity of an item that is ready to ship, in cart line items.
              * @default false
              */
-            show_quantity_on_hand: boolean;
+            show_quantity_on_hand?: boolean;
             /**
              * @description Shows the per-variant backorder message on the product detail page, cart, and product cards.
              * @default false
              */
-            show_backorder_message: boolean;
+            show_backorder_message?: boolean;
             /**
              * @description Shows the availability prompt next to the stock level on the product detail page.
              * @default false
              */
-            show_backorder_availability_prompt: boolean;
+            show_backorder_availability_prompt?: boolean;
             /**
              * @description Text of the availability prompt shown on the product detail page. Only shown when `show_backorder_availability_prompt` is `true`.
              * @default More available for backorder
              */
-            backorder_availability_prompt: string;
+            backorder_availability_prompt?: string;
             /**
              * @description Shows the shipping expectation message in cart totals when any item in the cart is backordered.
              * @default false
              */
-            show_default_shipping_expectation_prompt: boolean;
+            show_default_shipping_expectation_prompt?: boolean;
             /**
              * @description Text of the shipping expectation message shown in cart totals. Only shown when `show_default_shipping_expectation_prompt` is `true`.
              * @default We ship available items right away, and backordered items as soon as they're in stock
              */
-            default_shipping_expectation_prompt: string;
+            default_shipping_expectation_prompt?: string;
         };
         /** Inventory_getSettingsInventory_Response_200 */
         Inventory_getSettingsInventory_Response_200: {
@@ -834,7 +834,7 @@ export interface components {
             meta?: components["schemas"]["MetaOpen"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             instance?: string;
@@ -864,7 +864,7 @@ export interface components {
          * Inventory Notifications_updateSettingsInventoryNotifications_Response_200
          * @description Empty response body
          */
-        Inventory_Notifications_updateSettingsInventoryNotifications_Response_200: Record<string, never>;
+        Inventory_Notifications_updateSettingsInventoryNotifications_Response_200: Record<string, unknown>;
         /**
          * LogoSettingsType
          * @enum {string}
@@ -891,6 +891,10 @@ export interface components {
         LogoSettingsUpdate: {
             logo_text?: string;
             type?: components["schemas"]["LogoSettingsUpdateType"];
+            /** @description URL of the logo image; send the current one to keep it. */
+            logo_image_url: string;
+            /** @description URL of the favicon; send the current one to keep it. */
+            favicon_url: string;
         };
         /** Logo_updateSettingsLogo_Response_200 */
         Logo_updateSettingsLogo_Response_200: {
@@ -923,7 +927,8 @@ export interface components {
             /** @description The ID of the filter. */
             id?: string;
             is_enabled?: boolean;
-            items_to_show?: components["schemas"]["EnabledProductFilterItemsToShow"];
+            /** @enum {integer} */
+            items_to_show?: 5 | 10 | 15;
             sort_by?: components["schemas"]["EnabledProductFilterSortBy"];
             type?: components["schemas"]["EnabledProductFilterType"];
         };
@@ -965,7 +970,8 @@ export interface components {
             /** @description The ID of the filter. */
             id?: string;
             is_enabled?: boolean;
-            items_to_show?: components["schemas"]["EnabledCategoryFilterItemsToShow"];
+            /** @enum {integer} */
+            items_to_show?: 5 | 10 | 15;
             type?: components["schemas"]["EnabledCategoryFilterType"];
         };
         /**
@@ -994,7 +1000,8 @@ export interface components {
             /** @description The ID of the filter. */
             id?: string;
             is_enabled?: boolean;
-            items_to_show?: components["schemas"]["EnabledBrandFilterItemsToShow"];
+            /** @enum {integer} */
+            items_to_show?: 5 | 10 | 15;
             sort_by?: components["schemas"]["EnabledBrandFilterSortBy"];
             type?: components["schemas"]["EnabledBrandFilterType"];
         };
@@ -1163,9 +1170,9 @@ export interface components {
              *     * `default_shopper_language` - content is displayed in a single language based on the set `default_shopper_language`. Only the selected language is supported.
              * @default default_shopper_language
              */
-            shopper_language_selection_method: components["schemas"]["LocaleShopperLanguageSelectionMethod"];
+            shopper_language_selection_method?: components["schemas"]["LocaleShopperLanguageSelectionMethod"];
             /** @default United States */
-            store_country: string;
+            store_country?: string;
         };
         /** Store Locale_getSettingsLocale_Response_200 */
         Store_Locale_getSettingsLocale_Response_200: {
@@ -1191,7 +1198,7 @@ export interface components {
         StoreProfile: {
             store_address?: string;
             /** @default Home Office */
-            store_address_type: components["schemas"]["AddressTypeEnumValues"];
+            store_address_type?: components["schemas"]["AddressTypeEnumValues"];
             store_email?: string;
             store_name?: string;
             store_phone?: string;
@@ -1212,7 +1219,7 @@ export interface components {
          * @default bestselling
          * @enum {string}
          */
-        ProductSortEnumValues: "featured" | "bestselling" | "newest" | "alphaasc" | "alphadesc" | "pricedesc" | "priceasc" | "avgcustomerreview" | "relevance";
+        ProductSortEnumValues: "featured" | "bestselling" | "newest" | "alphaasc" | "alphadesc" | "pricedesc" | "priceasc" | "avgcustomerreview" | "relevance" | "highestprice";
         /**
          * CategoryListingModeEnumValues
          * @enum {string}
@@ -1222,7 +1229,7 @@ export interface components {
         StorefrontCategorySettings: {
             category_tree_depth?: number;
             /** @default bestselling */
-            default_product_sort: components["schemas"]["ProductSortEnumValues"];
+            default_product_sort?: components["schemas"]["ProductSortEnumValues"];
             listing_mode?: components["schemas"]["CategoryListingModeEnumValues"];
         };
         /** Storefront Category_getSettingsStorefrontCategory_Response_200 */
@@ -1459,14 +1466,14 @@ export interface components {
             factoring_dimension?: components["schemas"]["MeasurementUnitsSettingsFactoringDimension"];
         };
         /** SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta */
-        SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Units of Measurement_getSettingsMeasurementUnits_Response_200 */
         Units_of_Measurement_getSettingsMeasurementUnits_Response_200: {
             data?: components["schemas"]["MeasurementUnitsSettings"];
             meta?: components["schemas"]["SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta */
-        SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Units of Measurement_updateSettingsMeasurementUnits_Response_200 */
         Units_of_Measurement_updateSettingsMeasurementUnits_Response_200: {
             data?: components["schemas"]["MeasurementUnitsSettings"];
@@ -1762,7 +1769,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    FaviconFile?: string;
+                    FaviconFile?: Blob;
                 };
             };
         };
@@ -1773,7 +1780,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Failed to save! */
@@ -1983,7 +1990,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    LogoFile?: string;
+                    LogoFile?: Blob;
                 };
             };
         };
@@ -1994,7 +2001,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

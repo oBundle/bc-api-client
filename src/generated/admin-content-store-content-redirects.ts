@@ -232,7 +232,7 @@ export interface components {
             meta?: components["schemas"]["MetaPaginationObject"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /**
          * ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -422,7 +422,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -546,7 +546,7 @@ export interface operations {
                      *
                      *     Not every line will have a value for every column.
                      */
-                    import_file: string;
+                    import_file: Blob;
                 };
             };
         };
@@ -677,7 +677,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/octet-stream": string;
+                    "text/csv": string;
                 };
             };
             /** @description The requested export download does not exist. */

@@ -80,19 +80,19 @@ export interface components {
          * @description What type of checkout is enabled on the store. Possible values returned are optimized, single (one page), single_customizable (one page for developers), klarna.
          * @enum {string}
          */
-        StoreInformationFeaturesCheckoutType: "optimized" | "single" | "single_customizable" | "klarna";
+        StoreInformationFeaturesCheckoutType: "optimized" | "single" | "single_customizable" | "klarna" | "custom";
         /** StoreInformationFeaturesStorefrontLimits */
         StoreInformationFeaturesStorefrontLimits: {
             /**
              * @description Describes the number of storefronts active on the store. If `multi_storefront_enabled` is `false`, this value is `1`.
              * @default 1
              */
-            active: number;
+            active?: number;
             /**
              * @description Describes the total number of storefronts associated with the store, including both active and inactive storefronts. The default varies based on store plan.
              * @default 1
              */
-            total_including_inactive: number;
+            total_including_inactive?: number;
         };
         /**
          * StoreInformationFeatures
@@ -103,7 +103,7 @@ export interface components {
              * @description Indicates whether a store is using a Stencil theme.
              * @default true
              */
-            stencil_enabled: boolean;
+            stencil_enabled?: boolean;
             /** @description Indicates whether there is site-wide https. */
             sitewidehttps_enabled?: boolean;
             /** @description The ID of the Facebook by Meta catalog. If there is none, this endpoint returns an empty string. */
@@ -115,14 +115,14 @@ export interface components {
              * @description Describes whether you can use the [GraphQL Storefront API](/developer/docs/storefront/guides/graphql-storefront-api/overview) on this store.
              * @default true
              */
-            graphql_storefront_api_enabled: boolean;
+            graphql_storefront_api_enabled?: boolean;
             /** @description Indicates whether the store is tracking the values of the cookie and privacy consent settings that the shopper consented to and configured. */
             shopper_consent_tracking_enabled?: boolean;
             /**
              * @description Indicates whether the storeʼs plan provides the possibility of using more than one storefront or sales channel. Internally, this value indicates whether the store has the MSF feature flag enabled.
              * @default false
              */
-            multi_storefront_enabled: boolean;
+            multi_storefront_enabled?: boolean;
             storefront_limits?: components["schemas"]["StoreInformationFeaturesStorefrontLimits"];
         };
         /** StoreInformation */
@@ -207,7 +207,7 @@ export interface components {
              * @description The ID of the default channel. The ID of the first hosted storefront created on the store is `1`.
              * @default 1
              */
-            default_channel_id: number;
+            default_channel_id?: number;
             /** @description The BigCommerce ID of the website associated with the default storefront. */
             default_site_id?: number;
             active_comparison_modules?: unknown[];

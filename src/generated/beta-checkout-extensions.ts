@@ -78,14 +78,14 @@ export interface components {
          * metaCollection_open
          * @description Response metadata.
          */
-        metaCollection_open: Record<string, never>;
+        metaCollection_open: Record<string, unknown>;
         /** Extensions_getExtensions_Response_200 */
         Extensions_getExtensions_Response_200: {
             data?: components["schemas"]["Extension_Full"][];
             meta?: components["schemas"]["metaCollection_open"];
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             status?: number;
@@ -292,7 +292,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

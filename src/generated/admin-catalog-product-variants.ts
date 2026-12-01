@@ -493,7 +493,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Product variants_createProductVariant_Response_200 */
         Product_variants_createProductVariant_Response_200: {
             data?: components["schemas"]["productVariant_Full"];
@@ -647,7 +647,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateProductVariantImageRequestBadRequestError */
-        CreateProductVariantImageRequestBadRequestError: Record<string, never>;
+        CreateProductVariantImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateProductVariantImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -661,7 +661,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantImageRequestUnprocessableEntityError */
         CreateProductVariantImageRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors"];
@@ -810,7 +810,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantMetafieldRequestConflictError */
         CreateProductVariantMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -1065,7 +1065,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -1208,49 +1208,49 @@ export interface components {
              * Format: double
              * @description The cost price of the variant. It is not affected by Price List prices. This value displays as null in the control panel when `cost_price` equals zero.
              */
-            cost_price?: number;
+            cost_price?: number | null;
             /**
              * Format: double
              * @description This variant’s base price on the storefront. If a Price List ID is used, the Price List value will be used. If a Price List ID is not used, and this value is `null`, the product’s default price (set in the Product resource’s `price` field) will be used as the base price.
              */
-            price?: number;
+            price?: number | null;
             /**
              * Format: double
              * @description This variant’s sale price on the storefront. If a Price List ID is used, the Price List value will be used. If a Price List ID is not used, and this value is null, the product’s sale price (set in the Product resource’s `price` field) will be used as the sale price.
              */
-            sale_price?: number;
+            sale_price?: number | null;
             /**
              * Format: double
              * @description This variant’s retail price on the storefront. If a Price List ID is used, the Price List value will be used. If a Price List ID is not used, and this value is null, the product’s retail price (set in the Product resource’s `price` field) will be used as the retail price.
              */
-            retail_price?: number;
+            retail_price?: number | null;
             /**
              * Format: double
              * @description This variant’s base weight on the storefront. If this value is null, the product’s default weight (set in the Product resource’s weight field) will be used as the base weight.
              */
-            weight?: number;
+            weight?: number | null;
             /**
              * Format: double
              * @description Width of the variant, which can be used when calculating shipping costs. If this value is `null`, the productʼs default width (set in the Product resourceʼs `width` field) will be used as the base width.
              */
-            width?: number;
+            width?: number | null;
             /**
              * Format: double
              * @description Height of the variant, which can be used when calculating shipping costs. If this value is `null`, the productʼs default height (set in the Product resourceʼs `height` field) will be used as the base height.
              */
-            height?: number;
+            height?: number | null;
             /**
              * Format: double
              * @description Depth of the variant, which can be used when calculating shipping costs. If this value is `null`, the productʼs default depth (set in the Product resourceʼs `depth` field) will be used as the base depth.
              */
-            depth?: number;
+            depth?: number | null;
             /** @description Flag used to indicate whether the variant has free shipping. If `true`, the shipping cost for the variant will be zero. */
             is_free_shipping?: boolean;
             /**
              * Format: double
              * @description A fixed shipping cost for the variant. If defined, this value will be used during checkout instead of normal shipping-cost calculation.
              */
-            fixed_cost_shipping_price?: number;
+            fixed_cost_shipping_price?: number | null;
             /** @description If `true`, this variant will not be purchasable on the storefront. */
             purchasing_disabled?: boolean;
             /** @description If `purchasing_disabled` is `true`, this message should show on the storefront when the variant is selected. */
@@ -1517,7 +1517,7 @@ export interface components {
             meta?: components["schemas"]["CatalogVariantsPutResponsesContentApplicationJsonSchemaMeta"];
         };
         /** CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors */
-        CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors: Record<string, never>;
+        CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors: Record<string, unknown>;
         /**
          * CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItems
          * @description Error payload for the BigCommerce API.
@@ -1736,7 +1736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2036,7 +2036,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

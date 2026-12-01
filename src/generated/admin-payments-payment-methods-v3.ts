@@ -94,7 +94,7 @@ export interface components {
          * PaymentsMethodsGetResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        PaymentsMethodsGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PaymentsMethodsGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Methods_getPaymentMethods_Response_200 */
         Methods_getPaymentMethods_Response_200: {
             data?: components["schemas"]["paymentMethod_Full"][];
@@ -102,7 +102,7 @@ export interface components {
             meta?: components["schemas"]["PaymentsMethodsGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** PaymentsMethodsGetResponsesContentApplicationJsonSchemaErrors */
-        PaymentsMethodsGetResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        PaymentsMethodsGetResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** GetPaymentMethodsRequestBadRequestError */
         GetPaymentMethodsRequestBadRequestError: {
             /** @description HTTP status code */

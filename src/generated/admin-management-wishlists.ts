@@ -189,7 +189,7 @@ export interface components {
          * WishlistsPostResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        WishlistsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        WishlistsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Wishlists_createWishlist_Response_201 */
         Wishlists_createWishlist_Response_201: {
             data?: components["schemas"]["wishlist_Full"];
@@ -212,7 +212,7 @@ export interface components {
          * WishlistsWishlistIdGetResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        WishlistsWishlistIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        WishlistsWishlistIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Wishlists_getWishlist_Response_200 */
         Wishlists_getWishlist_Response_200: {
             data?: components["schemas"]["wishlist_Full"];
@@ -226,7 +226,7 @@ export interface components {
             type?: string;
         };
         /** GetWishlistRequestNotFoundError */
-        GetWishlistRequestNotFoundError: Record<string, never>;
+        GetWishlistRequestNotFoundError: Record<string, unknown>;
         /** GetWishlistRequestInternalServerError */
         GetWishlistRequestInternalServerError: {
             status?: number;
@@ -257,7 +257,7 @@ export interface components {
          * WishlistsWishlistIdPutResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        WishlistsWishlistIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        WishlistsWishlistIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Wishlists_updateWishlist_Response_201 */
         Wishlists_updateWishlist_Response_201: {
             data?: components["schemas"]["wishlist_Full"];
@@ -292,7 +292,7 @@ export interface components {
          * WishlistsWishlistIdItemsItemIdDeleteResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        WishlistsWishlistIdItemsItemIdDeleteResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        WishlistsWishlistIdItemsItemIdDeleteResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Wishlists Items_deleteWishlistItem_Response_200 */
         Wishlists_Items_deleteWishlistItem_Response_200: {
             data?: components["schemas"]["wishlist_Full"];
@@ -306,7 +306,7 @@ export interface components {
             type?: string;
         };
         /** DeleteWishlistItemRequestNotFoundError */
-        DeleteWishlistItemRequestNotFoundError: Record<string, never>;
+        DeleteWishlistItemRequestNotFoundError: Record<string, unknown>;
         /** DeleteWishlistItemRequestInternalServerError */
         DeleteWishlistItemRequestInternalServerError: {
             status?: number;
@@ -326,7 +326,7 @@ export interface components {
          * WishlistsWishlistIdItemsPostResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        WishlistsWishlistIdItemsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        WishlistsWishlistIdItemsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Wishlists Items_addWishlistItem_Response_201 */
         Wishlists_Items_addWishlistItem_Response_201: {
             data?: components["schemas"]["wishlist_Full"];
@@ -563,7 +563,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Authentication information is missing or invalid. */

@@ -551,7 +551,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -579,7 +579,7 @@ export interface components {
          * EmptyMeta
          * @description Response metadata.
          */
-        EmptyMeta: Record<string, never>;
+        EmptyMeta: Record<string, unknown>;
         /** Channels_createChannel_Response_200 */
         Channels_createChannel_Response_200: {
             data?: components["schemas"]["ChannelWithoutCurrencies"];
@@ -843,7 +843,7 @@ export interface components {
             detail?: string;
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             status?: number;
@@ -1550,7 +1550,7 @@ export interface components {
             meta?: components["schemas"]["EmptyMeta"];
         };
         /** Site_deleteChannelSite_Response_200 */
-        Site_deleteChannelSite_Response_200: Record<string, never>;
+        Site_deleteChannelSite_Response_200: Record<string, unknown>;
         /** PutCheckoutUrl */
         PutCheckoutUrl: {
             /**
@@ -1560,18 +1560,18 @@ export interface components {
             url?: string;
         };
         /** ChannelsChannelIdSiteCheckoutUrlPutResponsesContentApplicationJsonSchemaErrors */
-        ChannelsChannelIdSiteCheckoutUrlPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ChannelsChannelIdSiteCheckoutUrlPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateCheckoutUrlRequestUnprocessableEntityError */
         UpdateCheckoutUrlRequestUnprocessableEntityError: {
             /** @default 422 */
-            status: number;
+            status?: number;
             title?: string;
             /** @default /developer/api-reference/rest/overview#rest-http-status-codes */
-            type: string;
+            type?: string;
             errors?: components["schemas"]["ChannelsChannelIdSiteCheckoutUrlPutResponsesContentApplicationJsonSchemaErrors"];
         };
         /** ChannelsChannelIdSiteCheckoutUrlDeleteResponsesContentApplicationJsonSchemaData */
-        ChannelsChannelIdSiteCheckoutUrlDeleteResponsesContentApplicationJsonSchemaData: Record<string, never>;
+        ChannelsChannelIdSiteCheckoutUrlDeleteResponsesContentApplicationJsonSchemaData: Record<string, unknown>;
         /** Site Checkout URL_deleteCheckoutUrl_Response_200 */
         Site_Checkout_URL_deleteCheckoutUrl_Response_200: {
             data?: components["schemas"]["ChannelsChannelIdSiteCheckoutUrlDeleteResponsesContentApplicationJsonSchemaData"];
@@ -2699,7 +2699,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Not found (A metafield was not found with this query). */

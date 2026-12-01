@@ -669,7 +669,7 @@ export interface components {
             accepts_product_review_abandoned_cart_emails?: boolean;
             /** @description Channel ID of the customer that has created the form. */
             origin_channel_id?: number;
-            channel_ids?: components["schemas"]["customerChannelIds"];
+            channel_ids?: components["schemas"]["customerChannelIds"] | null;
         };
         /**
          * Links
@@ -732,7 +732,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -835,14 +835,14 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Customers_createCustomers_Response_200 */
         Customers_createCustomers_Response_200: {
             data?: components["schemas"]["customer_Full"][];
             meta?: components["schemas"]["MetaOpen"];
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             /** @description The HTTP status code. */
@@ -1449,7 +1449,7 @@ export interface components {
             allow_global_logins?: boolean;
         };
         /** CustomersSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta */
-        CustomersSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CustomersSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Channel Settings_getCustomersSettingsChannel_Response_200 */
         Channel_Settings_getCustomersSettingsChannel_Response_200: {
             data?: components["schemas"]["CustomerChannelSettingsObject"];
@@ -1486,7 +1486,7 @@ export interface components {
             customer_group_settings?: components["schemas"]["CustomerSettingsObjectCustomerGroupSettings"];
         };
         /** CustomersSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta */
-        CustomersSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CustomersSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Channel Settings_updateCustomersSettingsChannel_Response_200 */
         Channel_Settings_updateCustomersSettingsChannel_Response_200: {
             data?: components["schemas"]["CustomerSettingsObject"];
@@ -1589,14 +1589,14 @@ export interface components {
             meta?: components["schemas"]["MetaOpen"];
         };
         /** CustomersSettingsGetResponsesContentApplicationJsonSchemaMeta */
-        CustomersSettingsGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CustomersSettingsGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Global Settings_getCustomersSettings_Response_200 */
         Global_Settings_getCustomersSettings_Response_200: {
             data?: components["schemas"]["CustomerSettingsObject"];
             meta?: components["schemas"]["CustomersSettingsGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** CustomersSettingsPutResponsesContentApplicationJsonSchemaMeta */
-        CustomersSettingsPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CustomersSettingsPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Global Settings_updateCustomersSettings_Response_200 */
         Global_Settings_updateCustomersSettings_Response_200: {
             data?: components["schemas"]["CustomerSettingsObject"];
@@ -1848,7 +1848,7 @@ export interface components {
          * @description Response payload for the BigCommerce API.
          */
         MetaFieldCollectionPostPutResponses: {
-            data?: components["schemas"]["Metafield"][];
+            data?: components["schemas"]["Metafield"];
             /** @description Empty for 200 responses. */
             errors?: unknown[];
             meta?: components["schemas"]["CollectionMeta"];
@@ -1865,7 +1865,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Metafields_getMetafieldsCustomerId_Response_200 */
         Metafields_getMetafieldsCustomerId_Response_200: {
             data?: components["schemas"]["metafield_Full"];
@@ -2372,7 +2372,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The `id:in` was not valid. This is the result of missing required fields, or of invalid data. See the response for more details. */
@@ -2527,7 +2527,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2638,7 +2638,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2782,7 +2782,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -3224,7 +3224,7 @@ export interface operations {
                     /** @description Description for the metafields. */
                     description?: string;
                     /** @description The ID of metafield to update. */
-                    id: number;
+                    id?: number;
                 };
             };
         };
@@ -3278,7 +3278,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Not found (A metafield was not found with this query). */

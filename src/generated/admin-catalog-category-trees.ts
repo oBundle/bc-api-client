@@ -154,7 +154,7 @@ export interface components {
             code?: number;
         };
         /** GeneralErrorWithErrorsErrors */
-        GeneralErrorWithErrorsErrors: Record<string, never>;
+        GeneralErrorWithErrorsErrors: Record<string, unknown>;
         /** GeneralErrorWithErrors */
         GeneralErrorWithErrors: {
             /** @description The HTTP status code. */
@@ -181,14 +181,14 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** CategoryTree */
         CategoryTree: {
             data?: components["schemas"]["Tree"][];
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** beta4DetailedErrors */
-        beta4DetailedErrors: Record<string, never>;
+        beta4DetailedErrors: Record<string, unknown>;
         /**
          * beta4ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -382,7 +382,7 @@ export interface components {
          * DetailedErrors
          * @description Each key-value pair describes a failure or partial success case.
          */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** MetaError */
         MetaError: {
             /** @description The HTTP status code. */
@@ -565,7 +565,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description An error response. */

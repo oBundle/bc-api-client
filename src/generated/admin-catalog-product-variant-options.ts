@@ -253,7 +253,7 @@ export interface components {
          * ProductOptionOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. If no data is available, returns `null`.
          */
-        ProductOptionOptionValueBaseValueData: Record<string, never>;
+        ProductOptionOptionValueBaseValueData: Record<string, unknown>;
         /**
          * productOptionOptionValue_Full
          * @description Product Option `option_value`.
@@ -448,7 +448,7 @@ export interface components {
          * CatalogProductsProductIdOptionsPostRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsPostRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsPostRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsPostRequestBodyContentApplicationJsonSchemaOptionValuesItems
          * @description Common Option Value properties.
@@ -569,7 +569,7 @@ export interface components {
          * CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItems
          * @description Common Option Value properties.
@@ -613,7 +613,7 @@ export interface components {
          * CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object; may be used later.
          */
-        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Product variant options_createProductVariantOption_Response_200 */
         Product_variant_options_createProductVariantOption_Response_200: {
             /** @description Common Option properties. */
@@ -622,7 +622,7 @@ export interface components {
             meta?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaMeta"];
         };
         /** CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantOptionRequestConflictError */
         CreateProductVariantOptionRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -647,7 +647,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Product variant options_getProductVariantOption_Response_200 */
         Product_variant_options_getProductVariantOption_Response_200: {
             data?: components["schemas"]["productOption_Full"];
@@ -769,7 +769,7 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdPutRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdPutRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdPutRequestBodyContentApplicationJsonSchemaOptionValuesItemsValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdPutRequestBodyContentApplicationJsonSchemaOptionValuesItems
          * @description Common Option Value properties.
@@ -890,7 +890,7 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItems
          * @description Common Option Value properties.
@@ -937,7 +937,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductVariantOptionRequestConflictError */
         UpdateProductVariantOptionRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -972,7 +972,7 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdValuesGetResponsesContentApplicationJsonSchemaDataItemsValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesGetResponsesContentApplicationJsonSchemaDataItemsValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesGetResponsesContentApplicationJsonSchemaDataItemsValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesGetResponsesContentApplicationJsonSchemaDataItems
          * @description Common Option Value properties.
@@ -1001,12 +1001,12 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdValuesPostRequestBodyContentApplicationJsonSchemaValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesPostRequestBodyContentApplicationJsonSchemaValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesPostRequestBodyContentApplicationJsonSchemaValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaDataValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaDataValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaDataValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaData
          * @description Common Option Value properties.
@@ -1030,7 +1030,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantOptionValueRequestUnprocessableEntityError */
         CreateProductVariantOptionValueRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaErrors"];
@@ -1055,7 +1055,7 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdValuesValueIdGetResponsesContentApplicationJsonSchemaDataValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesValueIdGetResponsesContentApplicationJsonSchemaDataValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesValueIdGetResponsesContentApplicationJsonSchemaDataValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesValueIdGetResponsesContentApplicationJsonSchemaData
          * @description Common Option Value properties.
@@ -1094,12 +1094,12 @@ export interface components {
          * CatalogProductsProductIdOptionsOptionIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaDataValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaDataValueData: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaDataValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaData
          * @description Common Option Value properties.
@@ -1123,7 +1123,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductVariantOptionValueRequestUnprocessableEntityError */
         UpdateProductVariantOptionValueRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -1135,7 +1135,7 @@ export interface components {
             type?: string;
         };
         /** CatalogProductsProductIdOptionsOptionIdValuesValueIdDeleteResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdOptionsOptionIdValuesValueIdDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdOptionsOptionIdValuesValueIdDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** DeleteProductVariantOptionValueRequestUnprocessableEntityError */
         DeleteProductVariantOptionValueRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesValueIdDeleteResponsesContentApplicationJsonSchemaErrors"];
@@ -1394,7 +1394,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1611,7 +1611,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The value could not be deleted because it is the last remaining value of the variant option. */

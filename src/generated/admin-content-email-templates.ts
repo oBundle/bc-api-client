@@ -62,7 +62,7 @@ export interface components {
          * LocaleObjectKeys
          * @description Language keys for the template. User-defined. Should match any lang keys used in the template.
          */
-        LocaleObjectKeys: Record<string, never>;
+        LocaleObjectKeys: Record<string, unknown>;
         /**
          * LocaleObject
          * @description A particular localeʼs translations.
@@ -97,7 +97,7 @@ export interface components {
          * MarketingEmailTemplatesGetResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        MarketingEmailTemplatesGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        MarketingEmailTemplatesGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Email Templates_getEmailTemplates_Response_200 */
         Email_Templates_getEmailTemplates_Response_200: {
             data?: components["schemas"]["EmailTemplatesCollection"];
@@ -108,7 +108,7 @@ export interface components {
          * MarketingEmailTemplatesTemplateNameGetResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        MarketingEmailTemplatesTemplateNameGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        MarketingEmailTemplatesTemplateNameGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Email Templates_getEmailTemplate_Response_200 */
         Email_Templates_getEmailTemplate_Response_200: {
             data?: components["schemas"]["EmailTemplate"];
@@ -128,7 +128,7 @@ export interface components {
          * MarketingEmailTemplatesTemplateNamePutResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        MarketingEmailTemplatesTemplateNamePutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        MarketingEmailTemplatesTemplateNamePutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Email Templates_updateEmailTemplate_Response_200 */
         Email_Templates_updateEmailTemplate_Response_200: {
             data?: components["schemas"]["EmailTemplate"];
@@ -136,7 +136,7 @@ export interface components {
             meta?: components["schemas"]["MarketingEmailTemplatesTemplateNamePutResponsesContentApplicationJsonSchemaMeta"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             /** @description The HTTP status code. */
@@ -151,7 +151,7 @@ export interface components {
          * Email Templates_deleteEmailTemplateOverride_Response_200
          * @description Empty response body
          */
-        Email_Templates_deleteEmailTemplateOverride_Response_200: Record<string, never>;
+        Email_Templates_deleteEmailTemplateOverride_Response_200: Record<string, unknown>;
     };
     responses: never;
     parameters: never;

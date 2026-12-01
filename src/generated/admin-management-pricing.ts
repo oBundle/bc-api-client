@@ -403,7 +403,7 @@ export interface components {
          * PricingProductsPostResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        PricingProductsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PricingProductsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /**
          * Products_getPrices_Response_200
          * @description Note that a storeʼs [tax settings](/developer/api-reference/rest/admin/management/tax/tax-settings) may affect the calculations for `tax_inclusive` and `tax_exclusive` prices.

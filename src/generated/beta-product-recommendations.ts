@@ -33,7 +33,7 @@ export interface components {
          * Product recommendations_updateGoogleVertexAISettings_Response_200
          * @description Empty response body
          */
-        Product_recommendations_updateGoogleVertexAISettings_Response_200: Record<string, never>;
+        Product_recommendations_updateGoogleVertexAISettings_Response_200: Record<string, unknown>;
         /** UpdateGoogleVertexAISettingsRequestBadRequestError */
         UpdateGoogleVertexAISettingsRequestBadRequestError: {
             /** @description Describes whether the request was successful. */
@@ -45,7 +45,7 @@ export interface components {
          * Product recommendations_deleteGoogleVertexAISettings_Response_200
          * @description Empty response body
          */
-        Product_recommendations_deleteGoogleVertexAISettings_Response_200: Record<string, never>;
+        Product_recommendations_deleteGoogleVertexAISettings_Response_200: Record<string, unknown>;
     };
     responses: never;
     parameters: never;

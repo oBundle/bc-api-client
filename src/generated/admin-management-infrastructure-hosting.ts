@@ -352,7 +352,7 @@ export interface components {
          * ErrorResponseErrors
          * @description Additional error details.
          */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /**
          * ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -380,7 +380,7 @@ export interface components {
          * EmptyMeta
          * @description Empty meta object.
          */
-        EmptyMeta: Record<string, never>;
+        EmptyMeta: Record<string, unknown>;
         /** Projects_createProject_Response_201 */
         Projects_createProject_Response_201: {
             data?: components["schemas"]["Project"];
@@ -542,7 +542,7 @@ export interface components {
          * GenerateUploadSignatureRequest
          * @description An empty object. This endpoint takes no request fields, but the body is required.
          */
-        GenerateUploadSignatureRequest: Record<string, never>;
+        GenerateUploadSignatureRequest: Record<string, unknown>;
         /** UploadSignatureResponse */
         UploadSignatureResponse: {
             /**
@@ -864,7 +864,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request could not be processed. This occurs when `project_uuid:in` is missing or when any value in it is not a valid UUID. For an invalid UUID, `errors` is keyed by the UUID's zero-based position in the list. */
@@ -896,7 +896,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The `project_uuid` is not a valid UUID. */
@@ -1055,7 +1055,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The specified project was not found. */
@@ -1089,7 +1089,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The specified project was not found. */
@@ -1145,7 +1145,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The destination project is the same as the source project. */

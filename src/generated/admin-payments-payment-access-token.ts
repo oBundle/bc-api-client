@@ -141,7 +141,7 @@ export interface components {
          * PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaMeta
          * @description Response metadata.
          */
-        PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Tokens_createPaymentAccessToken_Response_201 */
         Tokens_createPaymentAccessToken_Response_201: {
             data?: components["schemas"]["PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaData"];
@@ -149,7 +149,7 @@ export interface components {
             meta?: components["schemas"]["PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaMeta"];
         };
         /** PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaErrors */
-        PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreatePaymentAccessTokenRequestBadRequestError */
         CreatePaymentAccessTokenRequestBadRequestError: {
             /** @description HTTP status code */
@@ -231,14 +231,14 @@ export interface components {
          * meta_empty
          * @description Response metadata.
          */
-        meta_empty: Record<string, never>;
+        meta_empty: Record<string, unknown>;
         /** create_token_response */
         create_token_response: {
             data?: components["schemas"]["create_token_data"];
             meta?: components["schemas"]["meta_empty"];
         };
         /** detailed_error */
-        detailed_error: Record<string, never>;
+        detailed_error: Record<string, unknown>;
         /**
          * base_error_response
          * @description Error payload for the BigCommerce API.
@@ -827,7 +827,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Invalid X-Auth-Token */
@@ -871,7 +871,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Invalid X-Auth-Token */

@@ -492,14 +492,14 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Categories_createCategory_Response_200 */
         Categories_createCategory_Response_200: {
             data?: components["schemas"]["category_Full"];
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogCategoriesPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogCategoriesPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogCategoriesPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateCategoryRequestConflictError */
         CreateCategoryRequestConflictError: {
             errors?: components["schemas"]["CatalogCategoriesPostResponsesContentApplicationJsonSchemaErrors"];
@@ -618,7 +618,7 @@ export interface components {
          * CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object; may be used later.
          */
-        CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Categories_updateCategory_Response_200 */
         Categories_updateCategory_Response_200: {
             /** @description Common Category object properties. */
@@ -639,7 +639,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateCategoryRequestConflictError */
         UpdateCategoryRequestConflictError: {
             errors?: components["schemas"]["CatalogCategoriesCategoryIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -670,12 +670,12 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateCategoryImageRequestBadRequestError */
-        CreateCategoryImageRequestBadRequestError: Record<string, never>;
+        CreateCategoryImageRequestBadRequestError: Record<string, unknown>;
         /**
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -702,7 +702,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogCategoriesCategoryIdImagePostResponsesContentApplicationJsonSchemaErrors */
-        CatalogCategoriesCategoryIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogCategoriesCategoryIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateCategoryImageRequestUnprocessableEntityError */
         CreateCategoryImageRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogCategoriesCategoryIdImagePostResponsesContentApplicationJsonSchemaErrors"];
@@ -829,7 +829,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogCategoriesCategoryIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogCategoriesCategoryIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogCategoriesCategoryIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateCategoryMetafieldRequestConflictError */
         CreateCategoryMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogCategoriesCategoryIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -1436,7 +1436,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1597,7 +1597,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1619,7 +1619,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    image_file?: string;
+                    image_file?: Blob;
                 };
             };
         };
@@ -1692,7 +1692,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Forbidden */
@@ -1940,7 +1940,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

@@ -254,7 +254,7 @@ export interface components {
          * ProductModifierOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated.  See [Option Values](#option-values) for more details.
          */
-        ProductModifierOptionValueBaseValueData: Record<string, never>;
+        ProductModifierOptionValueBaseValueData: Record<string, unknown>;
         /**
          * AdjusterFullAdjuster
          * @description The type of adjuster for either the price or the weight of the variant, when the modifier value is selected on the storefront.
@@ -417,14 +417,14 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Product modifiers_createProductModifier_Response_200 */
         Product_modifiers_createProductModifier_Response_200: {
             data?: components["schemas"]["productModifier_Full"];
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdModifiersPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdModifiersPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdModifiersPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductModifierRequestConflictError */
         CreateProductModifierRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdModifiersPostResponsesContentApplicationJsonSchemaErrors"];
@@ -558,7 +558,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdModifiersModifierIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdModifiersModifierIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductModifierRequestConflictError */
         UpdateProductModifierRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdModifiersModifierIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -601,7 +601,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateProductModifierImageRequestBadRequestError */
-        CreateProductModifierImageRequestBadRequestError: Record<string, never>;
+        CreateProductModifierImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateProductModifierImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -615,7 +615,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdModifiersModifierIdValuesValueIdImagePostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdModifiersModifierIdValuesValueIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdValuesValueIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductModifierImageRequestUnprocessableEntityError */
         CreateProductModifierImageRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdModifiersModifierIdValuesValueIdImagePostResponsesContentApplicationJsonSchemaErrors"];
@@ -638,7 +638,7 @@ export interface components {
          * CatalogProductsProductIdModifiersModifierIdValuesPostRequestBodyContentApplicationJsonSchemaValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexadecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state.
          */
-        CatalogProductsProductIdModifiersModifierIdValuesPostRequestBodyContentApplicationJsonSchemaValueData: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdValuesPostRequestBodyContentApplicationJsonSchemaValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdModifiersModifierIdValuesPostRequestBodyContentApplicationJsonSchemaAdjustersPriceAdjuster
          * @description The type of adjuster for either the price or the weight of the variant, when the modifier value is selected on the storefront.
@@ -700,7 +700,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdModifiersModifierIdValuesPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdModifiersModifierIdValuesPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdValuesPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductModifierValueRequestUnprocessableEntityError */
         CreateProductModifierValueRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdModifiersModifierIdValuesPostResponsesContentApplicationJsonSchemaErrors"];
@@ -732,7 +732,7 @@ export interface components {
          * CatalogProductsProductIdModifiersModifierIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated.  See [Option Values](#option-values) for more details.
          */
-        CatalogProductsProductIdModifiersModifierIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaValueData: Record<string, unknown>;
         /**
          * CatalogProductsProductIdModifiersModifierIdValuesValueIdPutRequestBodyContentApplicationJsonSchemaAdjustersPriceAdjuster
          * @description The type of adjuster for either the price or the weight of the variant, when the modifier value is selected on the storefront.
@@ -794,7 +794,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdModifiersModifierIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdModifiersModifierIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdModifiersModifierIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductModifierValueRequestUnprocessableEntityError */
         UpdateProductModifierValueRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdModifiersModifierIdValuesValueIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -1026,7 +1026,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1055,7 +1055,7 @@ export interface operations {
                      * Format: binary
                      * @description The image file to upload. Maximum 8 MB.
                      */
-                    image_file: string;
+                    image_file: Blob;
                 };
             };
         };
@@ -1312,7 +1312,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

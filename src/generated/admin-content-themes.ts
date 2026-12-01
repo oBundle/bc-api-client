@@ -218,7 +218,7 @@ export interface components {
          * ThemesCollectionResponseMeta
          * @description Response metadata.
          */
-        ThemesCollectionResponseMeta: Record<string, never>;
+        ThemesCollectionResponseMeta: Record<string, unknown>;
         /**
          * ThemesCollectionResponse
          * @description Response payload for the BigCommerce API.
@@ -272,7 +272,7 @@ export interface components {
          * CollectionMeta
          * @description Response metadata.
          */
-        CollectionMeta: Record<string, never>;
+        CollectionMeta: Record<string, unknown>;
         /**
          * ThemeResponse
          * @description Response payload for the BigCommerce API.
@@ -315,7 +315,7 @@ export interface components {
          * ThemeConfigurationFullSettings
          * @description The content of the configuration, which is a JSON object which will vary in structure from theme to theme.
          */
-        ThemeConfigurationFullSettings: Record<string, never>;
+        ThemeConfigurationFullSettings: Record<string, unknown>;
         /**
          * themeConfiguration_Full
          * @description A theme.
@@ -336,7 +336,7 @@ export interface components {
          * ThemesCollectionMeta
          * @description Response metadata.
          */
-        ThemesCollectionMeta: Record<string, never>;
+        ThemesCollectionMeta: Record<string, unknown>;
         /**
          * Theme Configurations_getThemeConfiguration_Response_200
          * @description Response payload for the BigCommerce API.
@@ -349,7 +349,7 @@ export interface components {
          * ThemeConfigurationWriteSettings
          * @description The content of the configuration, which is a JSON object which will vary in structure from theme to theme.
          */
-        ThemeConfigurationWriteSettings: Record<string, never>;
+        ThemeConfigurationWriteSettings: Record<string, unknown>;
         /**
          * themeConfiguration_Write
          * @description A theme.
@@ -361,9 +361,9 @@ export interface components {
             settings?: components["schemas"]["ThemeConfigurationWriteSettings"];
         };
         /** Theme Configurations_validateThemeConfiguration_Response_200 */
-        Theme_Configurations_validateThemeConfiguration_Response_200: Record<string, never>;
+        Theme_Configurations_validateThemeConfiguration_Response_200: Record<string, unknown>;
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             /** @description The HTTP status code. */
@@ -385,7 +385,7 @@ export interface components {
          * OpenMeta
          * @description Response metadata.
          */
-        OpenMeta: Record<string, never>;
+        OpenMeta: Record<string, unknown>;
         /** Theme Custom Templates_getThemeCustomTemplates_Response_200 */
         Theme_Custom_Templates_getThemeCustomTemplates_Response_200: {
             data?: components["schemas"]["ThemesCustomTemplatesVersionUuidGetResponsesContentApplicationJsonSchemaData"];
@@ -402,7 +402,7 @@ export interface components {
          * JobResponseDataResult
          * @description The result.
          */
-        JobResponseDataResult: Record<string, never>;
+        JobResponseDataResult: Record<string, unknown>;
         /**
          * JobResponseDataStatus
          * @description The status.
@@ -500,7 +500,7 @@ export interface operations {
                      * Format: binary
                      * @description The file.
                      */
-                    file: string;
+                    file: Blob;
                 };
             };
         };
@@ -563,7 +563,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -624,7 +624,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

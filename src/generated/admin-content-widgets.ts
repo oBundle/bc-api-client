@@ -224,7 +224,7 @@ export interface components {
          * WidgetBaseWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetBaseWidgetConfiguration: Record<string, never>;
+        WidgetBaseWidgetConfiguration: Record<string, unknown>;
         /**
          * WidgetSchemaTabType
          * @description The type of setting component to display.
@@ -553,7 +553,7 @@ export interface components {
             meta?: components["schemas"]["metaCollection"];
         };
         /** ErrorBaseErrors */
-        ErrorBaseErrors: Record<string, never>;
+        ErrorBaseErrors: Record<string, unknown>;
         /**
          * error_Base
          * @description Error payload for the BigCommerce API.
@@ -591,7 +591,7 @@ export interface components {
          * Meta
          * @description Response metadata.
          */
-        Meta: Record<string, never>;
+        Meta: Record<string, unknown>;
         /** Placement_createPlacement_Response_200 */
         Placement_createPlacement_Response_200: {
             data?: components["schemas"]["placement_Full"];
@@ -646,7 +646,7 @@ export interface components {
          * WidgetPostWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetPostWidgetConfiguration: Record<string, never>;
+        WidgetPostWidgetConfiguration: Record<string, unknown>;
         /** widget_Post */
         widget_Post: {
             /** @description User friendly name. */
@@ -718,7 +718,7 @@ export interface components {
          * WidgetTemplatePreviewWidgetConfiguration
          * @description The JSON data that populates the template.
          */
-        WidgetTemplatePreviewWidgetConfiguration: Record<string, never>;
+        WidgetTemplatePreviewWidgetConfiguration: Record<string, unknown>;
         /** WidgetTemplatePreview */
         WidgetTemplatePreview: {
             /** @description The JSON data that populates the template. */
@@ -970,7 +970,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -1237,7 +1237,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -1498,7 +1498,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

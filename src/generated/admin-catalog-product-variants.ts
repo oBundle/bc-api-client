@@ -493,7 +493,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Product variants_createProductVariant_Response_200 */
         Product_variants_createProductVariant_Response_200: {
             data?: components["schemas"]["productVariant_Full"];
@@ -647,7 +647,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateProductVariantImageRequestBadRequestError */
-        CreateProductVariantImageRequestBadRequestError: Record<string, never>;
+        CreateProductVariantImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateProductVariantImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -661,7 +661,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantImageRequestUnprocessableEntityError */
         CreateProductVariantImageRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsProductIdVariantsVariantIdImagePostResponsesContentApplicationJsonSchemaErrors"];
@@ -810,7 +810,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductVariantMetafieldRequestConflictError */
         CreateProductVariantMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdVariantsVariantIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -1065,7 +1065,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -1517,7 +1517,7 @@ export interface components {
             meta?: components["schemas"]["CatalogVariantsPutResponsesContentApplicationJsonSchemaMeta"];
         };
         /** CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors */
-        CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors: Record<string, never>;
+        CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsErrors: Record<string, unknown>;
         /**
          * CatalogVariantsPutResponsesContentApplicationJsonSchemaBatchErrorsItems
          * @description Error payload for the BigCommerce API.
@@ -1736,7 +1736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2036,7 +2036,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

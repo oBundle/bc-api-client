@@ -655,7 +655,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Analytics_getAnalyticsProviders_Response_200 */
         Analytics_getAnalyticsProviders_Response_200: {
             data?: components["schemas"]["AnalyticsProviders"];
@@ -834,7 +834,7 @@ export interface components {
             meta?: components["schemas"]["MetaOpen"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             instance?: string;
@@ -864,7 +864,7 @@ export interface components {
          * Inventory Notifications_updateSettingsInventoryNotifications_Response_200
          * @description Empty response body
          */
-        Inventory_Notifications_updateSettingsInventoryNotifications_Response_200: Record<string, never>;
+        Inventory_Notifications_updateSettingsInventoryNotifications_Response_200: Record<string, unknown>;
         /**
          * LogoSettingsType
          * @enum {string}
@@ -1459,14 +1459,14 @@ export interface components {
             factoring_dimension?: components["schemas"]["MeasurementUnitsSettingsFactoringDimension"];
         };
         /** SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta */
-        SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Units of Measurement_getSettingsMeasurementUnits_Response_200 */
         Units_of_Measurement_getSettingsMeasurementUnits_Response_200: {
             data?: components["schemas"]["MeasurementUnitsSettings"];
             meta?: components["schemas"]["SettingsStoreUnitsOfMeasurementGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta */
-        SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        SettingsStoreUnitsOfMeasurementPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Units of Measurement_updateSettingsMeasurementUnits_Response_200 */
         Units_of_Measurement_updateSettingsMeasurementUnits_Response_200: {
             data?: components["schemas"]["MeasurementUnitsSettings"];
@@ -1762,7 +1762,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    FaviconFile?: string;
+                    FaviconFile?: Blob;
                 };
             };
         };
@@ -1773,7 +1773,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Failed to save! */
@@ -1983,7 +1983,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    LogoFile?: string;
+                    LogoFile?: Blob;
                 };
             };
         };
@@ -1994,7 +1994,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

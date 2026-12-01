@@ -242,7 +242,7 @@ export interface components {
             meta?: components["schemas"]["CollectionMeta"];
         };
         /** ContentScriptsGetResponsesContentApplicationJsonSchemaErrors */
-        ContentScriptsGetResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ContentScriptsGetResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /**
          * GetScriptsRequestUnprocessableEntityError
          * @description Error payload for the BigCommerce API.
@@ -311,7 +311,7 @@ export interface components {
          * Meta
          * @description Response metadata.
          */
-        Meta: Record<string, never>;
+        Meta: Record<string, unknown>;
         /**
          * script_Response
          * @description For a list of all locations visit [Scripts Visibility](/developer/docs/integrations/scripts#script-visibility-locations).
@@ -321,7 +321,7 @@ export interface components {
             meta?: components["schemas"]["Meta"];
         };
         /** ContentScriptsPostResponsesContentApplicationJsonSchemaErrors */
-        ContentScriptsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ContentScriptsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /**
          * CreateScriptRequestUnprocessableEntityError
          * @description Error payload for the BigCommerce API.
@@ -336,7 +336,7 @@ export interface components {
             errors?: components["schemas"]["ContentScriptsPostResponsesContentApplicationJsonSchemaErrors"];
         };
         /** ContentScriptsUuidGetResponsesContentApplicationJsonSchemaErrors */
-        ContentScriptsUuidGetResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ContentScriptsUuidGetResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /**
          * GetScriptRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -415,7 +415,7 @@ export interface components {
             name?: string;
         };
         /** ContentScriptsUuidPutResponsesContentApplicationJsonSchemaErrors */
-        ContentScriptsUuidPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ContentScriptsUuidPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /**
          * UpdateScriptRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -443,7 +443,7 @@ export interface components {
             errors?: components["schemas"]["ContentScriptsUuidPutResponsesContentApplicationJsonSchemaErrors"];
         };
         /** ContentScriptsUuidDeleteResponsesContentApplicationJsonSchemaErrors */
-        ContentScriptsUuidDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        ContentScriptsUuidDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /**
          * DeleteScriptRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -671,7 +671,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

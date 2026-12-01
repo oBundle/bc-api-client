@@ -1104,7 +1104,7 @@ export interface components {
          * ProductOptionOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. If no data is available, returns `null`.
          */
-        ProductOptionOptionValueBaseValueData: Record<string, never>;
+        ProductOptionOptionValueBaseValueData: Record<string, unknown>;
         /**
          * productOptionOptionValue_Full
          * @description Product Option `option_value`.
@@ -1243,7 +1243,7 @@ export interface components {
          * ProductModifierOptionValueBaseValueData
          * @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. If no data is available, returns `null`.
          */
-        ProductModifierOptionValueBaseValueData: Record<string, never>;
+        ProductModifierOptionValueBaseValueData: Record<string, unknown>;
         /**
          * AdjusterFullAdjuster
          * @description The type of adjuster for either the price or the weight of the variant, when the modifier value is selected on the storefront.
@@ -2108,7 +2108,7 @@ export interface components {
          * DetailedErrors
          * @description Each key-value pair describes a failure or partial success case.
          */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** errorResponse_409 */
         errorResponse_409: {
             code?: number;
@@ -2503,14 +2503,14 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Products_createProduct_Response_200 */
         Products_createProduct_Response_200: {
             data?: components["schemas"]["product_Full"];
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductRequestConflictError */
         CreateProductRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -2547,7 +2547,7 @@ export interface components {
          */
         CatalogProductsDeleteParametersType: "digital" | "physical";
         /** CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** DeleteProductsRequestUnprocessableEntityError */
         DeleteProductsRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogProductsDeleteResponsesContentApplicationJsonSchemaErrors"];
@@ -3125,7 +3125,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductRequestConflictError */
         UpdateProductRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -3405,7 +3405,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateBulkPricingRuleRequestConflictError */
         UpdateBulkPricingRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdBulkPricingRulesBulkPricingRuleIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -3468,7 +3468,7 @@ export interface components {
             meta?: components["schemas"]["MetaPaginationObject"];
         };
         /** beta5DetailedErrors */
-        beta5DetailedErrors: Record<string, never>;
+        beta5DetailedErrors: Record<string, unknown>;
         /**
          * beta5ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -3696,7 +3696,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductComplexRuleRequestConflictError */
         CreateProductComplexRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdComplexRulesPostResponsesContentApplicationJsonSchemaErrors"];
@@ -3943,7 +3943,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateProductComplexRuleRequestConflictError */
         UpdateProductComplexRuleRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdComplexRulesComplexRuleIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -4030,7 +4030,7 @@ export interface components {
             meta?: components["schemas"]["metaCollectionFull"];
         };
         /** GeneralErrorWithErrorsErrors */
-        GeneralErrorWithErrorsErrors: Record<string, never>;
+        GeneralErrorWithErrorsErrors: Record<string, unknown>;
         /** GeneralErrorWithErrors */
         GeneralErrorWithErrors: {
             /** @description The HTTP status code. */
@@ -4074,7 +4074,7 @@ export interface components {
          * metaEmptyFull
          * @description Response metadata.
          */
-        metaEmptyFull: Record<string, never>;
+        metaEmptyFull: Record<string, unknown>;
         /** Custom fields_createProductCustomField_Response_200 */
         Custom_fields_createProductCustomField_Response_200: {
             data?: components["schemas"]["customFieldData"];
@@ -4235,7 +4235,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateProductImageRequestBadRequestError */
-        CreateProductImageRequestBadRequestError: Record<string, never>;
+        CreateProductImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateProductImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -4355,7 +4355,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** UpdateProductImageRequestBadRequestError */
-        UpdateProductImageRequestBadRequestError: Record<string, never>;
+        UpdateProductImageRequestBadRequestError: Record<string, unknown>;
         /**
          * UpdateProductImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -4479,7 +4479,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateProductMetafieldRequestConflictError */
         CreateProductMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogProductsProductIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -4751,7 +4751,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -5623,7 +5623,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request did not include an `id` or a filter. At least one is required so that you do not inadvertently delete every product in the store. */
@@ -5765,7 +5765,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -5979,7 +5979,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource or parent resource was not found. */
@@ -6047,7 +6047,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Error response for batch PUT of Category Assignments. Includes the errors for each reference id. */
@@ -6084,7 +6084,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description At least one filter must be provided in order to delete category assignments */
@@ -6152,7 +6152,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Error response for batch PUT of Channel Assignments. Includes the errors for each reference id. */
@@ -6189,7 +6189,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description At least one filter must be provided in order to delete channel assignments */
@@ -6443,7 +6443,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -6712,7 +6712,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description General Error */
@@ -6973,7 +6973,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -7191,7 +7191,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */
@@ -7614,7 +7614,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -7846,7 +7846,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

@@ -568,7 +568,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -1406,7 +1406,7 @@ export interface components {
          * metaCollection_open
          * @description Response metadata.
          */
-        metaCollection_open: Record<string, never>;
+        metaCollection_open: Record<string, unknown>;
         /** Carts (Single)_createCart_Response_201 */
         Carts__Single__createCart_Response_201: {
             data?: components["schemas"]["Cart_Full"];
@@ -1440,7 +1440,7 @@ export interface components {
             meta?: components["schemas"]["metaCollection_open"];
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             status?: number;
@@ -2190,7 +2190,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2553,7 +2553,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Not found (A metafield was not found with this query) */

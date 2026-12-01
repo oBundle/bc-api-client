@@ -90,7 +90,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /** Abandoned Carts_getAbandonedCart_Response_200 */
         Abandoned_Carts_getAbandonedCart_Response_200: {
             data?: components["schemas"]["abandonedCartInfo_Full"];
@@ -105,7 +105,7 @@ export interface components {
             type?: string;
         };
         /** ErrorDetailedFullErrors */
-        ErrorDetailedFullErrors: Record<string, never>;
+        ErrorDetailedFullErrors: Record<string, unknown>;
         /** errorDetailed_Full */
         errorDetailed_Full: {
             errors?: components["schemas"]["ErrorDetailedFullErrors"];
@@ -150,7 +150,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /**
          * ErrorResponse
          * @description The response object containing details of an error

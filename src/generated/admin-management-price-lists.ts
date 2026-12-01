@@ -381,7 +381,7 @@ export interface components {
          * Meta
          * @description Response metadata.
          */
-        Meta: Record<string, never>;
+        Meta: Record<string, unknown>;
         /**
          * Price Lists_createPriceList_Response_200
          * @description PriceList Response returns for:
@@ -396,7 +396,7 @@ export interface components {
             meta?: components["schemas"]["Meta"];
         };
         /** PricelistsPostResponsesContentApplicationJsonSchemaErrors */
-        PricelistsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        PricelistsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreatePriceListRequestConflictError */
         CreatePriceListRequestConflictError: {
             errors?: components["schemas"]["PricelistsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -531,7 +531,7 @@ export interface components {
             instance?: string;
         };
         /** PricelistsPriceListIdPutResponsesContentApplicationJsonSchemaErrors */
-        PricelistsPriceListIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        PricelistsPriceListIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdatePriceListRequestConflictError */
         UpdatePriceListRequestConflictError: {
             errors?: components["schemas"]["PricelistsPriceListIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -642,9 +642,9 @@ export interface components {
          * Price Lists Assignments_createPriceListAssignments_Response_200
          * @description Empty response body
          */
-        Price_Lists_Assignments_createPriceListAssignments_Response_200: Record<string, never>;
+        Price_Lists_Assignments_createPriceListAssignments_Response_200: Record<string, unknown>;
         /** PriceListAssignmentsBatchErrorResponseErrors */
-        PriceListAssignmentsBatchErrorResponseErrors: Record<string, never>;
+        PriceListAssignmentsBatchErrorResponseErrors: Record<string, unknown>;
         /** PriceListAssignmentsBatchErrorResponseMeta */
         PriceListAssignmentsBatchErrorResponseMeta: {
             saved_records?: number;
@@ -746,9 +746,9 @@ export interface components {
             bulk_pricing_tiers?: components["schemas"]["BulkPricingTier"][];
         };
         /** SuccessBatchResponseData */
-        SuccessBatchResponseData: Record<string, never>;
+        SuccessBatchResponseData: Record<string, unknown>;
         /** SuccessBatchResponseMeta */
-        SuccessBatchResponseMeta: Record<string, never>;
+        SuccessBatchResponseMeta: Record<string, unknown>;
         /**
          * SuccessBatchResponse
          * @description Empty object for Success case for Batch API.
@@ -775,7 +775,7 @@ export interface components {
             currency?: string;
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /**
          * PriceRecordBatchErrorResponse
          * @description Error during `Price Record` batch POST or PUT. Includes data sent in the request and errors.
@@ -926,7 +926,7 @@ export interface components {
             meta?: components["schemas"]["PricelistsPriceListIdRecordsGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** ErrorResponseErrors */
-        ErrorResponseErrors: Record<string, never>;
+        ErrorResponseErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             /** @description The HTTP status code. */
@@ -994,9 +994,9 @@ export interface components {
             bulk_pricing_tiers?: components["schemas"]["PricelistsPriceListIdRecordsPostRequestBodyContentApplicationJsonSchemaItemsBulkPricingTiersItems"][];
         };
         /** PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaData */
-        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaData: Record<string, never>;
+        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaData: Record<string, unknown>;
         /** PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaMeta */
-        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Price Lists Records_createPriceListRecords_Response_200 */
         Price_Lists_Records_createPriceListRecords_Response_200: {
             data?: components["schemas"]["PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaData"];
@@ -1020,7 +1020,7 @@ export interface components {
             currency?: string;
         };
         /** PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors */
-        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors: Record<string, never>;
+        PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors: Record<string, unknown>;
         /**
          * PricelistsPriceListIdRecordsPostResponsesContentApplicationJsonSchemaBatchErrorsItems
          * @description Error during Price Record batch POST request. Includes data sent in the request and errors.
@@ -1094,9 +1094,9 @@ export interface components {
             bulk_pricing_tiers?: components["schemas"]["PricelistsPriceListIdRecordsPutRequestBodyContentApplicationJsonSchemaItemsBulkPricingTiersItems"][];
         };
         /** PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaData */
-        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaData: Record<string, never>;
+        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaData: Record<string, unknown>;
         /** PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaMeta */
-        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Price Lists Records_upsertPriceListRecords_Response_200 */
         Price_Lists_Records_upsertPriceListRecords_Response_200: {
             data?: components["schemas"]["PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaData"];
@@ -1120,7 +1120,7 @@ export interface components {
             currency?: string;
         };
         /** PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors */
-        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors: Record<string, never>;
+        PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaBatchErrorsItemsFieldErrors: Record<string, unknown>;
         /**
          * PricelistsPriceListIdRecordsPutResponsesContentApplicationJsonSchemaBatchErrorsItems
          * @description Error during Price Record batch PUT request. Includes data sent in the request and errors.
@@ -1483,7 +1483,7 @@ export interface components {
             instance?: string;
         };
         /** PricelistsPriceListIdRecordsVariantIdCurrencyCodePutResponsesContentApplicationJsonSchemaErrors */
-        PricelistsPriceListIdRecordsVariantIdCurrencyCodePutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        PricelistsPriceListIdRecordsVariantIdCurrencyCodePutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** SetPriceListRecordRequestConflictError */
         SetPriceListRecordRequestConflictError: {
             errors?: components["schemas"]["PricelistsPriceListIdRecordsVariantIdCurrencyCodePutResponsesContentApplicationJsonSchemaErrors"];
@@ -1639,7 +1639,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Service temporarily unavailable. */
@@ -1773,7 +1773,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Service temporarily unavailable. */
@@ -1900,7 +1900,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2245,7 +2245,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Service temporarily unavailable. */
@@ -2467,7 +2467,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Service temporarily unavailable. */

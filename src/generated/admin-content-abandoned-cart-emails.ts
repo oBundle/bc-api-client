@@ -113,7 +113,7 @@ export interface components {
          * TranslationDefinitionKeys
          * @description Language keys for the template. User-defined. Should match any language keys used in the template.
          */
-        TranslationDefinitionKeys: Record<string, never>;
+        TranslationDefinitionKeys: Record<string, unknown>;
         /** TranslationDefinition */
         TranslationDefinition: {
             /** @description Locale code for this language, such as 'en', 'en-us', 'fr-ca'. */
@@ -140,7 +140,7 @@ export interface components {
          * metaCollection_open
          * @description Response metadata.
          */
-        metaCollection_open: Record<string, never>;
+        metaCollection_open: Record<string, unknown>;
         /** Abandoned Cart Emails_getAbandonedCartEmailTemplates_Response_200 */
         Abandoned_Cart_Emails_getAbandonedCartEmailTemplates_Response_200: {
             data?: components["schemas"]["AbandondedCartEmail"][];
@@ -355,7 +355,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

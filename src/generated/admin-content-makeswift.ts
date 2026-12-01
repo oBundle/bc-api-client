@@ -36,7 +36,7 @@ export interface components {
          * MakeswiftEnabledMeta
          * @description Empty for this endpoint.
          */
-        MakeswiftEnabledMeta: Record<string, never>;
+        MakeswiftEnabledMeta: Record<string, unknown>;
         /** MakeswiftEnabled */
         MakeswiftEnabled: {
             data: components["schemas"]["MakeswiftEnabledData"];

@@ -471,7 +471,7 @@ export interface components {
          * BulkActionResponseErrorErrors
          * @description List all per-item errors. Use an index of an item on a request to reference an error. The example shows the first and second item on a request that has caused an error.
          */
-        BulkActionResponseErrorErrors: Record<string, never>;
+        BulkActionResponseErrorErrors: Record<string, unknown>;
         /**
          * BulkActionResponseError
          * @description Contains data about the error of the bulk action.
@@ -529,7 +529,7 @@ export interface components {
          * PromotionsPromotionIdCodegenPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsPromotionIdCodegenPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsPromotionIdCodegenPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Coupon Codes (Bulk)_generatePromotionCodesBatch_Response_201 */
         Coupon_Codes__Bulk__generatePromotionCodesBatch_Response_201: {
             data: components["schemas"]["PromotionsPromotionIdCodegenPostResponsesContentApplicationJsonSchemaData"];
@@ -687,7 +687,7 @@ export interface components {
          * PromotionsPromotionIdImportCodesPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsPromotionIdImportCodesPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsPromotionIdImportCodesPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Coupon Codes (Bulk)_importPromotionCodes_Response_200 */
         Coupon_Codes__Bulk__importPromotionCodes_Response_200: {
             data?: components["schemas"]["PromotionTask"];
@@ -732,7 +732,7 @@ export interface components {
          * PromotionsPromotionIdCodesPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsPromotionIdCodesPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsPromotionIdCodesPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Coupon Codes (Single)_createPromotionCode_Response_201 */
         Coupon_Codes__Single__createPromotionCode_Response_201: {
             data?: components["schemas"]["CouponCode"];
@@ -1866,7 +1866,7 @@ export interface components {
          * PromotionsPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Promotions (Single)_createPromotion_Response_201 */
         Promotions__Single__createPromotion_Response_201: {
             data?: components["schemas"]["PromotionsPostResponsesContentApplicationJsonSchemaData"];
@@ -1879,7 +1879,7 @@ export interface components {
          * PromotionsIdGetResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Promotions (Single)_getPromotion_Response_200 */
         Promotions__Single__getPromotion_Response_200: {
             data?: components["schemas"]["PromotionsIdGetResponsesContentApplicationJsonSchemaData"];
@@ -2117,7 +2117,7 @@ export interface components {
          * PromotionsIdPutResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Promotions (Single)_updatePromotion_Response_200 */
         Promotions__Single__updatePromotion_Response_200: {
             data?: components["schemas"]["PromotionsIdPutResponsesContentApplicationJsonSchemaData"];
@@ -2128,7 +2128,7 @@ export interface components {
          * PromotionsLatestTaskGetResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object, which may be used at a later time.
          */
-        PromotionsLatestTaskGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        PromotionsLatestTaskGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Promotion Tasks_getLatestPromotionTask_Response_200 */
         Promotion_Tasks_getLatestPromotionTask_Response_200: {
             data?: components["schemas"]["PromotionTask"];
@@ -2255,7 +2255,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The result of the bulk delete request. */
@@ -2377,7 +2377,7 @@ export interface operations {
                      * Format: binary
                      * @description The `.csv` file of coupon codes to import.
                      */
-                    importfile: string;
+                    importfile: Blob;
                 };
             };
         };
@@ -2478,7 +2478,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The promotion does not exist. */
@@ -2548,7 +2548,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2576,7 +2576,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2719,7 +2719,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The result of the bulk delete request. */
@@ -2755,7 +2755,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request body was empty or contained a non-positive integer. */
@@ -2800,7 +2800,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request body was empty or contained a non-positive integer. */
@@ -2918,7 +2918,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

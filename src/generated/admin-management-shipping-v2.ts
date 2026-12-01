@@ -1097,7 +1097,7 @@ export interface components {
          * CarrierConnectionConnection
          * @description The `connection` object varies by carrier.
          */
-        CarrierConnectionConnection: Record<string, never>;
+        CarrierConnectionConnection: Record<string, unknown>;
         /** carrierConnection */
         carrierConnection: {
             carrier_id?: string;
@@ -1174,7 +1174,7 @@ export interface components {
          * ShippingZonesZoneIdMethodsMethodIdGetResponsesContentApplicationJsonSchemaSettings
          * @description Depends on the shipping method type. See the [supported settings object](#settings-objects).
          */
-        ShippingZonesZoneIdMethodsMethodIdGetResponsesContentApplicationJsonSchemaSettings: Record<string, never>;
+        ShippingZonesZoneIdMethodsMethodIdGetResponsesContentApplicationJsonSchemaSettings: Record<string, unknown>;
         /** ShippingZonesZoneIdMethodsMethodIdGetResponsesContentApplicationJsonSchemaHandlingFees0 */
         ShippingZonesZoneIdMethodsMethodIdGetResponsesContentApplicationJsonSchemaHandlingFees0: {
             /**
@@ -1477,7 +1477,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /**
@@ -1522,7 +1522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /**
@@ -1578,7 +1578,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /**
@@ -1740,7 +1740,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1894,7 +1894,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

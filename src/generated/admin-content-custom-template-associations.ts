@@ -91,9 +91,9 @@ export interface components {
             file_name: string;
         };
         /** Custom Template Associations_upsertCustomTemplateAssociations_Response_200 */
-        Custom_Template_Associations_upsertCustomTemplateAssociations_Response_200: Record<string, never>;
+        Custom_Template_Associations_upsertCustomTemplateAssociations_Response_200: Record<string, unknown>;
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /** ErrorResponse */
         ErrorResponse: {
             /** @description The HTTP status code. */
@@ -217,7 +217,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

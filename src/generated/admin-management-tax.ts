@@ -215,7 +215,7 @@ export interface components {
          *     The tax property must be defined to associate a value.
          *     These values will be sent to the active tax provider during Tax Provider API operations whenever the associated customer is included in the operation.
          */
-        TaxCustomerTaxProperties: Record<string, never>;
+        TaxCustomerTaxProperties: Record<string, unknown>;
         /**
          * TaxCustomer
          * @description Represents a customer and their associated tax-related attributes.
@@ -234,7 +234,7 @@ export interface components {
          * MetaOpen
          * @description Response metadata.
          */
-        MetaOpen: Record<string, never>;
+        MetaOpen: Record<string, unknown>;
         /** Tax Customers_getTaxCustomers_Response_200 */
         Tax_Customers_getTaxCustomers_Response_200: {
             data?: components["schemas"]["TaxCustomer"][];
@@ -321,7 +321,7 @@ export interface components {
          * ProductTaxPropertyTaxProperties
          * @description A simple key-value pairing. The tax property must be defined to associate a value. These values will be sent to the active tax provider during Tax Provider API operations whenever the associated product is included in the operation.
          */
-        ProductTaxPropertyTaxProperties: Record<string, never>;
+        ProductTaxPropertyTaxProperties: Record<string, unknown>;
         /**
          * ProductTaxProperty
          * @description A collection of tax property values associated with a product.
@@ -853,7 +853,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -997,7 +997,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -1112,7 +1112,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Request parameters invalid */
@@ -1227,7 +1227,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1335,7 +1335,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

@@ -2184,7 +2184,7 @@ export interface components {
             message?: string;
         };
         /** ShippingQuotesBaseShippingProviderQuoteItems */
-        ShippingQuotesBaseShippingProviderQuoteItems: Record<string, never>;
+        ShippingQuotesBaseShippingProviderQuoteItems: Record<string, unknown>;
         /** shippingQuotes_Base */
         shippingQuotes_Base: {
             /** @description ID of the shipping quote. */
@@ -2268,7 +2268,7 @@ export interface components {
          */
         OrdersOrderIdMessagesGetParametersStatus: "read" | "unread";
         /** OrderMessagesItemsCustomer */
-        OrderMessagesItemsCustomer: Record<string, never>;
+        OrderMessagesItemsCustomer: Record<string, unknown>;
         /** OrderMessagesItems */
         OrderMessagesItems: {
             id?: number;
@@ -2734,7 +2734,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -2966,7 +2966,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -3301,7 +3301,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -3415,7 +3415,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };

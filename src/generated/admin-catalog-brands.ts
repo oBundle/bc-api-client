@@ -357,7 +357,7 @@ export interface components {
          * metaEmpty_Full
          * @description Response metadata.
          */
-        metaEmpty_Full: Record<string, never>;
+        metaEmpty_Full: Record<string, unknown>;
         /**
          * Brands_createBrand_Response_200
          * @description Brand Response returns for:
@@ -379,7 +379,7 @@ export interface components {
             type: string;
         };
         /** CatalogBrandsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogBrandsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogBrandsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateBrandRequestConflictError */
         CreateBrandRequestConflictError: {
             errors?: components["schemas"]["CatalogBrandsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -422,7 +422,7 @@ export interface components {
             instance?: string;
         };
         /** ConflictErrors */
-        ConflictErrors: Record<string, never>;
+        ConflictErrors: Record<string, unknown>;
         /** Conflict */
         Conflict: {
             /** @description The HTTP status code. */
@@ -436,7 +436,7 @@ export interface components {
          * ErrorDetail
          * @description Error detail response payload for the BigCommerce API.
          */
-        ErrorDetail: Record<string, never>;
+        ErrorDetail: Record<string, unknown>;
         /**
          * Error
          * @description Error response payload for the BigCommerce API.
@@ -519,7 +519,7 @@ export interface components {
             type?: string;
         };
         /** CatalogBrandsBrandIdPutResponsesContentApplicationJsonSchemaErrors */
-        CatalogBrandsBrandIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogBrandsBrandIdPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateBrandRequestConflictError */
         UpdateBrandRequestConflictError: {
             errors?: components["schemas"]["CatalogBrandsBrandIdPutResponsesContentApplicationJsonSchemaErrors"];
@@ -548,7 +548,7 @@ export interface components {
             meta?: components["schemas"]["metaEmpty_Full"];
         };
         /** CreateBrandImageRequestBadRequestError */
-        CreateBrandImageRequestBadRequestError: Record<string, never>;
+        CreateBrandImageRequestBadRequestError: Record<string, unknown>;
         /**
          * CreateBrandImageRequestNotFoundError
          * @description Error payload for the BigCommerce API.
@@ -562,7 +562,7 @@ export interface components {
             instance?: string;
         };
         /** CatalogBrandsBrandIdImagePostResponsesContentApplicationJsonSchemaErrors */
-        CatalogBrandsBrandIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogBrandsBrandIdImagePostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateBrandImageRequestUnprocessableEntityError */
         CreateBrandImageRequestUnprocessableEntityError: {
             errors?: components["schemas"]["CatalogBrandsBrandIdImagePostResponsesContentApplicationJsonSchemaErrors"];
@@ -669,7 +669,7 @@ export interface components {
          * CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaMeta
          * @description Empty meta object; may be used later.
          */
-        CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Metafields_createBrandMetafield_Response_200 */
         Metafields_createBrandMetafield_Response_200: {
             data?: components["schemas"]["metafield_Full"];
@@ -685,7 +685,7 @@ export interface components {
             detail?: string;
         };
         /** CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors */
-        CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** CreateBrandMetafieldRequestConflictError */
         CreateBrandMetafieldRequestConflictError: {
             errors?: components["schemas"]["CatalogBrandsBrandIdMetafieldsPostResponsesContentApplicationJsonSchemaErrors"];
@@ -1048,7 +1048,7 @@ export interface components {
          * CatalogBrandsMetafieldsPutResponsesContentApplicationJsonSchemaErrors
          * @description Empty for 200 responses.
          */
-        CatalogBrandsMetafieldsPutResponsesContentApplicationJsonSchemaErrors: Record<string, never>;
+        CatalogBrandsMetafieldsPutResponsesContentApplicationJsonSchemaErrors: Record<string, unknown>;
         /** UpdateBrandsMetafieldsRequestBadRequestError */
         UpdateBrandsMetafieldsRequestBadRequestError: {
             /** Format: double */
@@ -1284,7 +1284,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description An error response. */
@@ -1482,7 +1482,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description An error response. */
@@ -1522,7 +1522,7 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    image_file?: string;
+                    image_file?: Blob;
                 };
             };
         };
@@ -1586,7 +1586,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
         };
@@ -1816,7 +1816,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The resource was not found. */

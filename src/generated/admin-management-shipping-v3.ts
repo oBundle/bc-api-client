@@ -110,7 +110,7 @@ export interface components {
          *
          *     You can also use the `ALL` key in place of an ISO2 key to specify that the `hs_code` applies to all countries. The `ALL` key can be combined with other countries in the `hs_code` object.
          */
-        harmonizedSystemCodes: Record<string, never>;
+        harmonizedSystemCodes: Record<string, unknown>;
         /**
          * customsInformation
          * @description Data about the customs information object.
@@ -224,14 +224,14 @@ export interface components {
             checkout?: components["schemas"]["ShippingSettingsCheckout"];
         };
         /** ShippingSettingsGetResponsesContentApplicationJsonSchemaMeta */
-        ShippingSettingsGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        ShippingSettingsGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Shipping Settings_getShippingSettings_Response_200 */
         Shipping_Settings_getShippingSettings_Response_200: {
             data?: components["schemas"]["shippingSettings"];
             meta?: components["schemas"]["ShippingSettingsGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** ShippingSettingsPutResponsesContentApplicationJsonSchemaMeta */
-        ShippingSettingsPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        ShippingSettingsPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Shipping Settings_updateShippingSettings_Response_200 */
         Shipping_Settings_updateShippingSettings_Response_200: {
             data?: components["schemas"]["shippingSettings"];
@@ -262,14 +262,14 @@ export interface components {
             checkout?: components["schemas"]["ChannelShippingSettingsCheckout"];
         };
         /** ShippingSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta */
-        ShippingSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        ShippingSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Shipping Settings_getChannelShippingSettings_Response_200 */
         Shipping_Settings_getChannelShippingSettings_Response_200: {
             data?: components["schemas"]["channelShippingSettings"];
             meta?: components["schemas"]["ShippingSettingsChannelsChannelIdGetResponsesContentApplicationJsonSchemaMeta"];
         };
         /** ShippingSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta */
-        ShippingSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, never>;
+        ShippingSettingsChannelsChannelIdPutResponsesContentApplicationJsonSchemaMeta: Record<string, unknown>;
         /** Shipping Settings_updateChannelShippingSettings_Response_200 */
         Shipping_Settings_updateChannelShippingSettings_Response_200: {
             data?: components["schemas"]["channelShippingSettings"];
@@ -413,7 +413,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description Bad Request. The filter uses an operator other than `:in`. */

@@ -33,22 +33,22 @@ export interface components {
          * LayoutConfiguration
          * @description JSON object of necessary configuration to construct a layout.
          */
-        LayoutConfiguration: Record<string, never>;
+        LayoutConfiguration: Record<string, unknown>;
         /**
          * DropzoneConfiguration
          * @description JSON object of necessary configuration to construct a dropzone.
          */
-        DropzoneConfiguration: Record<string, never>;
+        DropzoneConfiguration: Record<string, unknown>;
         /**
          * WidgetConfiguration
          * @description JSON object of necessary configuration to construct a widget.
          */
-        WidgetConfiguration: Record<string, never>;
+        WidgetConfiguration: Record<string, unknown>;
         /**
          * WidgetStorefrontApiQueryParams
          * @description A set of parameters used to query the GraphQL Storefront API. Used when the parent widget template is configured to request data directly from the GraphQL Storefront API; in this case, the parent widget template has the `storefront_api_query` property.
          */
-        WidgetStorefrontApiQueryParams: Record<string, never>;
+        WidgetStorefrontApiQueryParams: Record<string, unknown>;
         /**
          * WidgetType
          * @enum {string}
@@ -159,7 +159,7 @@ export interface components {
             meta?: components["schemas"]["metaCollection"];
         };
         /** DetailedErrors */
-        DetailedErrors: Record<string, never>;
+        DetailedErrors: Record<string, unknown>;
         /**
          * ErrorResponse
          * @description Error payload for the BigCommerce API.
@@ -257,7 +257,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": Record<string, unknown>;
                 };
             };
             /** @description The request payload was invalid. */

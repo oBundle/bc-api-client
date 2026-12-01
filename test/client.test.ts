@@ -10,6 +10,20 @@ function clientWith(handler: Parameters<typeof mockFetch>[0], options: Partial<C
   return { client, calls: mock.calls };
 }
 
+describe('runtime', () => {
+  it('explains that Node 22 is required when its APIs are missing', (t) => {
+    const fromAsync = Array.fromAsync;
+    t.after(() => {
+      Array.fromAsync = fromAsync;
+    });
+    Reflect.deleteProperty(Array, 'fromAsync');
+
+    assert.throws(() => createClient({ storeHash: 'abc', accessToken: 'token' }), {
+      message: `@obundle/bc-api-client needs Node 22 or later, but this is Node ${process.version}. Upgrade Node to use it.`,
+    });
+  });
+});
+
 describe('requests', () => {
   it('builds the store URL, interpolates path params, and serializes arrays as CSV', async () => {
     const { client, calls } = clientWith(() => json({ data: { id: 7 } }));

@@ -202,7 +202,16 @@ function chunk<T>(items: T[], size: number): T[][] {
   return range(0, Math.ceil(items.length / size) - 1).map((index) => items.slice(index * size, index * size + size));
 }
 
+// Older Node versions load the package but fail later with errors like "Array.fromAsync is not a function".
+function assertSupportedRuntime(): void {
+  if (typeof Array.fromAsync !== 'function' || typeof AbortSignal.any !== 'function') {
+    const version = globalThis.process?.version ?? 'an unknown version';
+    throw new Error(`@obundle/bc-api-client needs Node 22 or later, but this is Node ${version}. Upgrade Node to use it.`);
+  }
+}
+
 export function createClient(options: ClientOptions): BigCommerceClient {
+  assertSupportedRuntime();
   if (!options.storeHash || !options.accessToken) {
     throw new TypeError('createClient requires storeHash and accessToken');
   }

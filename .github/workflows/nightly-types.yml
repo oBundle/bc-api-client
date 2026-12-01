@@ -1,0 +1,55 @@
+name: Nightly types
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nightly-types
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Summarize changed specs
+        run: |
+          changed=$(git status --porcelain -- src/generated | awk '{print $2}' | sed -n 's#^src/generated/\(.*\)\.ts$#\1#p' | grep -v '^index$' || true)
+          {
+            echo "Regenerated from the OpenAPI specs published at https://docs.bigcommerce.com/openapi."
+            echo
+            echo "Typecheck and tests passed against the new types before this PR was opened."
+            echo
+            echo "Changed specs:"
+            echo
+            if [ -n "$changed" ]; then
+              echo "$changed" | sed 's#.*#- [`&`](https://docs.bigcommerce.com/openapi/&.json)#'
+            else
+              echo "- none (manifest only)"
+            fi
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: nightly/types
+          delete-branch: true
+          add-paths: src/generated
+          commit-message: 'chore: regenerate types from BigCommerce OpenAPI specs'
+          title: 'chore: regenerate types from BigCommerce OpenAPI specs'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: types

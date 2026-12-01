@@ -1,7 +1,7 @@
 // Logo and favicon uploads (restored afterwards) and a theme download and re-upload.
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { BigCommerceError, type ResponseBody } from '../../src/index.ts';
+import { BigCommerceError } from '../../src/index.ts';
 import { Contract } from './support/contract.ts';
 import { Cleanup, connect, pngFile, RUN_ID, skipWithoutStore, waitFor } from './support/sandbox.ts';
 
@@ -27,11 +27,18 @@ describe('settings and themes', { skip: skipWithoutStore }, () => {
   const conform = contract!.assertConforms.bind(contract!);
   after(() => cleanup.run());
 
-  // The API requires logo_image_url and favicon_url on every update, which the spec's request type
-  // doesn't allow, so this sends the current settings with the changes through the untyped request.
+  // The API requires the current logo_image_url and favicon_url on every update.
   async function updateLogoSettings(changes: { type?: 'text' | 'image'; logo_text?: string }) {
     const { data: current } = await bc.get('/v3/settings/logo');
-    return bc.request<ResponseBody<'/v3/settings/logo', 'put'>>('put', '/v3/settings/logo', { body: { ...current, ...changes } });
+    return bc.put('/v3/settings/logo', {
+      body: {
+        logo_image_url: current?.logo_image_url ?? '',
+        favicon_url: current?.favicon_url ?? '',
+        type: current?.type,
+        logo_text: current?.logo_text,
+        ...changes,
+      },
+    });
   }
 
   describe('logo and favicon', () => {

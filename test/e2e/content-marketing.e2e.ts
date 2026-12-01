@@ -1,7 +1,7 @@
 // Content and marketing lifecycles, including CSV imports, a binary export download, and webhooks.
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
-import { BigCommerceError, type ResponseBody } from '../../src/index.ts';
+import { BigCommerceError } from '../../src/index.ts';
 import { Contract } from './support/contract.ts';
 import { Cleanup, connect, RUN_ID, skipWithoutStore, waitFor } from './support/sandbox.ts';
 
@@ -34,11 +34,6 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
             type: 'page',
             body: '<p>E2E</p>',
             is_visible: false,
-            channel_id: 1,
-            parent_id: 0,
-            is_homepage: false,
-            is_customers_only: false,
-            search_keywords: '',
           },
         ],
       });
@@ -49,7 +44,7 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
 
       const updated = await bc.put('/v3/content/pages/{pageId}', {
         path: { pageId },
-        body: { channel_id: 1, parent_id: 0, sort_order: 0, meta_keywords: '', body: '<p>Updated</p>' },
+        body: { body: '<p>Updated</p>' },
       });
       conform(t, 'put', '/v3/content/pages/{pageId}', updated);
 
@@ -62,12 +57,11 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
 
     it('manages a blog post', async (t) => {
       const created = await bc.post('/v2/blog/posts', { body: { title: `${RUN_ID} post`, body: '<p>E2E</p>', is_published: false } });
-      // The spec's response schema omits the id the API returns.
-      const id = (created as typeof created & { id: number }).id;
+      const id = created.id;
       cleanup.add(`blog post ${id}`, () => bc.delete('/v2/blog/posts/{id}', { path: { id } }));
       conform(t, 'post', '/v2/blog/posts', created);
 
-      const updated = await bc.put('/v2/blog/posts/{id}', { path: { id }, body: { title: `${RUN_ID} post`, body: '<p>Updated</p>', is_published: false } });
+      const updated = await bc.put('/v2/blog/posts/{id}', { path: { id }, body: { title: `${RUN_ID} post`, body: '<p>Updated</p>' } });
       conform(t, 'put', '/v2/blog/posts/{id}', updated);
 
       const fetched = await bc.get('/v2/blog/posts/{id}', { path: { id } });
@@ -197,10 +191,7 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
         return status === 'complete' ? status : undefined;
       });
 
-      // The spec says application/octet-stream, so the type is Blob, but the API sends text/csv,
-      // which the client returns as a string.
-      const download: unknown = await bc.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: job.id! } });
-      const csv = download instanceof Blob ? await download.text() : String(download);
+      const csv = await bc.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: job.id! } });
       assert.match(csv, /^Domain,Old Path/);
       assert.match(csv, new RegExp(`/${slug}-manual`));
     });
@@ -221,13 +212,16 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
       cleanup.add(`coupon ${id}`, () => bc.delete('/v2/coupons/{id}', { path: { id } }));
       conform(t, 'post', '/v2/coupons', created);
 
-      const updated = await bc.put('/v2/coupons/{id}', { path: { id }, body: { ...coupon, amount: '2.00' } });
+      const updated = await bc.put('/v2/coupons/{id}', { path: { id }, body: { amount: '2.00' } });
       conform(t, 'put', '/v2/coupons/{id}', updated);
 
-      // The documented `id` filter is ignored by the API; min_id and max_id work.
+      const fetched = await bc.get('/v2/coupons/{id}', { path: { id } });
+      conform(t, 'get', '/v2/coupons/{id}', fetched);
+      assert.equal(Number(fetched.amount), 2);
+
       const listed = await bc.get('/v2/coupons', { query: { min_id: id, max_id: id } });
       conform(t, 'get', '/v2/coupons', listed);
-      assert.equal(Number(listed?.[0]?.amount), 2);
+      assert.deepEqual(listed?.map((entry) => entry.id), [id]);
 
       await bc.delete('/v2/coupons/{id}', { path: { id } });
     });
@@ -253,9 +247,7 @@ describe('content and marketing', { skip: skipWithoutStore }, () => {
     });
 
     it('creates a bulk coupon promotion and imports codes from a CSV file', async (t) => {
-      // The spec requires is_featured_promotion and two other flags, but the API rejects is_featured_promotion
-      // on stores without featured promotions, so this goes through the untyped request.
-      const created = await bc.request<ResponseBody<'/v3/promotions', 'post'>>('post', '/v3/promotions', {
+      const created = await bc.post('/v3/promotions', {
         body: {
           name: `${RUN_ID} promotion`,
           redemption_type: 'COUPON',

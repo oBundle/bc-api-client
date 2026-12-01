@@ -107,14 +107,9 @@ describe('customers and orders', { skip: skipWithoutStore }, () => {
         body: { namespace: 'bc-api-client-e2e', key: 'run', value: RUN_ID, permission_set: 'app_only' },
       });
       conform(t, 'post', '/v3/customers/{customerId}/metafields', created);
-      // The API returns the created metafield as an object; the spec says an array.
-      const metafieldId = (created.data as unknown as { id: number }).id;
-      const metafieldPath = { ...path, metafieldId };
+      const metafieldPath = { ...path, metafieldId: created.data!.id! };
 
-      const updated = await bc.put('/v3/customers/{customerId}/metafields/{metafieldId}', {
-        path: metafieldPath,
-        body: { id: metafieldId, namespace: 'bc-api-client-e2e', key: 'run', value: 'updated', permission_set: 'app_only' },
-      });
+      const updated = await bc.put('/v3/customers/{customerId}/metafields/{metafieldId}', { path: metafieldPath, body: { value: 'updated' } });
       conform(t, 'put', '/v3/customers/{customerId}/metafields/{metafieldId}', updated);
 
       const listed = await bc.get('/v3/customers/{customerId}/metafields', { path });

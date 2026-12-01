@@ -212,13 +212,13 @@ describe('catalog', { skip: skipWithoutStore }, () => {
     });
 
     it('uploads, updates, and deletes a product image', async (t) => {
-      const uploaded = await bc.request<{ data: { id: number; url_standard: string } }>('post', '/v3/catalog/products/{product_id}/images', {
+      const uploaded = await bc.post('/v3/catalog/products/{product_id}/images', {
         ...product(),
         body: { image_file: pngFile(), is_thumbnail: true },
       });
       conform(t, 'post', '/v3/catalog/products/{product_id}/images', uploaded);
-      assert.match(uploaded.data.url_standard, /^https:\/\//);
-      const path = { product_id: productId, image_id: uploaded.data.id };
+      assert.match(uploaded.data?.url_standard ?? '', /^https:\/\//);
+      const path = { product_id: productId, image_id: uploaded.data!.id! };
 
       const updated = await bc.put('/v3/catalog/products/{product_id}/images/{image_id}', { path, body: { description: 'E2E image' } });
       conform(t, 'put', '/v3/catalog/products/{product_id}/images/{image_id}', updated);
@@ -261,7 +261,7 @@ describe('catalog', { skip: skipWithoutStore }, () => {
 
       const updated = await bc.put('/v3/catalog/products/{product_id}/bulk-pricing-rules/{bulk_pricing_rule_id}', {
         path,
-        body: { id: path.bulk_pricing_rule_id, quantity_min: 5, quantity_max: 9, type: 'percent', amount: 10 },
+        body: { quantity_min: 5, quantity_max: 9, type: 'percent', amount: 10 },
       });
       conform(t, 'put', '/v3/catalog/products/{product_id}/bulk-pricing-rules/{bulk_pricing_rule_id}', updated);
 
@@ -280,10 +280,7 @@ describe('catalog', { skip: skipWithoutStore }, () => {
       conform(t, 'post', '/v3/catalog/products/{product_id}/metafields', created);
       const path = { product_id: productId, metafield_id: created.data!.id! };
 
-      const updated = await bc.put('/v3/catalog/products/{product_id}/metafields/{metafield_id}', {
-        path,
-        body: { namespace: 'bc-api-client-e2e', key: 'run', value: 'updated', permission_set: 'app_only' },
-      });
+      const updated = await bc.put('/v3/catalog/products/{product_id}/metafields/{metafield_id}', { path, body: { value: 'updated' } });
       conform(t, 'put', '/v3/catalog/products/{product_id}/metafields/{metafield_id}', updated);
 
       const fetched = await bc.get('/v3/catalog/products/{product_id}/metafields/{metafield_id}', { path });
@@ -309,10 +306,7 @@ describe('catalog', { skip: skipWithoutStore }, () => {
       conform(t, 'post', '/v3/catalog/products/{product_id}/reviews', created);
       const path = { product_id: productId, review_id: created.data!.id! };
 
-      const updated = await bc.put('/v3/catalog/products/{product_id}/reviews/{review_id}', {
-        path,
-        body: { title: 'E2E review', status: 'approved', date_reviewed: new Date().toISOString() },
-      });
+      const updated = await bc.put('/v3/catalog/products/{product_id}/reviews/{review_id}', { path, body: { status: 'approved' } });
       conform(t, 'put', '/v3/catalog/products/{product_id}/reviews/{review_id}', updated);
       assert.equal(updated.data?.status, 'approved');
 

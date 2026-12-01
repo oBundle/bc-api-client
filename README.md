@@ -6,7 +6,8 @@ pagination, and the OAuth flow for apps.
 
 - **Typed from BigCommerce's OpenAPI specs.** Paths, path params, query params,
   request bodies, and responses are all checked. Types are regenerated nightly
-  from the specs published at [docs.bigcommerce.com](https://docs.bigcommerce.com/developer/api-reference/openapi-specifications).
+  from the specs published at [docs.bigcommerce.com](https://docs.bigcommerce.com/developer/api-reference/openapi-specifications)
+  and corrected where the live API differs.
 - **Rate-limit aware.** Reads BigCommerce's `X-Rate-Limit-*` headers, pauses
   before the quota runs out, waits out `429`s, and caps requests in flight.
 - **Retries that are safe.** `429`s are always retried; `5xx` and network
@@ -17,38 +18,14 @@ pagination, and the OAuth flow for apps.
   `signed_payload_jwt` sent to the load, uninstall, and remove-user callbacks.
 - **No runtime dependencies.** Uses Node's built-in `fetch` and `crypto`.
 
-Requires Node 22 or later; see [Node version](#node-version).
-
 ## Install
 
 ```bash
 npm install @obundle/bc-api-client
 ```
 
-Version 0.1.0 was published only to GitHub Packages. If a project installed it
-from there, delete the `@obundle:registry=https://npm.pkg.github.com` line from
-its `.npmrc` and install again to switch to npm.
-
-### Node version
-
-The client needs Node 22 or later. It relies on APIs that older versions lack
-or that are still experimental there: the built-in `fetch`, `FormData`, `Blob`,
-and `File`; `AbortSignal.any` and `AbortSignal.timeout`; and `Array.fromAsync`,
-which first shipped in Node 22. Node 22 is an LTS release, supported until
-April 2027.
-
-- **ES modules** (`import`) work on any Node 22 release.
-- **CommonJS** (`require`) works from Node 22.12, the first release that can
-  `require()` an ES module without a flag. On earlier 22.x releases, use
-  `await import('@obundle/bc-api-client')` instead.
-- **TypeScript** projects need `"module"` and `"moduleResolution"` set to
-  `"nodenext"` (or `"bundler"`), so the compiler reads the package's `exports`,
-  plus `@types/node` 22 or later for the `fetch` and `Blob` types.
-- **Older Node versions** don't work. `npm install` warns about the `engines`
-  field, and the client fails at runtime when it reaches a missing API.
-
-CI checks the built package on Node 22.0.0 and 22.12.0, and runs the full
-test suite on the current Node 22 and 24 releases.
+Requires Node 22 or later. See [Node support](docs/node-support.md) for
+CommonJS and TypeScript notes.
 
 ## Quick start
 
@@ -292,123 +269,26 @@ app.get('/uninstall', async (req, res) => {
 
 Both methods throw `BigCommerceAuthError` on failure.
 
-## Generated types
+## Types and versions
 
-`npm run generate` rebuilds `src/generated/` from
-`https://docs.bigcommerce.com/openapi/{spec}.json`. A scheduled GitHub Action
-runs it nightly, typechecks and tests the result, and opens a pull request
-when anything changed. `src/generated/manifest.json` records the source URL
-and SHA-256 of every spec.
-
-The generator:
-
-- Includes only specs served from `api.bigcommerce.com/stores/{store_hash}`.
-  Storefront, B2B Edition, payment processing, and shipping or tax provider
-  specs are on other hosts or are implemented by your app, so they are skipped.
-- Removes the `/stores/{store_hash}` prefix and the `store_hash` parameter.
-- Corrects fields the published specs mistype as strings titled `float`
-  (prices, weights, dimensions, amounts). The archived specs and the API
-  itself use numbers.
-- Types binary fields as `Blob` and free-form objects as
-  `Record<string, unknown>`.
-- Keeps one definition of each path. The redirects and scripts endpoints are
-  published in two specs each; the first by name is kept.
-- Corrects the published specs where the live API differs, using the patches
-  in `scripts/spec-patches.ts`: fields that can be `null`, IDs and amounts
-  that arrive as numbers, missing enum values, over-strict required fields,
-  the product image upload, and an operation the specs leave out. Each patch
-  states its reason, and the generator warns when one is no longer needed.
-- Treats `oneOf` as `anyOf`. Many BigCommerce schemas have overlapping
-  branches, so valid responses match more than one; the TypeScript union is
-  the same either way.
-- Keeps fields with a documented default optional, since a default is what the
-  API assumes when a request leaves the field out.
-- Refuses to write output if the number of specs drops by more than 20%, so a
-  partial outage of the docs site can't delete types. Pass `--force` to
-  override.
-
-## Development
-
-Working on this repository needs Node 22.18 or later, a higher floor than the
-package itself. The tests and scripts are TypeScript that Node runs directly,
-and 22.18 is the first Node 22 release that strips types without a flag. The
-`.nvmrc` selects the latest Node 22.
-
-```bash
-nvm use
-npm install
-npm run typecheck   # includes compile-time checks in test/types.check.ts
-npm test            # node:test, no build step
-npm run build
-npm run generate    # refresh src/generated from docs.bigcommerce.com
-npm run test:e2e    # against a real store; see below
-```
-
-### Versioning and releases
+The types are generated from BigCommerce's published OpenAPI specs and
+regenerated nightly. Where the published specs disagree with the live API,
+such as fields that can be `null`, IDs that arrive as numbers, or enum values
+the specs leave out, the types follow the live API. If a type doesn't match
+what the API returns, open an issue with the endpoint and the response.
 
 Versions follow [semantic versioning](https://semver.org). While the version
-is below 1.0, a minor bump (0.1 → 0.2) can break things and a patch bump
-(0.1.0 → 0.1.1) can't. Breaking changes include generated types that stop
-accepting code that used to compile, which happens when BigCommerce changes a
-spec. Pin exact versions in projects that use the client, and read the release
-notes before upgrading.
+is below 1.0, a minor release (0.1 → 0.2) can break your code, and a patch
+release (0.1.1 → 0.1.2) can't. That includes the types: when BigCommerce
+changes a spec, regenerated types can reject code that compiled before. Pin
+the version, and read the
+[release notes](https://github.com/oBundle/bc-api-client/releases) before
+upgrading.
 
-To release:
+## Contributing
 
-1. On a branch, bump the version without tagging, then open a pull request
-   and merge it:
-
-   ```bash
-   npm version minor --no-git-tag-version   # or patch, major, prerelease
-   ```
-
-2. Tag the merge commit on `main` and push the tag:
-
-   ```bash
-   git checkout main && git pull
-   git tag v0.2.0
-   git push origin v0.2.0
-   ```
-
-The publish workflow checks that the tag matches `package.json`, runs the
-typecheck, tests, and build, publishes to npm, and creates a GitHub release
-with notes generated from the merged pull requests. It publishes through npm's
-[trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
-token is stored in the repository, and npm attaches a provenance statement
-that links each version to the workflow run that built it. If the version is
-already on npm, the workflow only creates the GitHub release. Prerelease
-versions, such as `0.2.0-beta.1`, are published under the `next` dist-tag and
-marked as prereleases, so `npm install` doesn't pick them up by default.
-
-Merging a nightly types pull request doesn't publish anything on its own;
-release it like any other change.
-
-### End-to-end tests
-
-`npm run test:e2e` runs the client against a real store. Copy `.env.example`
-to `.env` and fill in a sandbox store's hash and a token with the scopes listed
-there. Without credentials the suites are skipped. A full run takes about three
-minutes.
-
-- **Read sweep** (`sweep.e2e.ts`) calls every GET endpoint that needs no IDs
-  and validates each response against the patched spec.
-- **Lifecycles** create, read, update, and delete resources across the catalog,
-  customers and orders, content and marketing, and settings and themes,
-  including file uploads, CSV imports, and a binary export. Every response is
-  validated against the spec as well.
-- **Client behavior** (`client.e2e.ts`) covers pagination strategies, errors,
-  aborts, and rate-limit pauses against real headers.
-
-Everything the suites create is named `bc-api-client-e2e-<timestamp>` and
-deleted afterwards; V2 orders are archived, since that is what deleting one
-does. The settings suite replaces the store logo and favicon and uploads the
-originals again when it finishes.
-
-The suites validate against the same patched specs the types are generated
-from, so a mismatch means the types are wrong. Fix it with a patch in
-`scripts/spec-patches.ts`. While a fix is pending, an entry in
-`test/e2e/support/known-issues.ts` reports that endpoint as TODO instead of
-failing.
+Issues and pull requests are welcome. [docs/](docs/README.md) covers how the
+client is built and released.
 
 ## License
 

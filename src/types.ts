@@ -17,17 +17,22 @@ export type PathsWithMethod<M extends Method> = {
 
 type Parameters<O> = O extends { parameters: infer X } ? X : never;
 
-type PathParams<O> = Parameters<O> extends { path: infer X } ? X : never;
+// Specs type some numeric IDs, like pageId, as strings; any value is interpolated into the URL as text.
+type PathParams<O> = Parameters<O> extends { path: infer X }
+  ? { [K in keyof X]: X[K] extends string ? X[K] | number : X[K] }
+  : never;
 
 type QueryParams<O> = Parameters<O> extends { query?: infer X } ? NonNullable<X> : never;
 
 type Content<C> = C extends { 'application/json': infer J } ? J : C[keyof C];
 
+type MultipartContent<C> = C extends { 'multipart/form-data': infer M } ? M | FormData : never;
+
 type RequestContent<C> = C extends { 'application/json': infer J }
-  ? J
-  : C extends { 'multipart/form-data': infer M }
-    ? M | FormData
-    : C[keyof C];
+  ? J | MultipartContent<C>
+  : [MultipartContent<C>] extends [never]
+    ? C[keyof C]
+    : MultipartContent<C>;
 
 type RequestBody<O> = O extends { requestBody?: infer B }
   ? NonNullable<B> extends { content: infer C }

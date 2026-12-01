@@ -1,5 +1,6 @@
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,6 +10,15 @@ import { knownSpecIssues } from './known-issues.ts';
 
 const SPEC_CACHE = join(tmpdir(), 'bc-api-client-e2e-specs.json');
 const SPEC_CACHE_TTL_MS = 60 * 60 * 1000;
+const SPEC_SOURCES = ['specs.ts', 'spec-patches.ts', 'patch-tools.ts'].map((file) =>
+  join(import.meta.dirname, '..', '..', '..', 'scripts', file),
+);
+
+/** Changes whenever the code that prepares the specs does, so edited patches aren't masked by the cache. */
+async function preparationVersion(): Promise<string> {
+  const sources = await Promise.all(SPEC_SOURCES.map((file) => readFile(file)));
+  return sources.reduce((hash, source) => hash.update(source), createHash('sha256')).digest('hex');
+}
 
 export interface Endpoint {
   slug: string;
@@ -102,14 +112,15 @@ export class Contract {
 
   /** Loads the prepared specs, reusing a copy cached in the OS temp directory for up to an hour. */
   static async load(): Promise<Contract> {
+    const version = await preparationVersion();
     const cached = await readFile(SPEC_CACHE, 'utf8')
-      .then((text) => JSON.parse(text) as { savedAt: number; specs: Spec[] })
+      .then((text) => JSON.parse(text) as { savedAt: number; version: string; specs: Spec[] })
       .catch(() => undefined);
-    if (cached && Date.now() - cached.savedAt < SPEC_CACHE_TTL_MS) {
+    if (cached && cached.version === version && Date.now() - cached.savedAt < SPEC_CACHE_TTL_MS) {
       return new Contract(cached.specs);
     }
     const { specs } = await loadSpecs();
-    await writeFile(SPEC_CACHE, JSON.stringify({ savedAt: Date.now(), specs }));
+    await writeFile(SPEC_CACHE, JSON.stringify({ savedAt: Date.now(), version, specs }));
     return new Contract(specs);
   }
 

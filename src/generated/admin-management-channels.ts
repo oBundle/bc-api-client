@@ -1564,10 +1564,10 @@ export interface components {
         /** UpdateCheckoutUrlRequestUnprocessableEntityError */
         UpdateCheckoutUrlRequestUnprocessableEntityError: {
             /** @default 422 */
-            status: number;
+            status?: number;
             title?: string;
             /** @default /developer/api-reference/rest/overview#rest-http-status-codes */
-            type: string;
+            type?: string;
             errors?: components["schemas"]["ChannelsChannelIdSiteCheckoutUrlPutResponsesContentApplicationJsonSchemaErrors"];
         };
         /** ChannelsChannelIdSiteCheckoutUrlDeleteResponsesContentApplicationJsonSchemaData */

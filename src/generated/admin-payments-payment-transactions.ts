@@ -198,7 +198,7 @@ export interface components {
              * @description Whether this is a test transaction
              * @default false
              */
-            is_test: boolean;
+            is_test?: boolean;
             /** @description Operational state of the transaction record. Currently only `COMPLETE` is supported for creating transactions. Additional statuses will be supported in future releases. */
             status?: components["schemas"]["CreatePurchaseTransactionRequestStatus"];
             /** @description Additional data from the payment provider. Accepted keys vary by provider. */
@@ -264,7 +264,7 @@ export interface components {
              * @description Whether this is a test transaction
              * @default false
              */
-            is_test: boolean;
+            is_test?: boolean;
             /** @description Operational state of the transaction record. Currently only `COMPLETE` is supported for creating transactions. Additional statuses will be supported in future releases. */
             status?: components["schemas"]["CreateAuthorizationTransactionRequestStatus"];
             /** @description Additional data from the payment provider. Accepted keys vary by provider. */

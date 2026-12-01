@@ -23,7 +23,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run generate
+      - name: Generate
+        run: |
+          set -o pipefail
+          npm run generate 2>&1 | tee "$RUNNER_TEMP/generate.log"
       - run: npm run typecheck
       - run: npm test
 
@@ -41,6 +44,13 @@ jobs:
               echo "$changed" | sed 's#.*#- [`&`](https://docs.bigcommerce.com/openapi/&.json)#'
             else
               echo "- none (manifest only)"
+            fi
+            stale=$(sed -n '/no longer need/,$p' "$RUNNER_TEMP/generate.log" | tail -n +2 | sed -n 's#^  #- #p')
+            if [ -n "$stale" ]; then
+              echo
+              echo "Spec patches the published specs no longer need; remove them from \`scripts/spec-patches.ts\`:"
+              echo
+              echo "$stale"
             fi
           } > "$RUNNER_TEMP/pr-body.md"
 

@@ -280,7 +280,8 @@ export interface components {
             display_name?: string;
             /** @description The type of option, which determines how it will display on the storefront. Acceptable values: `radio_buttons`, `rectangles`, `dropdown`, `product_list`, `product_list_with_images`, `swatch`. For reference, the former v2 API values are: RB = radio_buttons, RT = rectangles, S = dropdown, P = product_list, PI = product_list_with_images, CS = swatch. */
             type?: components["schemas"]["ProductOptionBaseType"];
-            config?: components["schemas"]["productOptionConfig_Full"];
+            /** @description The values for option config can vary based on the Modifier created. */
+            config?: components["schemas"]["productOptionConfig_Full"] | unknown[];
             /** @description Order in which the option is displayed on the storefront. */
             sort_order?: number;
             option_values?: components["schemas"]["productOptionOptionValue_Full"][];
@@ -582,7 +583,7 @@ export interface components {
             /** @description The order in which the value will be displayed on the product page. Required in a /POST. */
             sort_order: number;
             /** @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. */
-            value_data?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData"];
+            value_data?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData"] | null;
             /** @description The unique numeric ID of the value; increments sequentially. */
             id?: number;
         };
@@ -600,7 +601,7 @@ export interface components {
             /** @description The type of option, which determines how it will display on the storefront. Acceptable values: `radio_buttons`, `rectangles`, `dropdown`, `product_list`, `product_list_with_images`, `swatch`. For reference, the former v2 API values are: RB = radio_buttons, RT = rectangles, S = dropdown, P = product_list, PI = product_list_with_images, CS = swatch. */
             type?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataType"];
             /** @description The values for option config can vary based on the Modifier created. */
-            config?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataConfig"];
+            config?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataConfig"] | unknown[];
             /** @description Order in which the option is displayed on the storefront. */
             sort_order?: number;
             option_values?: components["schemas"]["CatalogProductsProductIdOptionsPostResponsesContentApplicationJsonSchemaDataOptionValuesItems"][];
@@ -903,7 +904,7 @@ export interface components {
             /** @description The order in which the value will be displayed on the product page. Required in a /POST. */
             sort_order: number;
             /** @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. */
-            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData"];
+            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItemsValueData"] | null;
             /** @description The unique numeric ID of the value; increments sequentially. */
             id?: number;
         };
@@ -921,7 +922,7 @@ export interface components {
             /** @description The type of option, which determines how it will display on the storefront. Acceptable values: `radio_buttons`, `rectangles`, `dropdown`, `product_list`, `product_list_with_images`, `swatch`. For reference, the former v2 API values are: RB = radio_buttons, RT = rectangles, S = dropdown, P = product_list, PI = product_list_with_images, CS = swatch. */
             type?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataType"];
             /** @description The values for option config can vary based on the Modifier created. */
-            config?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataConfig"];
+            config?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataConfig"] | unknown[];
             /** @description Order in which the option is displayed on the storefront. */
             sort_order?: number;
             option_values?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdPutResponsesContentApplicationJsonSchemaDataOptionValuesItems"][];
@@ -1019,7 +1020,7 @@ export interface components {
             /** @description The order in which the value will be displayed on the product page. Required in a /POST. */
             sort_order: number;
             /** @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. */
-            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaDataValueData"];
+            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesPostResponsesContentApplicationJsonSchemaDataValueData"] | null;
             /** @description The unique numeric ID of the value; increments sequentially. */
             id?: number;
         };
@@ -1112,7 +1113,7 @@ export interface components {
             /** @description The order in which the value will be displayed on the product page. Required in a /POST. */
             sort_order: number;
             /** @description Extra data describing the value, based on the type of option or modifier with which the value is associated. The `swatch` type option can accept an array of `colors`, with up to three hexidecimal color keys; or an `image_url`, which is a full image URL path including protocol. The `product list` type option requires a `product_id`. The `checkbox` type option requires a boolean flag, called `checked_value`, to determine which value is considered to be the checked state. */
-            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaDataValueData"];
+            value_data?: components["schemas"]["CatalogProductsProductIdOptionsOptionIdValuesValueIdPutResponsesContentApplicationJsonSchemaDataValueData"] | null;
             /** @description The unique numeric ID of the value; increments sequentially. */
             id?: number;
         };

@@ -1186,7 +1186,7 @@ export interface components {
             /** @description A read-only value representing the date when the order is fully shipped. Do not attempt to modify or set this value in a POST or PUT request. RFC-2822 */
             date_shipped?: string;
             /** @description The cart ID from which this order originated, if applicable. Correlates with the Cart API. This is a read-only field; do not set or modify its value in a POST or PUT request. */
-            cart_id?: string;
+            cart_id?: string | null;
             /** @description The status will include one of the (string, options) - values defined under Order Statuses. This value is read-only. Do not attempt to modify or set this value in a POST or PUT operation. */
             status?: string;
             /** @description A read-only value. Do not attempt to set or modify this value in a POST or PUT request. (Float, Float-As-String, Integer) */
@@ -1278,7 +1278,7 @@ export interface components {
              */
             customer_id?: number;
             /** @description Message that the customer entered (number, options) -o the `Order Comments` box during checkout. */
-            customer_message?: string;
+            customer_message?: string | null;
             /** @description The date the order was created, formatted in the RFC-2822 standard. You set this attribute on Order creation (POST) to support the migration of historical orders. If you do not provide a value, then it will default to the current date/time. e.g., `Tue, 20 Nov 2012 00:00:00 +0000`. This date time is always in UTC in the api response. */
             date_created?: string;
             /** @description Amount of discount for this transaction. The value can't be negative. (Float, Float-As-String, Integer) */
@@ -1337,7 +1337,7 @@ export interface components {
             /** @description The payment method for this order. For example, `Manual`, `Credit Card`, `cash`, `Test Payment Gateway`, etc. */
             payment_method?: string;
             /** @description The external Transaction ID/Payment ID within this order’s payment provider (if a payment provider was used). */
-            payment_provider_id?: components["schemas"]["OrderSharedPaymentProviderId"];
+            payment_provider_id?: components["schemas"]["OrderSharedPaymentProviderId"] | null;
             /** @description The amount refunded from this transaction. The value can't be negative. (Float, Float-As-String, Integer) */
             refunded_amount?: string;
             /** @description The value of shipping cost, excluding tax. When specified in a POST or PUT request, the field `shipping_cost_inc_tax` is also required. The value can't be negative (Float, Float-As-String, Integer) */
@@ -2358,7 +2358,7 @@ export interface components {
             /** @description The custom tracking link supplied on POST or PUT shipments. For the link to one of our integrated providers or Aftership tracking link, see the `generated_tracking_link` property. */
             tracking_link?: string;
             /** @description Comments the shipper wishes to add. */
-            comments?: string;
+            comments?: string | null;
             billing_address?: components["schemas"]["billingAddress_Base"];
             shipping_address?: components["schemas"]["shippingAddress_Base"];
             /** @description The items in the shipment. This object has the following members, all integer: order_product_id (required), quantity (required), product_id (read-only). A sample items value might be: [ {"order_product_id":16,"product_id": 0,"quantity":2} ] */
@@ -2597,7 +2597,7 @@ export interface components {
              * Format: double
              * @description The ID of the order pickup method object (which contains pickup location details) associated with the order.
              */
-            order_pickup_method_id?: number;
+            order_pickup_method_id?: number | null;
             /** @description If the `line_item_type` is `item` or `handling` then this field will be the order product id. Otherwise the field will return as null. */
             order_product_id?: string;
             /** @description Type of tax on item. */

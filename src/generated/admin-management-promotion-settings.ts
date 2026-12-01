@@ -127,7 +127,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GlobalPromotionSettings"];
+                    "application/json": {
+                        data?: components["schemas"]["GlobalPromotionSettings"];
+                        meta?: Record<string, unknown>;
+                    };
                 };
             };
             /** @description Bad request. */

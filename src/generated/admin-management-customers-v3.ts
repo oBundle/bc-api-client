@@ -669,7 +669,7 @@ export interface components {
             accepts_product_review_abandoned_cart_emails?: boolean;
             /** @description Channel ID of the customer that has created the form. */
             origin_channel_id?: number;
-            channel_ids?: components["schemas"]["customerChannelIds"];
+            channel_ids?: components["schemas"]["customerChannelIds"] | null;
         };
         /**
          * Links
@@ -1848,7 +1848,7 @@ export interface components {
          * @description Response payload for the BigCommerce API.
          */
         MetaFieldCollectionPostPutResponses: {
-            data?: components["schemas"]["Metafield"][];
+            data?: components["schemas"]["Metafield"];
             /** @description Empty for 200 responses. */
             errors?: unknown[];
             meta?: components["schemas"]["CollectionMeta"];
@@ -3224,7 +3224,7 @@ export interface operations {
                     /** @description Description for the metafields. */
                     description?: string;
                     /** @description The ID of metafield to update. */
-                    id: number;
+                    id?: number;
                 };
             };
         };

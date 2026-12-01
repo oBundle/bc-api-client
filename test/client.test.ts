@@ -125,7 +125,7 @@ describe('files', () => {
       () => new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'application/octet-stream' } }),
     );
 
-    const download = await client.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: 'abc' } });
+    const download = await client.request('get', '/v3/files/{id}', { path: { id: 1 } });
 
     assert.ok(download instanceof Blob);
     assert.deepEqual(new Uint8Array(await download.arrayBuffer()), new Uint8Array([1, 2, 3]));

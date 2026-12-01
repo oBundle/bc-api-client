@@ -16,6 +16,9 @@ export async function typedRequests(): Promise<void> {
   // @ts-expect-error path param values are typed
   await bc.get('/v3/catalog/products/{product_id}', { path: { product_id: 'one' } });
 
+  // string path params also take the numeric IDs the API returns
+  await bc.get('/v3/content/pages/{pageId}', { path: { pageId: 1 } });
+
   await bc.get('/v3/catalog/products', { query: { 'id:in': [1, 2], include_fields: ['name'] } });
 
   // @ts-expect-error unknown query parameters are rejected
@@ -56,8 +59,11 @@ export async function files(): Promise<void> {
   // @ts-expect-error binary fields take a Blob, not a string
   await bc.post('/v3/catalog/brands/{brand_id}/image', { path: { brand_id: 1 }, body: { image_file: 'logo.png' } });
 
+  await bc.post('/v3/catalog/products/{product_id}/images', { path: { product_id: 1 }, body: { image_file: new Blob([]), is_thumbnail: true } });
+  await bc.post('/v3/catalog/products/{product_id}/images', { path: { product_id: 1 }, body: { image_url: 'https://example.com/a.png' } });
+
   const download = await bc.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: 'id' } });
-  assertType<Equal<typeof download, Blob>>();
+  assertType<Equal<typeof download, string>>();
 }
 
 export async function escapeHatch(): Promise<void> {

@@ -1469,7 +1469,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -1480,7 +1480,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["CatalogProductsGetResponsesContentApplicationJsonSchemaDataItemsBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -1503,13 +1503,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
             /** @description The channels to which the product is assigned. This field only appears in the response if you include `channels` in the `include` query parameter. */
@@ -2040,7 +2040,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -2051,7 +2051,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["ProductBaseResponseBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -2076,13 +2076,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
         };
@@ -2313,9 +2313,9 @@ export interface components {
             mpn?: string;
             gtin?: string;
             /** @description Product ID */
-            product_id: number;
+            product_id?: number;
             /** @description Variant ID */
-            id: number;
+            id?: number;
             /** @description A unique user-defined alphanumeric product code/stock keeping unit (SKU). The SKU is always unique regardless of the letter case for both products and variants. */
             sku: string;
             sku_id?: number;
@@ -2792,7 +2792,7 @@ export interface components {
             /** @description Manufacturer Part Number */
             mpn?: string;
             /** @description the date when the Product had been imported */
-            date_last_imported?: string;
+            date_last_imported?: string | null;
             /** @description The total (cumulative) rating for the product. */
             reviews_rating_sum?: number;
             /** @description The number of times the product has been rated. */
@@ -2803,7 +2803,7 @@ export interface components {
             custom_fields?: components["schemas"]["productCustomField_Put"][];
             bulk_pricing_rules?: components["schemas"]["CatalogProductsProductIdGetResponsesContentApplicationJsonSchemaDataBulkPricingRulesItems"][];
             images?: components["schemas"]["productImage_Full"][];
-            primary_image?: components["schemas"]["primaryImage_Full"];
+            primary_image?: components["schemas"]["primaryImage_Full"] | null;
             /**
              * @description The Catalog API integrates with third-party YouTube.
              *     The [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy) apply, as indicated in our [Privacy Policy](https://www.bigcommerce.com/privacy/) and [Terms of Service](https://www.bigcommerce.com/terms/).
@@ -2826,13 +2826,13 @@ export interface components {
              */
             date_modified?: string;
             /** @description The unique identifier of the base variant associated with a simple product. This value is `null` for complex products. */
-            base_variant_id?: number;
+            base_variant_id?: number | null;
             /** @description The calculated_price is derived from the default price and sale price of the product. It is equal to the sale price if set or the default price if there is not a sale price present. Depending on your store settings and customer group, or channel-specific pricing, this value may or may not be equal to the price seen on the storefront. */
             calculated_price?: number;
             options?: components["schemas"]["productOption_Base"][];
             modifiers?: components["schemas"]["productModifier_Full"][];
             /** @description Indicates that the product is in an Option Set (legacy V2 concept). */
-            option_set_id?: number;
+            option_set_id?: number | null;
             /** @description Legacy template setting which controls if the option set shows up to the side of or below the product image and description. */
             option_set_display?: string;
             /** @description The channels to which the product is assigned. This field only appears in the response if you include `channels` in the `include` query parameter. */
@@ -4445,11 +4445,11 @@ export interface components {
          */
         metafield_Base: {
             /** @description The name of the field, for example: `location_id`, `color`. Required for POST. */
-            key: string;
+            key?: string;
             /** @description The value of the field, for example: `1`, `blue`. You must enter a JSON formatted string for [ShipperHQ](/developer/docs/admin/store-configuration/shipping/shipper-hq#shipperhq-object-properties) metafields. Required for POST. */
             value: string;
             /** @description Namespace for the metafield, for organizational purposes. This is set by the developer. Required for POST. */
-            namespace: string;
+            namespace?: string;
             /**
              * @description Determines the visibility and writeability of the field by other API consumers.
              *
@@ -4461,7 +4461,7 @@ export interface components {
              *     |`read_and_sf_access`|Visible to other API consumers, including on storefront|
              *     |`write_and_sf_access`|Open for reading and writing by other API consumers, including on storefront|
              */
-            permission_set: components["schemas"]["MetafieldBasePermissionSet"];
+            permission_set?: components["schemas"]["MetafieldBasePermissionSet"];
             /** @description Description for the metafields. */
             description?: string;
         };
@@ -5137,7 +5137,7 @@ export interface components {
              */
             average_variant_price?: number;
             /** @description Lowest priced variant in the store */
-            lowest_variant_price?: string;
+            lowest_variant_price?: number;
             oldest_variant_date?: string;
             newest_variant_date?: string;
         };
@@ -5892,7 +5892,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @description Unique ID of the *Bulk Pricing Rule*. Read-Only. */
-                    id: number;
+                    id?: number;
                     /**
                      * @description The minimum inclusive quantity of a product to satisfy this rule. Must be greater than or equal to zero. For `fixed` rules, the minimum quantity canʼt be less than two.
                      *     Required in /POST.
@@ -6804,6 +6804,16 @@ export interface operations {
         requestBody?: {
             content: {
                 "application/json": components["schemas"]["productImage_Post_Put"];
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description The image file.
+                     */
+                    image_file: Blob;
+                    is_thumbnail?: boolean;
+                    sort_order?: number;
+                    description?: string;
+                };
             };
         };
         responses: {
@@ -7551,7 +7561,7 @@ export interface operations {
                      * @description The title for the product review.
                      *     Required in /POST.
                      */
-                    title: string;
+                    title?: string;
                     /** @description The text for the product review. */
                     text?: string;
                     /** @description The status of the product review. Must be one of `approved`, `disapproved` or `pending`. */
@@ -7566,7 +7576,7 @@ export interface operations {
                      * Format: date-time
                      * @description Date the product was reviewed. Required in /POST.
                      */
-                    date_reviewed: string;
+                    date_reviewed?: string;
                 };
             };
         };

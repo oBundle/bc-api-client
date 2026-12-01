@@ -1444,7 +1444,8 @@ export interface components {
         RefundQuote_Full: {
             /** @description ID of the order to be refunded. */
             order_id?: number;
-            total_refund_amount?: components["schemas"]["Amount"];
+            /** @description A non-negative 2 decimal place rounded value that represents the amount that can be charged/refunded with payment providers. When creating refunds and refund quotes, this field becomes irrelevant when you select PRODUCT or GIFT_WRAPPING for `item_type`. */
+            total_refund_amount?: number;
             /** Format: double */
             total_refund_tax_amount?: number;
             /** Format: double */
@@ -1454,7 +1455,8 @@ export interface components {
              * @description Indicates rounding value to bring `refund_total` to an amount refundable with payment providers (in this case to 2 decimal places).
              */
             rounding?: number;
-            adjustment?: components["schemas"]["AdjustmentAmount"];
+            /** @description A negative or positive 2 decimal place rounded value that represents the difference between the refund amount requested in the refund quote and the actual amount that is refundable on the order. This value is negative when the refund amount requested in the refund quote is more than the total refundable amount. This value is positive when the total refundable amount has increased, e.g. as a result of rounding. */
+            adjustment?: number;
             /** @description Indicate if `total_refund_amount` includes tax amount. */
             tax_inclusive?: boolean;
             /**

@@ -22,6 +22,11 @@ function sweepQuery(endpoint: Endpoint): Record<string, number> | undefined {
   return acceptsLimit ? { limit: 5 } : undefined;
 }
 
+// Endpoints that need one of several filters, which a spec can't mark as required.
+const needsFilter: Record<string, string> = {
+  'GET /v3/payments/methods': 'needs an order_id or checkout_id; the orders suite covers it',
+};
+
 const sweepable = (contract?.endpoints() ?? []).filter(isSweepable);
 const bySpec = Object.groupBy(sweepable, (endpoint) => endpoint.slug);
 
@@ -30,7 +35,7 @@ describe('read sweep: every GET endpoint without IDs matches the spec', { skip: 
     describe(slug, () => {
       endpoints!.forEach((endpoint) => {
         const name = `GET ${endpoint.path}`;
-        it(name, async (t) => {
+        it(name, { skip: needsFilter[name] }, async (t) => {
           const knownIssue = knownSpecIssues[name];
           if (knownIssue) {
             t.todo(knownIssue);

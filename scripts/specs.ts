@@ -1,3 +1,5 @@
+import { applySpecPatches, type PatchReport } from './spec-patches.ts';
+
 export const DOCS_ORIGIN = 'https://docs.bigcommerce.com';
 export const API_ORIGIN = 'https://api.bigcommerce.com';
 export const STORE_PREFIX = '/stores/{store_hash}';
@@ -12,7 +14,7 @@ export interface Spec {
   slug: string;
   /** The spec exactly as downloaded, used for change detection. */
   raw: string;
-  /** Store-relative paths, `store_hash` removed, known type errors corrected. */
+  /** Store-relative paths, `store_hash` removed, and corrected by `scripts/spec-patches.ts`. */
   spec: Json;
 }
 
@@ -24,6 +26,7 @@ export interface LoadedSpecs {
   numberFixes: number;
   /** Paths defined by more than one spec; only the first spec, by slug, keeps them. */
   duplicates: { path: string; kept: string; dropped: string }[];
+  patches: PatchReport;
 }
 
 async function fetchText(url: string): Promise<string> {
@@ -161,10 +164,12 @@ export async function loadSpecs(): Promise<LoadedSpecs> {
     .map(({ slug, raw, spec }) => ({ slug, raw, spec: toStoreRelative(fixMisconvertedNumbers(spec, fixes) as Json) }));
   const { specs, duplicates } = dropDuplicatePaths(prepared);
   const withPaths = specs.filter(({ spec }) => Object.keys(spec.paths).length > 0);
+  const patches = applySpecPatches(withPaths);
   return {
     specs: withPaths,
     skipped: slugs.filter((slug) => !withPaths.some((spec) => spec.slug === slug)),
     numberFixes: fixes.count,
     duplicates,
+    patches,
   };
 }

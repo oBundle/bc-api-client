@@ -65,10 +65,44 @@ bc.delete(path, { path, query, headers, signal });
 - `path` is required when the URL has placeholders, and its values are typed.
 - `query` accepts only the parameters the spec documents. Arrays are sent as
   comma-separated values (`id:in=1,2,3`), which is what BigCommerce expects.
-- `body` is typed from the spec and sent as JSON. `FormData`, `Blob`, and
-  strings are sent as-is, for example for image uploads.
+- `body` is typed from the spec and sent as JSON, unless it contains a file
+  (see below). `FormData`, `Blob`, and strings are sent as-is.
 - Each call resolves to the parsed body of the success response, typed per
-  endpoint. `204` responses resolve to `undefined`.
+  endpoint. `204` responses resolve to `undefined`, text responses to a string,
+  and binary responses to a `Blob`.
+
+### Files
+
+Upload endpoints type their file fields as `Blob`. Pass a `File` or `Blob` in
+the body and the client sends it as `multipart/form-data`; other fields in the
+same body are sent as form fields.
+
+```ts
+import { openAsBlob } from 'node:fs';
+
+await bc.post('/v3/catalog/brands/{brand_id}/image', {
+  path: { brand_id: 12 },
+  body: { image_file: new File([await openAsBlob('logo.png')], 'logo.png', { type: 'image/png' }) },
+});
+
+await bc.post('/v3/storefront/redirects/imex/import', {
+  body: { import_file: new File([csv], 'redirects.csv', { type: 'text/csv' }) },
+});
+```
+
+A `File` keeps its name. A plain `Blob` is named after the field and its type,
+such as `image_file.png`, since BigCommerce uses the extension to detect the
+file type.
+
+The published spec leaves out file uploads for product images, though the API
+accepts them; use `request` for that endpoint:
+
+```ts
+await bc.request('post', '/v3/catalog/products/{product_id}/images', {
+  path: { product_id: 77 },
+  body: { image_file: file, is_thumbnail: true },
+});
+```
 
 Mistakes are compile errors:
 
@@ -258,6 +292,10 @@ The generator:
 - Corrects fields the published specs mistype as strings titled `float`
   (prices, weights, dimensions, amounts). The archived specs and the API
   itself use numbers.
+- Types binary fields as `Blob` and free-form objects as
+  `Record<string, unknown>`.
+- Keeps one definition of each path. The redirects and scripts endpoints are
+  published in two specs each; the first by name is kept.
 - Refuses to write output if the number of specs drops by more than 20%, so a
   partial outage of the docs site can't delete types. Pass `--force` to
   override.
@@ -271,7 +309,36 @@ npm run typecheck   # includes compile-time checks in test/types.check.ts
 npm test            # node:test, no build step
 npm run build
 npm run generate    # refresh src/generated from docs.bigcommerce.com
+npm run test:e2e    # against a real store; see below
 ```
+
+### End-to-end tests
+
+`npm run test:e2e` runs the client against a real store. Copy `.env.example`
+to `.env` and fill in a sandbox store's hash and a token with the scopes listed
+there. Without credentials the suites are skipped. A full run takes about three
+minutes.
+
+- **Read sweep** (`sweep.e2e.ts`) calls every GET endpoint that needs no IDs
+  and validates each response against the published spec.
+- **Lifecycles** create, read, update, and delete resources across the catalog,
+  customers and orders, content and marketing, and settings and themes,
+  including file uploads, CSV imports, and a binary export. Every response is
+  validated against the spec as well.
+- **Client behavior** (`client.e2e.ts`) covers pagination strategies, errors,
+  aborts, and rate-limit pauses against real headers.
+
+Everything the suites create is named `bc-api-client-e2e-<timestamp>` and
+deleted afterwards; V2 orders are archived, since that is what deleting one
+does. The settings suite replaces the store logo and favicon and uploads the
+originals again when it finishes.
+
+Live responses often differ from BigCommerce's spec: fields that can be `null`,
+IDs typed as strings that arrive as numbers, enums missing values the API
+returns. Known mismatches are listed with their cause in
+`test/e2e/support/known-issues.ts`. They report as TODO instead of failing, and
+any new mismatch fails the run, so spec drift shows up as soon as the nightly
+types change.
 
 ## License
 

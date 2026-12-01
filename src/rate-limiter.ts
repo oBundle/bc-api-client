@@ -60,7 +60,7 @@ export class RateLimiter {
   }
 
   async run<T>(task: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-    await this.#acquire();
+    await this.#acquire(signal);
     try {
       await this.#waitForWindow(signal);
       return await task();
@@ -84,12 +84,27 @@ export class RateLimiter {
     this.#resumeAt = Math.max(this.#resumeAt, Date.now() + ms);
   }
 
-  async #acquire(): Promise<void> {
+  async #acquire(signal?: AbortSignal): Promise<void> {
+    signal?.throwIfAborted();
     if (this.#active < this.#concurrency) {
       this.#active += 1;
       return;
     }
-    await new Promise<void>((resolve) => this.#waiting.push(resolve));
+    await new Promise<void>((resolve, reject) => {
+      const onAbort = () => {
+        const index = this.#waiting.indexOf(grant);
+        if (index !== -1) {
+          this.#waiting.splice(index, 1);
+        }
+        reject(signal?.reason);
+      };
+      const grant = () => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      };
+      this.#waiting.push(grant);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
   }
 
   #release(): void {

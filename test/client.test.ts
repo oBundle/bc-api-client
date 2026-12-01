@@ -181,6 +181,34 @@ describe('rate limiting and retries', () => {
 
     await assert.rejects(pending, { name: 'AbortError' });
   });
+
+  it('drops an aborted request from the queue without waiting for a free slot', async () => {
+    const { promise: firstResponse, resolve: finishFirst } = Promise.withResolvers<Response>();
+    const { client, calls } = clientWith((_, index) => (index === 0 ? firstResponse : json({ data: [] })), {
+      concurrency: 1,
+    });
+    const controller = new AbortController();
+
+    const first = client.get('/v3/catalog/products');
+    const queued = client.get('/v3/catalog/products', { signal: controller.signal });
+    await sleep(10);
+    controller.abort();
+
+    await assert.rejects(queued, { name: 'AbortError' });
+    assert.equal(calls.length, 1, 'the aborted request never reaches fetch');
+
+    finishFirst(json({ data: [] }));
+    await first;
+    await client.get('/v3/catalog/products');
+    assert.equal(calls.length, 2, 'the slot is released for later requests');
+  });
+
+  it('rejects an already-aborted signal before queueing', async () => {
+    const { client, calls } = clientWith(() => json({ data: [] }));
+
+    await assert.rejects(client.get('/v3/catalog/products', { signal: AbortSignal.abort() }), { name: 'AbortError' });
+    assert.equal(calls.length, 0);
+  });
 });
 
 describe('pagination', () => {

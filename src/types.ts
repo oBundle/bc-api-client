@@ -23,9 +23,15 @@ type QueryParams<O> = Parameters<O> extends { query?: infer X } ? NonNullable<X>
 
 type Content<C> = C extends { 'application/json': infer J } ? J : C[keyof C];
 
+type RequestContent<C> = C extends { 'application/json': infer J }
+  ? J
+  : C extends { 'multipart/form-data': infer M }
+    ? M | FormData
+    : C[keyof C];
+
 type RequestBody<O> = O extends { requestBody?: infer B }
   ? NonNullable<B> extends { content: infer C }
-    ? Content<C>
+    ? RequestContent<C>
     : never
   : never;
 

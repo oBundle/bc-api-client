@@ -49,6 +49,17 @@ export async function pagination(): Promise<void> {
   bc.paginate('/v3/catalog/products/{product_id}', { path: { product_id: 1 } });
 }
 
+export async function files(): Promise<void> {
+  await bc.post('/v3/catalog/brands/{brand_id}/image', { path: { brand_id: 1 }, body: { image_file: new Blob([]) } });
+  await bc.post('/v3/themes', { body: new FormData() });
+
+  // @ts-expect-error binary fields take a Blob, not a string
+  await bc.post('/v3/catalog/brands/{brand_id}/image', { path: { brand_id: 1 }, body: { image_file: 'logo.png' } });
+
+  const download = await bc.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: 'id' } });
+  assertType<Equal<typeof download, Blob>>();
+}
+
 export async function escapeHatch(): Promise<void> {
   const result = await bc.request<{ data: { id: number } }>('get', '/v3/some/unpublished/{id}', { path: { id: 1 } });
   const id: number = result.data.id;

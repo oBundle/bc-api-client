@@ -83,6 +83,55 @@ describe('requests', () => {
   });
 });
 
+describe('files', () => {
+  it('sends object bodies containing a Blob as multipart form data', async () => {
+    const { client, calls } = clientWith(() => json({ data: { image_url: 'https://cdn.example.com/brand.png' } }));
+    const image = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' });
+
+    await client.post('/v3/catalog/brands/{brand_id}/image', { path: { brand_id: 5 }, body: { image_file: image } });
+
+    const form = calls[0]?.body;
+    assert.ok(form instanceof FormData);
+    const sent = form.get('image_file');
+    assert.ok(sent instanceof File);
+    assert.equal(sent.name, 'image_file.png');
+    assert.equal(sent.size, 4);
+    assert.equal(calls[0]?.headers.get('content-type'), null, 'fetch sets the multipart boundary itself');
+  });
+
+  it('keeps File names and stringifies other fields', async () => {
+    const { client, calls } = clientWith(() => json({ data: {} }));
+    const file = new File(['a,b'], 'redirects.csv', { type: 'text/csv' });
+
+    await client.request('post', '/v3/storefront/redirects/imex/import', { body: { import_file: file, site_id: 1 } });
+
+    const form = calls[0]?.body as FormData;
+    assert.equal((form.get('import_file') as File).name, 'redirects.csv');
+    assert.equal(form.get('site_id'), '1');
+  });
+
+  it('passes FormData through unchanged', async () => {
+    const { client, calls } = clientWith(() => json({ data: {} }));
+    const form = new FormData();
+    form.append('file', new Blob(['zip']), 'theme.zip');
+
+    await client.post('/v3/themes', { body: form });
+
+    assert.equal(calls[0]?.body, form);
+  });
+
+  it('returns binary responses as a Blob', async () => {
+    const { client } = clientWith(
+      () => new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'application/octet-stream' } }),
+    );
+
+    const download = await client.get('/v3/storefront/redirects/imex/export/{uuid}/download', { path: { uuid: 'abc' } });
+
+    assert.ok(download instanceof Blob);
+    assert.deepEqual(new Uint8Array(await download.arrayBuffer()), new Uint8Array([1, 2, 3]));
+  });
+});
+
 describe('rate limiting and retries', () => {
   it('waits out a 429 using X-Rate-Limit-Time-Reset-Ms, then retries', async () => {
     const events: RetryEvent[] = [];

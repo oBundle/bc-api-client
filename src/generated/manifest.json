@@ -1,0 +1,422 @@
+[
+  {
+    "slug": "admin-authentication-storefront-api-tokens",
+    "title": "Admin Authentication: Storefront API Tokens",
+    "source": "https://docs.bigcommerce.com/openapi/admin-authentication-storefront-api-tokens.json",
+    "sha256": "a8eb8f47f2fbe07e23df30e65757b4fad454072537a561ccbe4f8bd6490750a0",
+    "paths": 9
+  },
+  {
+    "slug": "admin-catalog-brands",
+    "title": "Admin Catalog: Brands",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-brands.json",
+    "sha256": "a278c314760740c8ae97e056d2d67f57cf2ae8c71048a4225310570926b17b8a",
+    "paths": 6
+  },
+  {
+    "slug": "admin-catalog-categories",
+    "title": "Admin Catalog: Categories",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-categories.json",
+    "sha256": "00b642ca62867939fb904480857ca6df048a3b22cd171df11f245d012c9934ec",
+    "paths": 7
+  },
+  {
+    "slug": "admin-catalog-category-trees",
+    "title": "Admin Catalog: Category Trees",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-category-trees.json",
+    "sha256": "243c23b1150565f600f319e97c548a262f4cc10cfd24dc8f9f5f485ad36d6ca4",
+    "paths": 3
+  },
+  {
+    "slug": "admin-catalog-product-modifiers",
+    "title": "Admin Catalog: Product Modifiers",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-product-modifiers.json",
+    "sha256": "a072fc368dc6bdb8e4051cf82b82709be4813f8591b8a87a8a2ec0c2f9ab0d67",
+    "paths": 5
+  },
+  {
+    "slug": "admin-catalog-product-variant-options",
+    "title": "Admin Catalog: Product Variant Options",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-product-variant-options.json",
+    "sha256": "78a01fb0f318750ecf8078b7712f57e10cec09ed1e63b60c77c52b798b8bc0fe",
+    "paths": 4
+  },
+  {
+    "slug": "admin-catalog-product-variants",
+    "title": "Admin Catalog: Product Variants",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-product-variants.json",
+    "sha256": "1da582f7c0ebf543133a72d12c21921195f273419141aee09d328697c15fd1c3",
+    "paths": 7
+  },
+  {
+    "slug": "admin-catalog-products",
+    "title": "Admin Catalog: Products",
+    "source": "https://docs.bigcommerce.com/openapi/admin-catalog-products.json",
+    "sha256": "72111adc512d1aa8fb6b10ba65854b392f04049d85bf827c4adcf6b5e3215297",
+    "paths": 20
+  },
+  {
+    "slug": "admin-content-abandoned-cart-emails",
+    "title": "Admin Content: Abandoned Cart Emails",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-abandoned-cart-emails.json",
+    "sha256": "f58a1d6c92ce01fb5df4ade322cd9beb982419a2610b1a79d9960d2a8c2646ed",
+    "paths": 4
+  },
+  {
+    "slug": "admin-content-custom-template-associations",
+    "title": "Admin Content: Custom Template Associations",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-custom-template-associations.json",
+    "sha256": "148df87febb385bb4cb551772808a7542535dcf3529dbe0cefd8a203012041d3",
+    "paths": 1
+  },
+  {
+    "slug": "admin-content-email-templates",
+    "title": "Admin Content: Email Templates",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-email-templates.json",
+    "sha256": "3c50edd61966afc1458fbb175a7b73aedead7a16bd48c60f3af5821c0136be9e",
+    "paths": 2
+  },
+  {
+    "slug": "admin-content-makeswift",
+    "title": "Admin Content: Makeswift",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-makeswift.json",
+    "sha256": "9559c4b31e24c2f3a05ff142740144fbec91b53083779c81a0f7f8052ade40d2",
+    "paths": 1
+  },
+  {
+    "slug": "admin-content-marketing",
+    "title": "Admin Content: Marketing",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-marketing.json",
+    "sha256": "c2469589c1752db9ca39e7eab7191312fa9c36889b1447f6b33cb4c5a49ddf34",
+    "paths": 8
+  },
+  {
+    "slug": "admin-content-marketing-scripts",
+    "title": "Admin Content: Marketing Scripts",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-marketing-scripts.json",
+    "sha256": "501955fb6adae40bc290850d7466f4b999d16dcd292b4708adf6a93b4a1806e0",
+    "paths": 2
+  },
+  {
+    "slug": "admin-content-page-widgets",
+    "title": "Admin Content: Page Widgets",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-page-widgets.json",
+    "sha256": "6fb4da19a7db8e2720722d568d103d01231be0c14d61d865f8abd921cd3db25e",
+    "paths": 1
+  },
+  {
+    "slug": "admin-content-pages",
+    "title": "Admin Content: Pages",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-pages.json",
+    "sha256": "97008b6fc2af709f8b49477e6a49eb6e33f6e1d0108b22ffcaf229cc1d57ddfd",
+    "paths": 2
+  },
+  {
+    "slug": "admin-content-store-content",
+    "title": "Admin Content: Store Content",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-store-content.json",
+    "sha256": "29859d12a29def2e2881faee7dd5d312af3dd9936d8842da40453dc68e756dbc",
+    "paths": 9
+  },
+  {
+    "slug": "admin-content-store-content-redirects",
+    "title": "Admin Content: Store Content Redirects",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-store-content-redirects.json",
+    "sha256": "015730a23a6fab4d2b09f62845c47b5bcab5026a8f65c8a02bd802ee0d86c678",
+    "paths": 7
+  },
+  {
+    "slug": "admin-content-themes",
+    "title": "Admin Content: Themes",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-themes.json",
+    "sha256": "c50c76b01f142ffacdd11ecc101318c8f62f2b5d19b9c98386a407a69b08b368",
+    "paths": 8
+  },
+  {
+    "slug": "admin-content-widgets",
+    "title": "Admin Content: Widgets",
+    "source": "https://docs.bigcommerce.com/openapi/admin-content-widgets.json",
+    "sha256": "ab0697fbc272567cfed4a0347e6002abc099eebeedf5b083a44f910c1c61bfe3",
+    "paths": 8
+  },
+  {
+    "slug": "admin-management-abandoned-carts",
+    "title": "Admin Management: Abandoned Carts",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-abandoned-carts.json",
+    "sha256": "1cabc8191c67d04f46e2cd56f48c6ff22a595b778c0b0b9bbd812205afcf0164",
+    "paths": 3
+  },
+  {
+    "slug": "admin-management-carts",
+    "title": "Admin Management: Carts",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-carts.json",
+    "sha256": "65ea2bd17d50dfed3ad87c0d321d56f570154e21a42dc4b72044ecf7ce51bba3",
+    "paths": 10
+  },
+  {
+    "slug": "admin-management-channels",
+    "title": "Admin Management: Channels",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-channels.json",
+    "sha256": "175db439ed0ac56dcf75b647c9730cf3d6476e3916115b283d7fa1abe0713767",
+    "paths": 13
+  },
+  {
+    "slug": "admin-management-checkouts",
+    "title": "Admin Management: Checkouts",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-checkouts.json",
+    "sha256": "72c19e2e1cbfdf1529115bb4955a212139c55aad87996d293df82ef55a4e250a",
+    "paths": 13
+  },
+  {
+    "slug": "admin-management-currencies",
+    "title": "Admin Management: Currencies",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-currencies.json",
+    "sha256": "bbfe53e8580be0620d32ee7747b24f0e8b5d8c5a61026e66916de9450608ddfb",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-customer-segmentation",
+    "title": "Admin Management: Customer Segmentation",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-customer-segmentation.json",
+    "sha256": "b03460671599376a589002ab4b523881ca7e8b4c6ddc3142b61f2d628bd74d01",
+    "paths": 4
+  },
+  {
+    "slug": "admin-management-customers-v2",
+    "title": "Admin Management: Customers V2",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-customers-v2.json",
+    "sha256": "a59720bb538cada12a843dde91be47adbcb15673cbf1d0665443d8c2a804d761",
+    "paths": 10
+  },
+  {
+    "slug": "admin-management-customers-v3",
+    "title": "Admin Management: Customers V3",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-customers-v3.json",
+    "sha256": "5576697361ae159a2e6e18c10feca7ec8420912652c97456414cdbf40da1518f",
+    "paths": 13
+  },
+  {
+    "slug": "admin-management-geography",
+    "title": "Admin Management: Geography",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-geography.json",
+    "sha256": "fb0a0773122134877fc0714437fe7d416f8eb166e0ad781d8cd8d96a4fdc32ac",
+    "paths": 8
+  },
+  {
+    "slug": "admin-management-infrastructure-hosting",
+    "title": "Admin Management: Infrastructure Hosting",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-infrastructure-hosting.json",
+    "sha256": "428cbd176a3737888ca9ed4a6985a4a0de1b383420db2d125d39212875b4feaa",
+    "paths": 11
+  },
+  {
+    "slug": "admin-management-inventory",
+    "title": "Admin Management: Inventory",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-inventory.json",
+    "sha256": "fef0c9bde181a58cb2c26c147e48dac10499ad176a04f208da6c45120d43186e",
+    "paths": 8
+  },
+  {
+    "slug": "admin-management-order-operations",
+    "title": "Admin Management: Order Operations",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-order-operations.json",
+    "sha256": "31ba0df0b7055a3e665b530b4b9bdf7dedcc78208bd9b38e9057c8843abdc2ff",
+    "paths": 13
+  },
+  {
+    "slug": "admin-management-orders",
+    "title": "Admin Management: Orders",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-orders.json",
+    "sha256": "10b62847d1c84e6ba31a29e802e2f2ab9ed13adeebc5eb776544eac997575ad0",
+    "paths": 19
+  },
+  {
+    "slug": "admin-management-pickup",
+    "title": "Admin Management: Pickup",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-pickup.json",
+    "sha256": "95f299e2db516c1e40014c6d54f3ecd2bf1b6dfd4e3d3f72c3e6cee025c0c284",
+    "paths": 3
+  },
+  {
+    "slug": "admin-management-price-lists",
+    "title": "Admin Management: Price Lists",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-price-lists.json",
+    "sha256": "f32605e540514236642017c86c01fb3a038bf0266802bfce3eb6e300aec39a29",
+    "paths": 8
+  },
+  {
+    "slug": "admin-management-pricing",
+    "title": "Admin Management: Pricing",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-pricing.json",
+    "sha256": "0c789402c216b1998dbfbec48f1dc6c6961233f9d9c4abe7ab6611d4fd2b9218",
+    "paths": 1
+  },
+  {
+    "slug": "admin-management-promotion-settings",
+    "title": "Admin Management: Promotion Settings",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-promotion-settings.json",
+    "sha256": "b7910ab9d8d4b72ac36fcb9c811a4da0699d8bd5ea70b68817759132c2807f7e",
+    "paths": 1
+  },
+  {
+    "slug": "admin-management-promotions",
+    "title": "Admin Management: Promotions",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-promotions.json",
+    "sha256": "6b590c6613cffe324a9e65a0b798e7ecfb510ff693c6e737de5736d5baaf9dbe",
+    "paths": 11
+  },
+  {
+    "slug": "admin-management-redirects",
+    "title": "Admin Management: Redirects",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-redirects.json",
+    "sha256": "c06587f9727a44d2a8e4192fc304f90dfd8f42abf8a71d27eaaad08c9f6e5df0",
+    "paths": 7
+  },
+  {
+    "slug": "admin-management-scripts",
+    "title": "Admin Management: Scripts",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-scripts.json",
+    "sha256": "5e883e885918b6e38e39a0b6da271686ceac9d7835b833acb844b8f7774eba31",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-settings",
+    "title": "Admin Management: Settings",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-settings.json",
+    "sha256": "4a7df2de31558ed13378edbfe6a3cff5cdba14d98283b20731121fcd40e8b3dc",
+    "paths": 22
+  },
+  {
+    "slug": "admin-management-shipping-v2",
+    "title": "Admin Management: Shipping V2",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-shipping-v2.json",
+    "sha256": "d1ae65cfa18b53e717e764b04a85ae838b9bcf79983bc7877e424fca2af66d1a",
+    "paths": 5
+  },
+  {
+    "slug": "admin-management-shipping-v3",
+    "title": "Admin Management: Shipping V3",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-shipping-v3.json",
+    "sha256": "970c531af7ecdfde34a8ce5e425205f862a45e00e6777e986ba1992d9d541de0",
+    "paths": 3
+  },
+  {
+    "slug": "admin-management-sites",
+    "title": "Admin Management: Sites",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-sites.json",
+    "sha256": "beaeb52f512dbee622f220410e19826390a6f1d52d4824ecc06df882f20e4b96",
+    "paths": 6
+  },
+  {
+    "slug": "admin-management-store-information-v2",
+    "title": "Admin Management: Store Information V2",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-store-information-v2.json",
+    "sha256": "840c3c9d072a27c5f7e228641fefdb4c4378833856b9a1de36b0490b961e7990",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-store-information-v3",
+    "title": "Admin Management: Store Information V3",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-store-information-v3.json",
+    "sha256": "487b7035b742bdb341bdeb52b9e12a77d46f1f770abeae4a4448070afb445d39",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-subscribers",
+    "title": "Admin Management: Subscribers",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-subscribers.json",
+    "sha256": "cd4a36956791999c286f3756717ca2d39b84b6398176e0b716363f525feb367e",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-system-logs",
+    "title": "Admin Management: System Logs",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-system-logs.json",
+    "sha256": "fc963e7701d52e875765acb59ecb1a522f66ab7d1da37eaae16fb8c29074c2f5",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-tax",
+    "title": "Admin Management: Tax",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-tax.json",
+    "sha256": "8630c237aaf1d926bfa612662da3f05808cae3dc27897f0009674d194b0cfb90",
+    "paths": 7
+  },
+  {
+    "slug": "admin-management-tax-classes-v2",
+    "title": "Admin Management: Tax Classes V2",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-tax-classes-v2.json",
+    "sha256": "9941796a0a271a36c03b8dc8a0477ac7fcf99f079099195b8912e9c1cc182bad",
+    "paths": 2
+  },
+  {
+    "slug": "admin-management-tax-classes-v3",
+    "title": "Admin Management: Tax Classes V3",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-tax-classes-v3.json",
+    "sha256": "bb251506de9ff914a7d5299e13baf695d150f7a9adb1098e4ea7672b6c443e95",
+    "paths": 1
+  },
+  {
+    "slug": "admin-management-wishlists",
+    "title": "Admin Management: Wishlists",
+    "source": "https://docs.bigcommerce.com/openapi/admin-management-wishlists.json",
+    "sha256": "82191725b724f3790082875a86cd17bc2c909d498fad80649d9ca787c33ca7e1",
+    "paths": 4
+  },
+  {
+    "slug": "admin-payments-payment-access-token",
+    "title": "Admin Payments: Payment Access Token",
+    "source": "https://docs.bigcommerce.com/openapi/admin-payments-payment-access-token.json",
+    "sha256": "c4c29b33f8b6515097c6e8b9bc8bf7c69637df25b7ce73762af6a0f1cc4279de",
+    "paths": 5
+  },
+  {
+    "slug": "admin-payments-payment-methods-v2",
+    "title": "Admin Payments: Payment Methods V2",
+    "source": "https://docs.bigcommerce.com/openapi/admin-payments-payment-methods-v2.json",
+    "sha256": "e4b19ac8cf0605d82f2b65fd7e2cdbab78a8ac2c98f563ccd56172c7838b1ea3",
+    "paths": 1
+  },
+  {
+    "slug": "admin-payments-payment-methods-v3",
+    "title": "Admin Payments: Payment Methods V3",
+    "source": "https://docs.bigcommerce.com/openapi/admin-payments-payment-methods-v3.json",
+    "sha256": "403787da62d662bcb1b2b360e46cb42a494ec585764bf97b06e482165acaa7ea",
+    "paths": 1
+  },
+  {
+    "slug": "admin-payments-payment-transactions",
+    "title": "Admin Payments: Payment Transactions",
+    "source": "https://docs.bigcommerce.com/openapi/admin-payments-payment-transactions.json",
+    "sha256": "9d4488c8a76dc4f29e281ae10f435ef15005583f04d670c000685693ec4f30d2",
+    "paths": 2
+  },
+  {
+    "slug": "beta-checkout-extensions",
+    "title": "Beta Checkout Extensions",
+    "source": "https://docs.bigcommerce.com/openapi/beta-checkout-extensions.json",
+    "sha256": "2b8a973fc19bb1264753d78224939ac4ff085c58b47c7c429b86caf0239161a7",
+    "paths": 2
+  },
+  {
+    "slug": "beta-product-recommendations",
+    "title": "Beta Product Recommendations",
+    "source": "https://docs.bigcommerce.com/openapi/beta-product-recommendations.json",
+    "sha256": "94fbaec0485ea989ac53eb6145b2c9a9dc6df4f17eba53261671c59001a64fdc",
+    "paths": 1
+  },
+  {
+    "slug": "integrations-tax-provider-connection",
+    "title": "Integrations: Tax Provider Connection",
+    "source": "https://docs.bigcommerce.com/openapi/integrations-tax-provider-connection.json",
+    "sha256": "f54eef2f134b094d1267b25c38260b9f2e8244781b0741c05675ec6e51ccb204",
+    "paths": 1
+  },
+  {
+    "slug": "integrations-webhooks",
+    "title": "Integrations: Webhooks",
+    "source": "https://docs.bigcommerce.com/openapi/integrations-webhooks.json",
+    "sha256": "89fe0a0bafc030bfed64c8a8eec8791703c53c855bcff9c7deeaeb4404c1fd26",
+    "paths": 3
+  }
+]

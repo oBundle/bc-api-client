@@ -1,0 +1,54 @@
+{
+  "name": "@obundle/bc-api-client",
+  "version": "0.1.0",
+  "description": "Typed BigCommerce REST client for Node with rate limiting, pagination, and the app OAuth flow",
+  "keywords": [
+    "bigcommerce",
+    "api",
+    "client",
+    "rest",
+    "oauth",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "oBundle",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/obundle/bc-api-client.git"
+  },
+  "homepage": "https://github.com/obundle/bc-api-client#readme",
+  "bugs": {
+    "url": "https://github.com/obundle/bc-api-client/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/**/*.test.ts'",
+    "generate": "node scripts/generate.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

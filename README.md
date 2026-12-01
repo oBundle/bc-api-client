@@ -17,13 +17,67 @@ pagination, and the OAuth flow for apps.
   `signed_payload_jwt` sent to the load, uninstall, and remove-user callbacks.
 - **No runtime dependencies.** Uses Node's built-in `fetch` and `crypto`.
 
-Requires Node 22.18 or later. ESM only.
+Requires Node 22 or later; see [Node version](#node-version).
 
 ## Install
 
-```bash
-npm install @obundle/bc-api-client
+The package is published to GitHub Packages, so only members of the oBundle
+GitHub organization can install it. Tell npm where `@obundle` packages live by
+adding an `.npmrc` next to your project's `package.json`:
+
+```ini
+@obundle:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
+
+Commit the `.npmrc`; the token itself comes from the environment. Locally, set
+`GITHUB_TOKEN` to a [personal access token (classic)](https://github.com/settings/tokens)
+with the `read:packages` scope. If you use the GitHub CLI,
+`export GITHUB_TOKEN=$(gh auth token)` works once you have run
+`gh auth refresh --scopes read:packages`. Then install a version:
+
+```bash
+npm install @obundle/bc-api-client@0.1.0
+```
+
+In GitHub Actions, the workflow's own token can read the package. First give
+the repository access in the package settings (Package settings > Manage
+Actions access > Add repository), then:
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+
+steps:
+  - uses: actions/setup-node@v7
+    with:
+      node-version: 22
+  - run: npm ci
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+### Node version
+
+The client needs Node 22 or later. It relies on APIs that older versions lack
+or that are still experimental there: the built-in `fetch`, `FormData`, `Blob`,
+and `File`; `AbortSignal.any` and `AbortSignal.timeout`; and `Array.fromAsync`,
+which first shipped in Node 22. Node 22 is an LTS release, supported until
+April 2027.
+
+- **ES modules** (`import`) work on any Node 22 release.
+- **CommonJS** (`require`) works from Node 22.12, the first release that can
+  `require()` an ES module without a flag. On earlier 22.x releases, use
+  `await import('@obundle/bc-api-client')` instead.
+- **TypeScript** projects need `"module"` and `"moduleResolution"` set to
+  `"nodenext"` (or `"bundler"`), so the compiler reads the package's `exports`,
+  plus `@types/node` 22 or later for the `fetch` and `Blob` types.
+- **Older Node versions** don't work. `npm install` warns about the `engines`
+  field, and the client fails at runtime when it reaches a missing API.
+
+CI checks the built package on Node 22.0.0 and 22.12.0, and runs the full
+test suite on the current Node 22 and 24 releases.
 
 ## Quick start
 
@@ -304,6 +358,11 @@ The generator:
 
 ## Development
 
+Working on this repository needs Node 22.18 or later, a higher floor than the
+package itself. The tests and scripts are TypeScript that Node runs directly,
+and 22.18 is the first Node 22 release that strips types without a flag. The
+`.nvmrc` selects the latest Node 22.
+
 ```bash
 nvm use
 npm install
@@ -313,6 +372,41 @@ npm run build
 npm run generate    # refresh src/generated from docs.bigcommerce.com
 npm run test:e2e    # against a real store; see below
 ```
+
+### Versioning and releases
+
+Versions follow [semantic versioning](https://semver.org). While the version
+is below 1.0, a minor bump (0.1 → 0.2) can break things and a patch bump
+(0.1.0 → 0.1.1) can't. Breaking changes include generated types that stop
+accepting code that used to compile, which happens when BigCommerce changes a
+spec. Pin exact versions in projects that use the client, and read the release
+notes before upgrading.
+
+To release:
+
+1. On a branch, bump the version without tagging, then open a pull request
+   and merge it:
+
+   ```bash
+   npm version minor --no-git-tag-version   # or patch, major, prerelease
+   ```
+
+2. Tag the merge commit on `main` and push the tag:
+
+   ```bash
+   git checkout main && git pull
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+The publish workflow checks that the tag matches `package.json`, runs the
+typecheck, tests, and build, publishes to GitHub Packages, and creates a
+GitHub release with notes generated from the merged pull requests. Prerelease
+versions, such as `0.2.0-beta.1`, are published under the `next` dist-tag and
+marked as prereleases, so `npm install` doesn't pick them up by default.
+
+Merging a nightly types pull request doesn't publish anything on its own;
+release it like any other change.
 
 ### End-to-end tests
 

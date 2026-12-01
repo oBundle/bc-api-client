@@ -24,3 +24,26 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # The package supports older Node 22 releases than development does, so check the build on the documented minimums.
+  minimum-node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - node: 22.0.0
+            script: test/package/smoke.mjs
+          - node: 22.12.0
+            script: test/package/smoke.cjs
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node ${{ matrix.script }}

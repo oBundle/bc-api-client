@@ -63,6 +63,8 @@ bc.delete(path, { path, query, headers, signal });
 ```
 
 - `path` is required when the URL has placeholders, and its values are typed.
+  Parameters the spec types as strings also accept numbers, since some numeric
+  IDs, like `pageId`, are documented as strings.
 - `query` accepts only the parameters the spec documents. Arrays are sent as
   comma-separated values (`id:in=1,2,3`), which is what BigCommerce expects.
 - `body` is typed from the spec and sent as JSON, unless it contains a file
@@ -93,16 +95,6 @@ await bc.post('/v3/storefront/redirects/imex/import', {
 A `File` keeps its name. A plain `Blob` is named after the field and its type,
 such as `image_file.png`, since BigCommerce uses the extension to detect the
 file type.
-
-The published spec leaves out file uploads for product images, though the API
-accepts them; use `request` for that endpoint:
-
-```ts
-await bc.request('post', '/v3/catalog/products/{product_id}/images', {
-  path: { product_id: 77 },
-  body: { image_file: file, is_thumbnail: true },
-});
-```
 
 Mistakes are compile errors:
 
@@ -296,6 +288,16 @@ The generator:
   `Record<string, unknown>`.
 - Keeps one definition of each path. The redirects and scripts endpoints are
   published in two specs each; the first by name is kept.
+- Corrects the published specs where the live API differs, using the patches
+  in `scripts/spec-patches.ts`: fields that can be `null`, IDs and amounts
+  that arrive as numbers, missing enum values, over-strict required fields,
+  the product image upload, and an operation the specs leave out. Each patch
+  states its reason, and the generator warns when one is no longer needed.
+- Treats `oneOf` as `anyOf`. Many BigCommerce schemas have overlapping
+  branches, so valid responses match more than one; the TypeScript union is
+  the same either way.
+- Keeps fields with a documented default optional, since a default is what the
+  API assumes when a request leaves the field out.
 - Refuses to write output if the number of specs drops by more than 20%, so a
   partial outage of the docs site can't delete types. Pass `--force` to
   override.
@@ -320,7 +322,7 @@ there. Without credentials the suites are skipped. A full run takes about three
 minutes.
 
 - **Read sweep** (`sweep.e2e.ts`) calls every GET endpoint that needs no IDs
-  and validates each response against the published spec.
+  and validates each response against the patched spec.
 - **Lifecycles** create, read, update, and delete resources across the catalog,
   customers and orders, content and marketing, and settings and themes,
   including file uploads, CSV imports, and a binary export. Every response is
@@ -333,12 +335,11 @@ deleted afterwards; V2 orders are archived, since that is what deleting one
 does. The settings suite replaces the store logo and favicon and uploads the
 originals again when it finishes.
 
-Live responses often differ from BigCommerce's spec: fields that can be `null`,
-IDs typed as strings that arrive as numbers, enums missing values the API
-returns. Known mismatches are listed with their cause in
-`test/e2e/support/known-issues.ts`. They report as TODO instead of failing, and
-any new mismatch fails the run, so spec drift shows up as soon as the nightly
-types change.
+The suites validate against the same patched specs the types are generated
+from, so a mismatch means the types are wrong. Fix it with a patch in
+`scripts/spec-patches.ts`. While a fix is pending, an entry in
+`test/e2e/support/known-issues.ts` reports that endpoint as TODO instead of
+failing.
 
 ## License
 

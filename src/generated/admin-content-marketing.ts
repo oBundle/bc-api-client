@@ -196,7 +196,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Get a Coupon */
+        get: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description The [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) of the response body. */
+                    Accept: string;
+                };
+                path: {
+                    /** @description ID of the coupon. */
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["coupon_Full"];
+                    };
+                };
+            };
+        };
         /**
          * Update Coupon
          * @description Updates a *Coupon*.
@@ -421,7 +447,7 @@ export interface components {
          */
         CouponBaseAppliesTo: {
             /** @description ID of either the products or categories */
-            ids?: number[];
+            ids?: number[] | null;
             /** @description What the discount applies to. Can be products or categories. */
             entity?: string;
         };
@@ -450,9 +476,9 @@ export interface components {
             max_uses?: number;
             /** @description Maximum number of times each customer can use this coupon. */
             max_uses_per_customer?: number;
-            restricted_to?: components["schemas"]["CouponBaseRestrictedTo"];
+            restricted_to?: components["schemas"]["CouponBaseRestrictedTo"] | unknown[];
             /** @description This is a list of shipping-method names. A shipping method must be enabled on the store to use it with a coupon. To check which shipping methods are enabled, please use the [List Shipping Methods](/developer/docs/archive/store-operations/v2-catalog-products/v2-products#list-shipping-methods) endpoint. */
-            shipping_methods?: string[];
+            shipping_methods?: string[] | null;
             /** @description The coupon's ID. This is a read-only field; do not set or modify its value in a POST or PUT request. */
             id: number;
             /** @description Date Created */
@@ -463,10 +489,10 @@ export interface components {
         /** coupon_Base */
         coupon_Base: {
             /** @description The name of the coupon. The value must be unique. */
-            name: string;
-            type: components["schemas"]["CouponBaseType"];
+            name?: string;
+            type?: components["schemas"]["CouponBaseType"];
             /** @description The discount to apply to an order, as either an amount or a percentage. This field’s usage is determined by the coupon `type`. For example, a `type` of + `percentage_discount` would determine a percentage here. */
-            amount: string;
+            amount?: string;
             /** @description Specifies a minimum value that an order must have before the coupon can be applied to it. */
             min_purchase?: string;
             /** @description Specifies when a coupon expires. Coupons need not have an expiry date – you can also control expiry via + `max_uses` or `max_uses_per_customer`. If you do use this date field, the value must be in <a href="http://tools.ietf.org/html/rfc2822#section-3.3" target="_blank">RFC 2822</a> format. */
@@ -474,9 +500,9 @@ export interface components {
             /** @description If the coupon is enabled, this field’s value is `true`; otherwise, `false`. */
             enabled?: boolean;
             /** @description The coupon code that customers will use to receive their discounts. Value must be unique. Only letters, numbers, white space, underscores, and hyphens are allowed. */
-            code: string;
+            code?: string;
             /** @description If it is not included in the PUT request, its existing value on the coupon will be cleared. Also required to be set on the POST request */
-            applies_to: components["schemas"]["CouponBaseAppliesTo"];
+            applies_to?: components["schemas"]["CouponBaseAppliesTo"];
             /** @description Maximum number of times this coupon can be used. */
             max_uses?: number;
             /** @description Maximum number of times each customer can use this coupon. */
@@ -499,7 +525,7 @@ export interface components {
          * GiftCertificateFullStatus
          * @enum {string}
          */
-        GiftCertificateFullStatus: "active" | "pending" | "disabled" | "expired";
+        GiftCertificateFullStatus: "active" | "pending" | "disabled" | "expired" | "0";
         /** giftCertificate_Full */
         giftCertificate_Full: {
             /** @description Name of the recipient. */
@@ -515,9 +541,9 @@ export interface components {
             /** @description The ID of the gift certificate. This is a READ-ONLY field; do not set or modify its value in a POST or PUT request. */
             id?: number;
             /** @description The ID of the customer placing the order. */
-            customer_id?: number;
+            customer_id?: string;
             /** @description The ID of the order. */
-            order_id?: number;
+            order_id?: string;
             /** @description Remaining value of the gift certificate. If not set, will default to the amount. */
             balance?: string;
             /** @description Date the gift certificate was purchased. If not assigned, this will be set to today’s date. Date displays in the Unix timestamp format. */
@@ -525,7 +551,7 @@ export interface components {
             /** @description Date on which the gift certificate is set to expire. Date displays in the Unix timestamp format. */
             expiry_date?: string;
             /** @description The email theme to use in the message sent to the recipient. */
-            template?: components["schemas"]["GiftCertificateFullTemplate"];
+            template?: string;
             /** @description Text that will be sent to the recipient, such as “Congratulations.” */
             message?: string;
             /**
@@ -850,8 +876,6 @@ export interface operations {
     coupons_getCoupons: {
         parameters: {
             query?: {
-                /** @description Optional filter param. `/api/v2/coupons?id={value}` */
-                id?: string;
                 /** @description Optional filter param `/api/v2/coupons?code={value}` */
                 code?: string;
                 /** @description Optional filter param `/api/v2/coupons?name={value}` */

@@ -344,7 +344,7 @@ export interface components {
             /** @description ID of product. */
             product_id?: number;
             /** @description Read-only reference to Catalog V2 API's SKU ID. `null` if the item is a base variant. */
-            sku_id?: number;
+            sku_id?: number | null;
         };
         /**
          * ItemResponseLocationsItemsSettingsBackorderMessage
@@ -465,17 +465,17 @@ export interface components {
              * @description Safety stock. Decreases the amount available for selling an item. If missing, the value will remain the same.
              * @default 0
              */
-            safety_stock: number;
+            safety_stock?: number;
             /**
              * @description Shows whether an item is available for purchase independent of quantity.
              * @default true
              */
-            is_in_stock: boolean;
+            is_in_stock?: boolean;
             /**
              * @description Inventory warning level for the product. The store owner will be informed when the product's inventory level drops below the warning level. If missing, the value will remain the same.
              * @default 0
              */
-            warning_level: number;
+            warning_level?: number;
             /** @description Warehouse location identifier; bin picking number for the item. */
             bin_picking_number?: string;
             /** @description Maximum quantity that can be backordered for this item. `null` means unlimited backorder. */
@@ -551,7 +551,7 @@ export interface components {
              * @description Boolean variable that defines if the location is open or not.
              * @default false
              */
-            open: boolean;
+            open?: boolean;
             /**
              * Format: string
              * @description Opening time.
@@ -629,16 +629,16 @@ export interface components {
              * Format: string
              * @default 00:00
              */
-            opening: string;
+            opening?: string;
             /**
              * Format: string
              * @default 00:00
              */
-            closing: string;
+            closing?: string;
             /** @default false */
-            all_day: boolean;
+            all_day?: boolean;
             /** @default false */
-            annual: boolean;
+            annual?: boolean;
         };
         /** BlackoutHours */
         BlackoutHours: components["schemas"]["BlackoutHoursItems"][];
@@ -654,21 +654,21 @@ export interface components {
              * @description Indicates if the third-party system is the source of truth for inventory values. If set to true, manually editing inventory in the BigCommerce control panel will be disabled.
              * @default false
              */
-            managed_by_external_source: boolean;
+            managed_by_external_source?: boolean;
             /**
              * @description Describe type of given location.
              * @default PHYSICAL
              */
-            type_id: components["schemas"]["LocationsCreateRequestItemsTypeId"];
+            type_id?: components["schemas"]["LocationsCreateRequestItemsTypeId"];
             /** @default true */
-            enabled: boolean;
+            enabled?: boolean;
             operating_hours?: components["schemas"]["OperatingHours"];
             /** @description Time zone of location. For a list of valid time zones, please view: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. */
             time_zone?: string;
             /** @description Address is required if the locationʼs `type_id` is `PHYSICAL`. */
             address?: components["schemas"]["LocationsCreateRequestItemsAddress"];
             /** @default true */
-            storefront_visibility: boolean;
+            storefront_visibility?: boolean;
             special_hours?: components["schemas"]["BlackoutHours"];
         };
         /** LocationsCreateRequest */
@@ -686,9 +686,9 @@ export interface components {
          */
         LocationResponseAddressGeoCoordinates: {
             /** @description Latitude. */
-            latitude?: number;
+            latitude?: number | null;
             /** @description Longitude. */
-            longitude?: number;
+            longitude?: number | null;
         };
         /** LocationResponseAddress */
         LocationResponseAddress: {
@@ -724,16 +724,16 @@ export interface components {
              * Format: string
              * @default 00:00
              */
-            opening: string;
+            opening?: string;
             /**
              * Format: string
              * @default 00:00
              */
-            closing: string;
+            closing?: string;
             /** @default false */
-            all_day: boolean;
+            all_day?: boolean;
             /** @default false */
-            annual: boolean;
+            annual?: boolean;
         };
         /** LocationResponse */
         LocationResponse: {
@@ -744,25 +744,25 @@ export interface components {
             /** @description Location label. */
             label?: string;
             /** @description Description of location. */
-            description?: string;
+            description?: string | null;
             /**
              * @description Indicates if the third-party system is the source of truth for inventory values. If set to true, manually editing inventory in the BigCommerce control panel will be disabled.
              * @default false
              */
-            managed_by_external_source: boolean;
+            managed_by_external_source?: boolean;
             /**
              * @description Describe type of given location.
              * @default PHYSICAL
              */
-            type_id: components["schemas"]["LocationResponseTypeId"];
+            type_id?: components["schemas"]["LocationResponseTypeId"];
             /**
              * @description Indicator of accessibility of the location.
              * @default true
              */
-            enabled: boolean;
-            operating_hours?: components["schemas"]["OperatingHours"];
+            enabled?: boolean;
+            operating_hours?: components["schemas"]["OperatingHours"] | null;
             /** @description Time zone of location. */
-            time_zone?: string;
+            time_zone?: string | null;
             /**
              * Format: date-time
              * @description Time when location was created.
@@ -778,7 +778,7 @@ export interface components {
              * @description Indicator of accessibility of location on the storefront.
              * @default true
              */
-            storefront_visibility: boolean;
+            storefront_visibility?: boolean;
             special_hours?: components["schemas"]["LocationResponseSpecialHoursItems"][];
         };
         /** Locations_getLocations_Response_200 */
@@ -851,17 +851,17 @@ export interface components {
              * @description Indicates if the third-party system is the source of truth for inventory values. If set to true, manually editing inventory in the BigCommerce control panel will be disabled.
              * @default false
              */
-            managed_by_external_source: boolean;
+            managed_by_external_source?: boolean;
             /**
              * @description Describe type of given location.
              * @default PHYSICAL
              */
-            type_id: components["schemas"]["LocationsUpdateRequestItemsTypeId"];
+            type_id?: components["schemas"]["LocationsUpdateRequestItemsTypeId"];
             /**
              * @description Indicator of accessibility of the location.
              * @default true
              */
-            enabled: boolean;
+            enabled?: boolean;
             operating_hours?: components["schemas"]["OperatingHours"];
             /** @description Time zone of location. */
             time_zone?: string;
@@ -870,7 +870,7 @@ export interface components {
              * @description Indicator of accessibility of location on the storefront.
              * @default true
              */
-            storefront_visibility: boolean;
+            storefront_visibility?: boolean;
             special_hours?: components["schemas"]["BlackoutHours"];
         };
         /** LocationsUpdateRequest */

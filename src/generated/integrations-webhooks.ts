@@ -313,7 +313,7 @@ export interface components {
              * @description If the webhook is active or not. A webhook subscription becomes deactivated after 90 days of inactivity.
              * @default true
              */
-            is_active: boolean;
+            is_active?: boolean;
             /** @description The time the webhook was created, represented in UNIX epoch time. */
             created_at?: number;
             /** @description The time the webhook was most recently updated, represented in UNIX epoch time. */

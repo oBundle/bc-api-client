@@ -54,6 +54,8 @@ function renderIndex(entries: ManifestEntry[]): string {
 
 async function generateTypes(spec: Json): Promise<string> {
   const ast = await openapiTS(spec as any, {
+    // A default is what the API assumes when a request leaves the field out, so it stays optional.
+    defaultNonNullable: false,
     emptyObjectsUnknown: true,
     transform: (schema) => (schema.format === 'binary' ? BLOB : undefined),
   });
@@ -61,7 +63,7 @@ async function generateTypes(spec: Json): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const { specs, skipped, numberFixes, duplicates } = await loadSpecs();
+  const { specs, skipped, numberFixes, duplicates, patches } = await loadSpecs();
 
   const previous = await readPreviousManifest();
   if (!force && specs.length < previous.length * MIN_SPEC_RATIO) {
@@ -101,10 +103,14 @@ async function main(): Promise<void> {
 
   console.log(`Generated types for ${manifest.length} specs (${manifest.reduce((sum, e) => sum + e.paths, 0)} paths).`);
   console.log(`Corrected ${numberFixes} numeric fields the specs mistype as strings.`);
+  console.log(`Applied ${patches.applied} edits from scripts/spec-patches.ts.`);
   console.log(`Skipped ${skipped.length} specs with no paths of their own under ${API_ORIGIN}${STORE_PREFIX}: ${skipped.join(', ')}`);
   if (duplicates.length > 0) {
     const lines = duplicates.map(({ path, kept, dropped }) => `${path}: kept ${kept}, dropped ${dropped}`);
     console.warn(`Paths defined in more than one spec:\n  ${lines.join('\n  ')}`);
+  }
+  if (patches.stale.length > 0) {
+    console.warn(`Spec patches the published specs no longer need; remove them:\n  ${patches.stale.join('\n  ')}`);
   }
 }
 

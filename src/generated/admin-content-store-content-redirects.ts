@@ -677,7 +677,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/octet-stream": Blob;
+                    "text/csv": string;
                 };
             };
             /** @description The requested export download does not exist. */

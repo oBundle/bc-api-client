@@ -432,7 +432,7 @@ export interface components {
             /** @description The unique identifier for the resource with which the metafield is associated. */
             resource_id?: string;
             /** @description The unique identifier for the metafield. */
-            id?: string;
+            id?: number;
             /**
              * Format: date-time
              * @description Date and time of the metafieldʼs creation.

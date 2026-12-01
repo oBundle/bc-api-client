@@ -130,7 +130,7 @@ export interface components {
              * @description Whether this is a recurring order. If the order is recurring this field should be set to true in order to let the payment gateway know.
              * @default false
              */
-            is_recurring: boolean;
+            is_recurring?: boolean;
         };
         /** PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaData */
         PaymentsAccessTokensPostResponsesContentApplicationJsonSchemaData: {

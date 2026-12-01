@@ -834,7 +834,7 @@ export interface components {
             minimum_order_count?: number;
             /** @description A list of customer group IDs that the promotion will exclude. Only customers who are NOT in those groups are eligible for this promotion. When unspecified, or set to an empty array, this requirement will not have any effects, and all customers who satisfy the other requirements (group_ids, minimum_order_count) are eligible for the promotion. */
             excluded_group_ids?: number[];
-            segments?: components["schemas"]["CustomerSegments"];
+            segments?: components["schemas"]["CustomerSegments"] | null;
         };
         /**
          * Money
@@ -1128,7 +1128,7 @@ export interface components {
              * @description Setting this value to false enables you to exclude items used to satisfy the condition to be discounted. By default, items that are used to satisfy the condition are eligible to receive the discount.
              * @default true
              */
-            include_items_considered_by_condition: boolean;
+            include_items_considered_by_condition?: boolean;
         };
         /**
          * FixedPriceSetAction
@@ -1253,7 +1253,7 @@ export interface components {
              * @description Enable this option to prevent items already on sale from being considered for the combo. By default, items on sale are eligible for the combo.
              * @default false
              */
-            exclude_items_on_sale: boolean;
+            exclude_items_on_sale?: boolean;
         };
         /**
          * ComboCondition
@@ -1285,7 +1285,7 @@ export interface components {
              * @description Setting this property to false enables the rule to run repeatedly (for example: 1 free product X for every product Y you purchase)
              * @default true
              */
-            apply_once: boolean;
+            apply_once?: boolean;
             /** @description Boolean value that specifies whether to stop executing all the remaining rules down the priority list when the current rule is applied successfully. */
             stop?: boolean;
             condition?: components["schemas"]["Condition"];
@@ -1404,13 +1404,13 @@ export interface components {
             /** @description A read-only count of the times this rule has been used by customers. A rule is considered to be used when a customer successfully checks out with a rule that has applied a discount to their cart. */
             current_uses: number;
             /** @description The maximum number of times this discount can be used by customers. */
-            max_uses?: number;
+            max_uses?: number | null;
             /** @description Controls whether or not a discount rule can be used by customers. `INVALID` is a read-only status into which enabled discount rules may transition when they become invalid. */
             status: components["schemas"]["SavedAutomaticPromotionStatus"];
             /** @description The date and time when this rule will become active. It must be earlier than `2038-01-19T03:14:07+00:00`, otherwise the request returns a `422` error. */
             start_date: string;
             /** @description The date and time when this rule will expire. If this property is left null, the promotion never expires. A value later than `2038-01-19T03:14:07+00:00` is saved as `2038-01-19T03:14:07+00:00`. */
-            end_date?: string;
+            end_date?: string | null;
             /** @description Boolean value that specifies whether to stop evaluating promotions down the priority list when the promotion is applied successfully. */
             stop: boolean;
             /**
@@ -1422,8 +1422,8 @@ export interface components {
             currency_code: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
             notifications: components["schemas"]["Notification"][];
-            shipping_address?: components["schemas"]["AddressMatcher"];
-            schedule?: components["schemas"]["AvailabilityByWeekDay"];
+            shipping_address?: components["schemas"]["AddressMatcher"] | null;
+            schedule?: components["schemas"]["AvailabilityByWeekDay"] | null;
             /**
              * @description The category of the promotion, determined by the type of discount it applies. Promotions that discount shipping (excluding free shipping) are categorized as `shipping`; all other promotions are categorized as `cart`. This field is computed from the promotion's rules and is read-only.
              *
@@ -1487,7 +1487,7 @@ export interface components {
         /** SavedCouponPromotionMultipleCodes */
         SavedCouponPromotionMultipleCodes: {
             /** @default false */
-            has_multiple_codes: boolean;
+            has_multiple_codes?: boolean;
         };
         /**
          * SavedCouponPromotionCouponType
@@ -1516,13 +1516,13 @@ export interface components {
             /** @description A read-only count of the times this rule has been used by customers. A rule is considered to be used when a customer successfully checks out with a rule that has applied a discount to their cart. */
             current_uses: number;
             /** @description The maximum number of times this discount can be used by customers. */
-            max_uses?: number;
+            max_uses?: number | null;
             /** @description Controls whether or not a discount rule can be used by customers. `INVALID` is a read-only status into which enabled discount rules may transition when they become invalid. */
             status: components["schemas"]["SavedCouponPromotionStatus"];
             /** @description The date and time when this rule will become active. It must be earlier than `2038-01-19T03:14:07+00:00`, otherwise the request returns a `422` error. */
             start_date: string;
             /** @description The date and time when this rule will expire. If this property is left null, the promotion never expires. A value later than `2038-01-19T03:14:07+00:00` is saved as `2038-01-19T03:14:07+00:00`. */
-            end_date?: string;
+            end_date?: string | null;
             /** @description Boolean value that specifies whether to stop evaluating promotions down the priority list when the promotion is applied successfully. */
             stop: boolean;
             /**
@@ -1534,8 +1534,8 @@ export interface components {
             currency_code: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
             notifications: components["schemas"]["Notification"][];
-            shipping_address?: components["schemas"]["AddressMatcher"];
-            schedule?: components["schemas"]["AvailabilityByWeekDay"];
+            shipping_address?: components["schemas"]["AddressMatcher"] | null;
+            schedule?: components["schemas"]["AvailabilityByWeekDay"] | null;
             /**
              * @description The category of the promotion, determined by the type of discount it applies. Promotions that discount shipping (excluding free shipping) are categorized as `shipping`; all other promotions are categorized as `cart`. This field is computed from the promotion's rules and is read-only.
              *
@@ -1699,7 +1699,7 @@ export interface components {
              * @description Boolean value that specifies whether this promotion can be used with other promotions. When set to false, only apply this promotion if there are no discounts applied already, and stop executing other promotions if this promotion applies successfully.
              * @default true
              */
-            can_be_used_with_other_promotions: boolean;
+            can_be_used_with_other_promotions?: boolean;
             /** @description The ISO-4217-based transactional currency code to which the promotion applies OR * for all currencies. */
             currency_code?: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
@@ -1733,7 +1733,7 @@ export interface components {
              *     **Priority behavior:** When a promotion is featured, it is automatically placed at the highest priority position among automatic promotions in its category (CART or SHIPPING). Featured promotions always evaluate before non-featured automatic promotions. When a promotion is un-featured, it moves to the bottom of the featured band and becomes a regular automatic promotion in the priority list.
              * @default false
              */
-            is_featured_promotion: boolean;
+            is_featured_promotion?: boolean;
             /**
              * @description A short customer-facing message displayed alongside the targeted products in storefront. This message highlights the promotion to shoppers.
              *
@@ -1751,12 +1751,12 @@ export interface components {
              *     Trying to set the value of this field when `can_be_used_with_other_promotions` is `true` will yield a 422 error response.
              * @default false
              */
-            coupon_overrides_automatic_when_offering_higher_discounts: boolean;
+            coupon_overrides_automatic_when_offering_higher_discounts?: boolean;
             /**
              * @description The type of the coupon promotion, whether it will have single or multiple codes, defaults to "SINGLE" if not provided.
              * @default SINGLE
              */
-            coupon_type: components["schemas"]["DraftCouponPromotionCouponType"];
+            coupon_type?: components["schemas"]["DraftCouponPromotionCouponType"];
         };
         /**
          * DraftAutomaticPromotionRedemptionType
@@ -1812,7 +1812,7 @@ export interface components {
              * @description Boolean value that specifies whether this promotion can be used with other promotions. When set to false, only apply this promotion if there are no discounts applied already, and stop executing other promotions if this promotion applies successfully.
              * @default true
              */
-            can_be_used_with_other_promotions: boolean;
+            can_be_used_with_other_promotions?: boolean;
             /** @description The ISO-4217-based transactional currency code to which the promotion applies OR * for all currencies. */
             currency_code?: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
@@ -1846,7 +1846,7 @@ export interface components {
              *     **Priority behavior:** When a promotion is featured, it is automatically placed at the highest priority position among automatic promotions in its category (CART or SHIPPING). Featured promotions always evaluate before non-featured automatic promotions. When a promotion is un-featured, it moves to the bottom of the featured band and becomes a regular automatic promotion in the priority list.
              * @default false
              */
-            is_featured_promotion: boolean;
+            is_featured_promotion?: boolean;
             /**
              * @description A short customer-facing message displayed alongside the targeted products in storefront. This message highlights the promotion to shoppers.
              *
@@ -1948,7 +1948,7 @@ export interface components {
              * @description Boolean value that specifies whether this promotion can be used with other promotions. When set to false, only apply this promotion if there are no discounts applied already, and stop executing other promotions if this promotion applies successfully.
              * @default true
              */
-            can_be_used_with_other_promotions: boolean;
+            can_be_used_with_other_promotions?: boolean;
             /** @description The ISO-4217-based transactional currency code to which the promotion applies OR * for all currencies. */
             currency_code?: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
@@ -1982,7 +1982,7 @@ export interface components {
              *     **Priority behavior:** When a promotion is featured, it is automatically placed at the highest priority position among automatic promotions in its category (CART or SHIPPING). Featured promotions always evaluate before non-featured automatic promotions. When a promotion is un-featured, it moves to the bottom of the featured band and becomes a regular automatic promotion in the priority list.
              * @default false
              */
-            is_featured_promotion: boolean;
+            is_featured_promotion?: boolean;
             /**
              * @description A short customer-facing message displayed alongside the targeted products in storefront. This message highlights the promotion to shoppers.
              *
@@ -2001,7 +2001,7 @@ export interface components {
              *     Trying to set the value of this field to `true` when `can_be_used_with_other_promotions` is `true` will yield a 422 error response.
              * @default false
              */
-            coupon_overrides_automatic_when_offering_higher_discounts: boolean;
+            coupon_overrides_automatic_when_offering_higher_discounts?: boolean;
             /**
              * @description The type of the coupon promotion, whether it will have single or multiple codes.
              *
@@ -2063,7 +2063,7 @@ export interface components {
              * @description Boolean value that specifies whether this promotion can be used with other promotions. When set to false, only apply this promotion if there are no discounts applied already, and stop executing other promotions if this promotion applies successfully.
              * @default true
              */
-            can_be_used_with_other_promotions: boolean;
+            can_be_used_with_other_promotions?: boolean;
             /** @description The ISO-4217-based transactional currency code to which the promotion applies OR * for all currencies. */
             currency_code?: string;
             /** @description Notifications to display on the storefront based on the result of the evaluation for promotion eligibility. */
@@ -2097,7 +2097,7 @@ export interface components {
              *     **Priority behavior:** When a promotion is featured, it is automatically placed at the highest priority position among automatic promotions in its category (CART or SHIPPING). Featured promotions always evaluate before non-featured automatic promotions. When a promotion is un-featured, it moves to the bottom of the featured band and becomes a regular automatic promotion in the priority list.
              * @default false
              */
-            is_featured_promotion: boolean;
+            is_featured_promotion?: boolean;
             /**
              * @description A short customer-facing message displayed alongside the targeted products in storefront. This message highlights the promotion to shoppers.
              *

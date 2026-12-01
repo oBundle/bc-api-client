@@ -130,7 +130,11 @@ export interface components {
         /** AbandondedCartEmail */
         AbandondedCartEmail: {
             id?: number;
-            notify_at_minutes?: components["schemas"]["NotifyAtMinutes"];
+            /**
+             * @description Describes when this email will be sent, in minutes. Only supports certain intervals described in the enum.
+             * @enum {integer}
+             */
+            notify_at_minutes?: 60 | 120 | 180 | 240 | 300 | 360 | 420 | 480 | 540 | 600 | 660 | 720 | 780 | 840 | 900 | 960 | 1020 | 1080 | 1140 | 1200 | 1260 | 1320 | 1380 | 1440 | 2880 | 4320 | 5760 | 7200 | 8640 | 10080 | 11520 | 12960 | 14400;
             coupon_code?: components["schemas"]["CouponCode"];
             template?: components["schemas"]["Template"];
             is_active?: boolean;
@@ -378,7 +382,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Abandoned_Cart_Emails_getDefaultAbandonedCartEmailTemplate_Response_200"];
+                    "application/json": {
+                        data?: components["schemas"]["Abandoned_Cart_Emails_getDefaultAbandonedCartEmailTemplate_Response_200"];
+                        meta?: Record<string, unknown>;
+                    };
                 };
             };
         };

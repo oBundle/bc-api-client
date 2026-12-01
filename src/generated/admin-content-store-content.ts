@@ -374,7 +374,7 @@ export interface components {
              * @description Whether the blog post is published. If you want the post to be or remain published following the request, you must set the field explicitly to true, even if the blog post was already published prior to the request.
              * @default false
              */
-            is_published: boolean;
+            is_published?: boolean;
             published_date?: components["schemas"]["publishedDate"];
             /** @description Published date in `ISO 8601` format. */
             published_date_iso8601?: string;
@@ -399,14 +399,14 @@ export interface components {
             /** @description URL for the public blog post. */
             url?: string;
             /** @description Text body of the blog post. */
-            body: string;
+            body?: string;
             /** @description Tags to characterize the blog post. */
             tags?: string[];
             /**
              * @description Whether the blog post is published. If you want the post to be or remain published following the request, you must set the field explicitly to true, even if the blog post was already published prior to the request.
              * @default false
              */
-            is_published: boolean;
+            is_published?: boolean;
             /** @description Description text for this blog post’s `<meta/>` element. */
             meta_description?: string;
             /** @description Keywords for this blog post’s `<meta/>` element. */
@@ -438,7 +438,7 @@ export interface components {
              * @description Whether the blog post is published. If you want the post to be or remain published following the request, you must set the field explicitly to true, even if the blog post was already published prior to the request.
              * @default false
              */
-            is_published: boolean;
+            is_published?: boolean;
             published_date?: components["schemas"]["publishedDate"];
             /** @description Published date in `ISO 8601` format. */
             published_date_iso8601?: string;
@@ -450,6 +450,8 @@ export interface components {
             author?: string | null;
             /** @description Local path to a thumbnail uploaded to `/product_images/` using [WebDAV](https://support.bigcommerce.com/s/article/File-Access-WebDAV). */
             thumbnail_path?: string | null;
+            /** @description ID of this blog post. */
+            id: number;
         };
         /** count_Response */
         count_Response: {
@@ -470,7 +472,7 @@ export interface components {
          *     `contact_form`: When the store’s contact form is used
          * @enum {string}
          */
-        PageBaseResType: "page" | "contact_form" | "raw" | "link";
+        PageBaseResType: "page" | "contact_form" | "raw" | "link" | "blog_index";
         /**
          * PageBaseResContentType
          * @enum {string}
@@ -498,7 +500,7 @@ export interface components {
             /** @description Order in which this page should display on the storefront. (Lower integers specify earlier display.) */
             sort_order?: number;
             /** @description Comma-separated list of SEO-relevant keywords to include in the page's `<meta/>` element. */
-            meta_keywords?: string;
+            meta_keywords?: string | null;
             /**
              * @description `page`: free-text page
              *     `link`: link to another web address
@@ -520,7 +522,7 @@ export interface components {
             /** @description If true, this page has a mobile version. (For Blueprint themes only) */
             has_mobile_version?: boolean;
             /** @description HTML to use for this page’s body when viewed in the mobile template (deprecated - Blueprint only). */
-            mobile_body?: string;
+            mobile_body?: string | null;
             content_type?: components["schemas"]["PageBaseResContentType"];
             /** @description Relative URL on the storefront for this page. */
             url?: string;
@@ -598,7 +600,7 @@ export interface components {
             /** @description The type of redirect. If it is a `manual` redirect then type will always be manual. Dynamic redirects will have the type of the page. Such as product or category. */
             type?: string;
             /** @description Reference of the redirect. Dynamic redirects will have the category or product number. Manual redirects will have the url that is being directed to. */
-            ref?: number;
+            ref?: number | string;
         };
         /** redirect */
         redirect: {
@@ -840,7 +842,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["blogTags"][];
+                    "application/json": components["schemas"]["BlogTagsItems"][];
                 };
             };
         };

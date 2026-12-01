@@ -283,8 +283,8 @@ export interface components {
         };
         /** adjusters_Full */
         adjusters_Full: {
-            price?: components["schemas"]["adjuster_Full"];
-            weight?: components["schemas"]["adjuster_Full"];
+            price?: components["schemas"]["adjuster_Full"] | null;
+            weight?: components["schemas"]["adjuster_Full"] | null;
             /** @description The URL for an image displayed on the storefront when the modifier value is selected. Read-only on modifier and option-value endpoints. To set or replace the image, use the [Create Product Modifier Image](/developer/api-reference/rest/admin/catalog/product-modifiers/images/create-product-modifier-image) endpoint. Limit of 8MB per file. */
             image_url?: string;
             purchasing_disabled?: components["schemas"]["AdjustersFullPurchasingDisabled"];
@@ -318,7 +318,8 @@ export interface components {
             required: boolean;
             /** @description The order the modifiers display on the product detail page. */
             sort_order?: number;
-            config?: components["schemas"]["config_Full"];
+            /** @description The values for option config can vary based on the Modifier created. See [Configs](#configs) to learn more about the type-specific `config` fields. */
+            config?: components["schemas"]["config_Full"] | unknown[];
             /** @description The name of the option shown on the storefront. */
             display_name?: string;
             /** @description The unique numeric ID of the modifier; increments sequentially. */

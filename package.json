@@ -1,6 +1,6 @@
 {
   "name": "@obundle/bc-api-client",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Typed BigCommerce REST client for Node with rate limiting, pagination, and the app OAuth flow",
   "keywords": [
     "bigcommerce",

@@ -1,6 +1,6 @@
 name: Publish
 
-# Pushing a tag like v0.2.0 publishes that version to npm and creates a GitHub release.
+# Pushing a tag like v0.2.0 stages that version on npm for a maintainer to approve and creates a GitHub release.
 on:
   push:
     tags: ['v*.*.*']
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Node 24 bundles npm 11, which trusted publishing requires.
+      # Node 24 bundles npm 11; staged publishing needs 11.15 or later.
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -42,8 +42,9 @@ jobs:
           fi
 
       # prepublishOnly runs the typecheck, unit tests, and build first.
+      # The trusted publisher is stage-only, so the version stays private until a maintainer approves it with 2FA.
       - if: steps.version.outputs.published != 'true'
-        run: npm publish --tag ${{ steps.version.outputs.dist-tag }}
+        run: npm stage publish --tag ${{ steps.version.outputs.dist-tag }}
 
       - name: Create the GitHub release
         run: |
